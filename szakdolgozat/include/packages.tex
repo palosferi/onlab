@@ -8,6 +8,9 @@
 
 \ifxetexorluatex
   \usepackage{fontspec}
+  % Template guidance: 12 pt Times New Roman. TeX Gyre Termes is the Times
+  % clone shipped with TeX Live, so the build is the same on every machine.
+  \setmainfont{TeX Gyre Termes}
 \else
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
@@ -37,7 +40,9 @@
 
 \usepackage[hang]{caption}
 
-\singlespacing
+% Template guidance (thesis-format.tex): 1.5 line spacing. setspace's
+% \onehalfspacing matches Word's 1.5 and leaves footnotes and captions single.
+\onehalfspacing
 
 \newcommand{\selecthungarian}{
 	\selectlanguage{magyar}
