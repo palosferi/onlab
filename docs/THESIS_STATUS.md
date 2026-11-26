@@ -536,8 +536,13 @@ adatlap; the 10-19 hitelesítés needed nothing from the student).
    GitHub credentials).
 2. **Write the thesis** (submission 2026-12-11 12:00). The skeleton is in
    `szakdolgozat/` since 2026-11-14 (BME LaTeX template v1.1.2, Hungarian,
-   builds with `latexmk -xelatex thesis.tex`); no text yet. The önlab report
-   and its documents moved under `onlab/`.
+   builds with `latexmk -xelatex thesis.tex`). **Writing started 2026-11-26**:
+   chapter stubs `content/{hatter,adatgyujtes,modszer,eredmenyek,elemzes,osszegzes}.tex`
+   (headings only). Workflow: Claude writes a fact sheet per chapter
+   (`docs/writing/ch*_facts.md`, English bullets), the student writes the
+   Hungarian prose, Claude reviews it against the repo. Every AI use goes into
+   `docs/writing/AI_LOG.md` for the nyilatkozat table. Chapter 3 first. The
+   önlab report and its documents moved under `onlab/`.
    `docs/SZAKDOLGOZAT_temavazlat.md` still describes the drift plan, and its
    schedule had a zeroth draft to the konzulens by the end of November. Points
    the text must carry:
