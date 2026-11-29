@@ -25,9 +25,13 @@ where it lives in the repo.
     the bridge lines), and we have a control port for NEWNYM.
   - Tor version: 0.4.8.10 for tb-main, 0.4.9.12 for S2 (from the manifests).
 - **obfs4: our own private bridge** on an Azure VM (resource group `wf-thesis`,
-  static IP). Why private: (fill in — your reasons; e.g. a public bridge's load
-  and availability are outside our control, and a private one is the same
-  bridge for every visit). Don't print the bridge line or IP.
+  static IP). Why private: in the spring the volunteer bridge stopped answering
+  mid-study, and five replacements from bridges.torproject.org were all
+  unreachable the same afternoon (a known BridgeDB problem: it hands out
+  offline bridges). A private bridge is the same bridge for every visit.
+  Configured with `PublishServerDescriptor 0` and `BridgeDistribution none`, so
+  it is never published (`setup_obfs4_bridge.sh`, `docs/LONGITUDINAL_SETUP.md`
+  §1b). Don't print the bridge line or IP.
 - **Snowflake**: the client is lyrebird; bridge lines taken from Tor Browser's
   bundle. Traffic goes over WebRTC (UDP) to short-lived volunteer proxies.
 - Baseline guard **not pinned**. An earlier pin with `StrictNodes 1` stopped
@@ -44,9 +48,9 @@ where it lives in the repo.
   docstring of `scripts/collection/collect_tb.py`.)
 - Tool: **tbselenium** (Selenium + geckodriver), headless, Tor Browser pointed
   at our running Tor instance of the arm (`USE_RUNNING_TOR`).
-- Browser engine: Firefox **140.16.0** ESR in every capture. **Check the Tor
-  Browser version number on the server** (`tor-browser/Browser/...`), the
-  manifest only has the Firefox one.
+- **Tor Browser 15.0.23** (GPG-verified download), Firefox 140.16.0 ESR engine
+  in every capture; geckodriver 0.36; tbselenium in its own venv with
+  Selenium 4.28.1 (tbselenium breaks on ≥ 4.29). Headless, no Xvfb needed.
 
 ## 3.3 Az oldalhalmazok
 

@@ -5,6 +5,12 @@
 
 \section{Mérési környezet}\label{sec:kornyezet}
 % TODO: szerver, három Tor-példány egymás mellett, saját obfs4-híd, Snowflake
+% A te nyers mondatod, a 3.5-ből áthozva (ide illik, a hálózati útról szól):
+% A szerveren levo tor browser elinditja a folyamatot a 3 transport lehetoseg
+% kozul az egyiken, az elinditja a kerest a halozaton udpn vagy tcpn keresztul a
+% transporttol fuggoen. a szerverrol kilepve, az elso tor hop fele a szerveren
+% futo tcpdump elkapja a csomagokat. a keres atmegy ahalozaton, elerve a
+% weboldalt, mire az visszakuldi a
 
 \section{Valódi Tor Browser automatizálása}\label{sec:tbselenium}
 % TODO: miért nem Chromium (önlab), tbselenium
@@ -13,10 +19,91 @@
 % TODO: S2 (lefedettségi) és tb-main (célzott), nem megfigyelt és háttér-oldalak
 
 \section{Ütemezés}\label{sec:utemezes}
-% TODO: kötegek, összefésült karok, miért
+% Összerakva a saját válaszaidból (docs/writing/ch3_interview.md, 3.4).
+% Döntsd el: "batch"/"slot" angolul marad, vagy "köteg"/"rés" (első
+% előfordulásnál zárójelben az angol).
+
+Ha a három transzportot egymás után, transzportonként külön gyűjtöttem volna,
+akkor az adatba zaj került volna a weboldalak időbeli változásának formájában.
+% TODO (opcionális, a legerősebb érv): ez nem csak zaj, hanem keveredés: a
+% transzportok közötti különbség összemosódna a napok közötti különbséggel, és
+% nem lehetne eldönteni, melyik okozza a pontosság esését.
+
+Ezért a gyűjtést 40 batchre osztottam. Egy slot egy adott megfigyelt oldal
+három látogatásából áll, amelyeket a három kar közvetlenül egymás után,
+véletlen sorrendben végez. Egy batch az összes megfigyelt oldal egy slotjának
+összessége, kiegészítve a nem megfigyelt és a háttérfüles látogatások egy
+részével, véletlenszerűen összekeverve.
+
+Az időrendi felosztásnál minden oldal utolsó 20\%-nyi látogatása kerül a
+teszthalmazba. Ha a karok teszthalmazai más időpontokból, más napokból
+gyűjtenének forgalmat, akkor az adatban benne lenne az a hiba, hogy a
+Tor-hálózat és az adott weboldalak is változtak. Az összefésült ütemezés miatt
+a vágás mindhárom karnál ugyanabban az időpontban történik.
+% TODO (opcionális): miért időrendi és nem véletlen felosztás (a támadó is
+% előbb tanít, aztán később támad; véletlen felosztásnál szinte azonos idejű
+% látogatások kerülnének a tanító- és a teszthalmazba is).
+% TODO (ábra): az összefésülés ábrája (egymás után vs. összefésülve), mint a
+% walkthrough oldalon; ha kell, megrajzolom, és az AI-naplóba kerül.
 
 \section{Egy látogatás menete}\label{sec:latogatas}
-% TODO: indítás, rögzítés, betöltés, lecsengés, utólagos szűrés, NEWNYM
+% Összerakva a saját válaszaidból (docs/writing/ch3_interview.md): csak sorrend,
+% helyesírás, ékezetek és tárgyi javítások. Olvasd fel, és írd át, ami nem úgy
+% hangzik, ahogy te mondanád. A TODO-k a hiányzó részek: ezeket te mondod el.
+
+Elindítom a Tor Browsert, amely az ütemezés által kijelölt Tor-példánynak
+(baseline, obfs4 vagy Snowflake) adja át az adatokat, és a forgalom a
+Tor-áramkörön, a Tor-hálózaton keresztül éri el a weboldalt. A forgalmat a
+szerveren futó \texttt{tcpdump} rögzíti. A sorrend kötött: először a böngésző
+indul el, csak utána a \texttt{tcpdump}, és egy másodperc múlva kezdődik az
+oldal betöltése.
+
+Ha a \texttt{tcpdump}ot előbb indítanám el, mint a Tor Browsert, akkor minden
+egyes pcap-fájl zajos lenne, mert a Tor Browser is lekér dolgokat az
+internetről, és ez összevegyülne az igazi forgalommal. Ugyanezért a rögzítés a
+böngésző bezárása előtt áll le.
+% TODO (opcionális): a DF a forgalom elejét olvassa (az első 10000 cellát), így
+% a zaj épp oda kerülne, ahová a modell néz.
+
+Egy fix időablak, mint például az önlabban használt 18 másodperc, azért nem
+megfelelő, mert egy gyors oldalnál az oldalbetöltés utáni forgalmat is
+elkapnám, ami zajossá teszi a mintát. Egy lassú, Snowflake-alapú betöltésnél
+pedig nem is biztos, hogy az oldal be tud tölteni az adott időablakon belül.
+Ezért csak akkor állítom le a rögzítést, amikor a böngésző már két másodperce
+nem kezdett új erőforrást betölteni; erre legfeljebb 15 másodpercig várok,
+utána még egy másodpercet rögzítek. Az oldal betöltésére minden karon
+ugyanaz, 120 másodperces időkorlát vonatkozik.
+
+Az obfs4-híd fix, míg a Snowflake-nél az önkéntes proxy változhat, akár a
+kapcsolat közben is. A baseline-nál pedig azért kell utólag szűrni, mert a
+guard nincs rögzítve, így ha a rögzítés közben változik, egy az elején megadott
+szűrő a forgalom végét már nem kapta volna el. Így fontos, hogy az obfs4-nél
+már az elején legyen szűrő, míg a baseline-nál és a Snowflake-nél rugalmas legyen a
+szűrés. A pcap levágásának módja az, hogy a rendszer fél másodpercenként
+megnézi, milyen portokat és milyen címeket használ a Tor-folyamat, és a
+látogatás után minden más forgalom, amely nem ezeket használja, eldobódik.
+% TODO (opcionális): mindkét esetet (Snowflake-portváltás, második guard)
+% láttad a próbagyűjtésekben; ez a bizonyíték, egy félmondat elég.
+
+Minden látogatás után \texttt{NEWNYM} jelet küldök a Tornak, mert fontos, hogy
+minden látogatás különböző áramkört használjon. Ha két egymás utáni látogatás
+ugyanazt az áramkört használná, akkor a gépi tanulási modell nem feltétlenül
+arra tanulna rá, hogyan néz ki a weboldal, hanem arra, hogyan néz ki az adott
+áramkör. A \texttt{NEWNYM} ezt úgy valósítja meg, hogy lecseréli a köztes
+(middle) és a kilépő (exit) csomópontot, a guard viszont ugyanaz marad. Ez
+fontos, mert így a támadó nézőpontja ugyanaz marad: a támadómodellemben a
+támadó a forrás és a guard között helyezkedik el.
+
+Onnan tudom, hogy egy látogatás sikerült-e, hogy van elkapott csomag, a
+böngésző ugyanazon az oldalon van, amelyet lekértem, és nem telt el a
+maximális 120 másodperc, így időtúllépés sem történt. Egy sikertelen
+látogatást ugyanúgy elmentem, de egy másik mappába. A sikertelenek közé
+tartozik a blokkolt, az időtúllépéses és az átirányított látogatás, és így
+tovább.
+% TODO (rövid kiegészítés, ha akarod): az is hiba, ha hibaoldal vagy ellenőrző
+% (challenge) oldal jelenik meg; minden próbálkozás bekerül a manifestbe (ebből
+% lesz a 3.6 táblázata); hálózati hibánál egy újrapróbálkozás jár, blokkolásnál
+% és átirányításnál nem, mert ott az oldal viselkedik így.
 
 \section{Az összegyűjtött adathalmaz}\label{sec:adathalmaz}
 % TODO: táblázat a darabszámokkal, hibák megoszlása

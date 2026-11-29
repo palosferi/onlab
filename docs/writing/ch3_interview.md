@@ -1,0 +1,134 @@
+# Chapter 3 interview — the student's own answers, verbatim
+
+Raw material for the text: the student's words, unedited. Claude asks, the
+student answers; this file only records the answers. Notes in [brackets] are
+Claude's feedback, not text to use.
+
+## 3.5 Egy látogatás menete
+
+**1. Mi történik egy látogatás elején, milyen sorrendben?**
+
+> Elindítom a Tor browsert, aztán az odaadja az egyik Tor versionnek baseline-nak
+> OBFS4-nek, vagy Snowflake-nek az adatokat, a TCP dump recorddal, és átmegy a Tor
+> circuiten, a Tor networkön, majd eléri a weboldalt.
+
+[Use "Tor-példány", not "version". Order in the code: browser → tcpdump → 1 s →
+page load. The arm is set by the schedule (→ 3.4). The network-path part fits
+3.1 too.]
+
+**2. Miért indul előbb a böngésző, mint a tcpdump?**
+
+> Hogyha a TCP-dumpot azért indítanánk el, mint hogy a Tor browsert elindítjuk,
+> akkor zajos lenne minden egyes pcap file, minden egyes traffic adat, mert a Tor
+> browser is lekér dolgokat az internetről, és az összevegyülne az igazi
+> traffikkal.
+
+["azért" → "előbb". Optional: the same at the end (tcpdump stops before the
+browser quits); DF reads the trace from the start, so the noise would sit where
+the model looks.]
+
+**3. Mikor áll le a rögzítés, miért nem fix 18 s?**
+
+> A fixidőablak, mint például az önabban lévő 18 másodperc azért nem megfelelő.
+> Mert egy gyors oldalnál az oldalbetöltés utáni trafikot is elkapjuk, ami zajossá
+> teszi a forgalmat. Egy lassú snowflake alapú betöltésnél pedig például az oldal
+> nem is biztos, hogy be tud tölteni az adott időablakon belül. Ezért fontos, hogy
+> csak akkor állítsuk le az elkapást, mikor egy-két másodperce már nem jött trafik.
+
+[Fix the last sentence: the criterion is not "no traffic" but "no new resource
+started" (browser's Resource Timing API) for 2 s, max 15 s, then 1 s more; page
+load timeout 120 s on every arm. "No traffic" may never happen (keep-alives).
+"önabban" → "önlabban".]
+
+**4. Miért utólag szűrsz a baseline-nál és a Snowflake-nél, és miért kivétel az obfs4?**
+
+> Az OBFS 4 híd fix míg a Snowflake híd az változhat. Még akár kapcsolat közben
+> is. Így fontos, hogy OBFS-nél legyen szűrő, még baseline-nál és Snowflake-nél
+> flexibilisek legyünk.
+
+[Snowflake: the volunteer *proxy* (and its UDP port) changes, not the Snowflake
+bridge. Baseline reason missing: unpinned guard, Tor may open a connection to a
+second guard mid-visit. Concrete mechanism: every 0.5 s record the ports/peers
+the Tor process uses, cut the pcap to them afterwards. Both cases seen in the
+pilots. "még" → "míg".]
+
+**5. Mi történik a látogatás után: siker/hiba, NEWNYM?**
+
+> Azért küldök nyúni, mert minden látogatás után mert fontos, hogy a az összes
+> elkapás per látogatás különböző áramkört használjon.
+
+["nyúni" = NEWNYM. Add why: independent samples; same circuit = same
+middle/exit and latency, the model could learn the circuit, not the site.
+NEWNYM keeps the guard, so the attacker's vantage point stays the same.
+Missing: classification (ok / load_timeout / load_error / blocked /
+redirected / empty / browser_error), failed pcaps moved to `_rejected/`, every
+attempt in the manifest, one retry only for network-caused failures, not for
+blocked/redirected.]
+
+**4b, 5b, 5c (follow-ups, one message):**
+
+> A baseline-nál azért kell utólag szűrni, mert nincs fixálva a guard relay,
+> ezért hogyha forgalom elkapás közben változik, és az elején lefixáltuk volna,
+> szűréssel, akkor a végét nem kapta volna el. A forgalomnak. A vágás a
+> gyakorlatban úgy működik, hogy browser elmondja, hány resource betöltésére
+> vár. És hogyha ez a megadott idő tartam alatt például 2 másodperc, nem
+> változik, utána még 1 percig recordol, vagyis elkap forgalmat. A rendszer
+> utána pedig lezárja. Ha 2 egymás utáni látogatás ugyanazt az áramkört
+> használná, akkor a machine learning modell nem feltétlenül arra tanulna rá,
+> hogy mi hogy néz ki a weboldal, hanem arra, hogy néz ki az adott áramkör. A
+> newnym ezt a változást úgy valósítja meg, hogy megváltoztatja a middle és az
+> end relay-t, viszont a guard relay marad ugyanaz, hiszen az fontos, hogy a
+> támadó szempontja ugyanaz maradjon. Aki a guard relay és a forrás között van,
+> a mi támadó modellünkben. Egy sikertelen látogatást ugyanúgy elmentünk, de
+> egy másik mappába, egy másik helyre. Sikertelenek közé tartozik a rejected, a
+> timeout, a redirect és így tovább. Onnan tudjuk, hogy egy látogatás
+> sikerült-e, hogy van elkapott csomag, ugyan ott van a böngésző mint ahonnan
+> lekértük az adatot, és nem volt kihasználva a maximum 120 másodperc, így nem
+> lett timeout sem.
+
+[The "vágás" part describes the stop rule (already in para 3), not the cut;
+"1 percig" → 1 másodpercig. The cut: every 0.5 s the ports/addresses the Tor
+process uses are recorded, other packets are dropped afterwards (4c, still to
+answer). "rejected" is the folder, not a status. "end relay" → exit.]
+
+**4c. Hogyan működik a pcap levágása?**
+
+> Békebb levágásának módja az, hogy rendszer fél másodpercenként nézi meg, hogy
+> milyen portokat, milyen címeket használ a forgalom, és minden más forgalom,
+> amely nem ezeket használja, az eldobódik.
+
+["Békebb" = "A pcap" (dictation). "a forgalom" → "a Tor-folyamat"; the drop
+happens after the visit.]
+
+## 3.4 Ütemezés
+
+**1. Miért nem gyűjtötted a transzportokat egymás után?**
+
+> Ha batchekben gyűjtöttem volna 3 különböző transportot, akkor az adatba zaj
+> került volna a weboldalak időbeli változásának formájában.
+
+["batchekben" → "egymás után, transzportonként külön" (the real method uses
+batches). Stronger than noise: transport and time would be confounded, a drop
+between arms could be the transport or the days. The Tor network changes too
+(load, relays).]
+
+**2. Mi egy batch és egy slot?**
+
+> egy slot, az egy adott megfigyelt oldal háromkar által közvetlenül egymás után
+> meglátogatott forgalma. Egy batch az összes megfigyelt oldal egy slotjának
+> összessége.
+
+["forgalma" → "látogatásai". Arms in random order within a slot. Batch k also
+holds ~1/40 of the unmonitored (3 arms) and background (baseline only) visits,
+and is shuffled. 40 batches = 40 visits per monitored site.]
+
+**3. Miért kell, hogy a tesztvágás minden karnál ugyanakkor legyen?**
+
+> Mert különben akarok teszthalmazai más időpontokból, más napokból
+> gyűjtenének forgalmat, így az adatban benne lenne az a hiba, hogy a Tor
+> hálózat és az adott weboldalak is változtak.
+
+["akarok" = "a karok" (dictation). Correct.]
+
+Also in 3.5 already (moved later to 3.1): the paragraph in adatgyujtes.tex
+about the network path.
