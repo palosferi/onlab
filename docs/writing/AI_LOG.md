@@ -11,6 +11,7 @@ table's rows.
 | 2026-11-26 – | Other: interview prompts | Claude (Claude Code) | ch. 3, 4 | Asked questions about my own work, each with a factual tip (numbers, settings from my code); I answered by dictation, in ch. 4 largely following the tips (answers kept verbatim in docs/writing/ch3_interview.md) |
 | 2026-11-29, 12-06 | Other: editing own text | Claude (Claude Code) | ch. 3, 4, 5 | Put my dictated answers in order as paragraphs; fixed spelling, accents, grammar and factual errors; no new content (gaps left as TODO for me) |
 | 2026-12-06 | Data Visualization | Claude (Claude Code) | ch. 3 and 5 tables | Set the environment, dataset counts and result numbers as LaTeX tables from the manifests and result files |
-| 2026-12-06 | Literature | Claude (Claude Code) | bib | BibTeX entries for the cited papers (DF, Clopper-Pearson) |
+| 2026-12-06 | Literature | Claude (Claude Code) | bib | BibTeX entries for the cited papers (DF, Clopper-Pearson, Tor, Cherubin, obfs4, Snowflake, Juarez, Tranco, Random Forest); placed the citations |
+| 2026-12-07 | Other: reuse of own text | Claude (Claude Code) | ch. 2 | Copied my own paragraphs from the önlab report into chapter 2, with minimal adjustment |
 | | Program Code Generation | Claude (Claude Code) | whole project | Collection and evaluation code was written with Claude Code's help throughout (fill in a fair estimate) |
 | | Data Visualization | Claude (Claude Code) | figures | `src/thesis_figures.py` and the figures (check and fill in) |
