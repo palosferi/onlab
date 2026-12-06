@@ -1,13 +1,20 @@
 %----------------------------------------------------------------------------
 \chapter{Eredmények}\label{chap:eredmenyek}
 %----------------------------------------------------------------------------
+% Szöveg: a 12-06-i diktálásodból összerakva (docs/writing/ch3_interview.md).
 % Az ábrák és táblázatok a mérési fájlokból készültek (figures/*.json,
 % figures/thesis/*.pdf). A szöveg a te diktálásodból lesz: a TODO-k helyére.
 % Minden szám három seed (42, 43, 44) átlaga ± szórása.
 
 A fejezet fő eredményeit az S2 adathalmazon mutatom be; a tb-main eredményei
 a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
-% TODO (te mondod el, kérdés 1): egy-két mondat bevezetés: mit fogsz látni.
+Ez a fejezet a kísérletek eredményeiről szól: a zárt és a nyílt világról,
+a transzportok közötti átvitelről, vagyis arról, melyik irányok működnek jól
+és melyikek rosszul, valamint a leave-one-out és a pooled tanításról. Szót
+ejtek a célforgalomról, vagyis arról, mennyibe kerül a támadónak egy új
+transzport, és a háttérfüles kísérletről, amely egyfajta valóságpróbaként azt
+vizsgálja, mi történik, ha a vizsgált oldal mellé más forgalom is keveredik.
+Végül a tanulási görbét és a két oldalhalmaz közötti különbségeket mutatom be.
 
 \begin{table}[ht]
   \centering
@@ -44,7 +51,15 @@ a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
 \end{table}
 
 \section{Zárt világ transzportonként}\label{sec:zart}
-% TODO (kérdés 2): értelmezés.
+Zárt világban mindhárom transzport pontossága 90\% fölötti, ha ugyanazon a
+transzporton tanítok és tesztelek (\ref{tab:fo-eredmenyek}.~táblázat). Ez azt
+jelenti, hogy ha a támadó nem csak a baseline Tor-forgalomra, hanem az
+obfuszkációs eszközökre is felkészül egy-egy modell tanításával, akkor élesben
+is jól fel fogja ismerni a weboldalakat. Így például egy olyan támadó, aki
+obfs4-forgalmon tanít, és az áldozat obfs4-forgalmát akarja felismerni,
+rendkívül sikeres lesz; az obfs4 ellene nem nyújt érdemi védelmet.
+% TODO (te mondod el): miért a Snowflake a leggyengébb (92,0%)? Tipp: a proxy
+% látogatás közben is változhat, a forgalma zajosabb.
 
 \section{Transzportok közötti átvitel}\label{sec:atvitel}
 
@@ -53,10 +68,35 @@ a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
   \includegraphics[width=0.62\textwidth]{../figures/thesis/s2_cross_matrix.pdf}
   \caption{A DF pontossága, ha az egyik transzporton tanítom és egy másikon tesztelem (S2)}\label{fig:cross}
 \end{figure}
-% TODO (kérdés 3): értelmezés.
+Az átvitelnél a tanítást és a tesztet különböző transzporton végzem
+(\ref{fig:cross}.~ábra). A baseline-on tanított, obfs4-en tesztelt modell
+39,2\%-os, a baseline-on tanított, Snowflake-en tesztelt 42,4\%-os, az
+obfs4-en tanított, baseline-on tesztelt 47,4\%-os, az obfs4-en tanított,
+Snowflake-en tesztelt 51,0\%-os, a Snowflake-en tanított, baseline-on tesztelt
+71,4\%-os, a Snowflake-en tanított, obfs4-en tesztelt pedig 41,8\%-os
+pontosságot ér el. Ebből tisztán látszik, hogy a Snowflake-ről a baseline-ra
+való átvitel működik messze a legjobban, a baseline-ról az obfs4-re való pedig
+a legrosszabbul. A számokból azt vonhatjuk le, hogy ha a támadónak csak egy
+transzporton való tanításra van erőforrása, akkor a Snowflake éri meg a
+legjobban, az obfs4 a második, a baseline-on tanított modell pedig a
+leggyengébb eredményt éri el.
+% TODO (egy mondat): melyik lóg ki? Az obfs4-en bármelyik másik transzporton
+% tanított modell csak 39-42%-ot ér el; az okát a 6. fejezet mutatja meg.
 
 \section{Leave-one-out és vegyes tanítás}\label{sec:pooled}
-% TODO (kérdés 4): értelmezés.
+Leave-one-out esetben, azaz ha a harmadik transzportot kihagyom a tanításból,
+és azon tesztelek, a baseline-on 73,4\%-os, az obfs4-en 42,9\%-os, a
+Snowflake-en 54,9\%-os pontosságot kapok. Ez azt mutatja, hogy az obfs4
+kihagyása fáj a legjobban a támadónak, a baseline-é pedig messze a legkevésbé.
+Vagyis ha a támadónak csak kétféle forgalomra van erőforrása, egyértelműen a
+baseline-t éri meg kihagyni.
+
+Ha mindhárom transzporton együtt tanítok, ugyanúgy 90\% fölötti értékeket érek
+el, mint amikor külön tanítom a modelleket (97,2 / 98,5 / 94,0\% a 97,7 / 96,7
+/ 92,0\%-kal szemben), vagyis az együttes tanítás nem kerül semmibe. Ebből
+látszik, hogy egy felkészült támadó ellen a transzport nem nyújt menekvést.
+Az együttes tanítás során is a Snowflake érte el a legkisebb pontosságot, ami
+azt mutatja, hogy a három közül kissé ez a legellenállóbb.
 
 \section{Mennyi célforgalom kell? (R1)}\label{sec:r1}
 
@@ -65,10 +105,27 @@ a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
   \includegraphics[width=0.7\textwidth]{../figures/thesis/s2_budget.pdf}
   \caption{Pontosság a cél transzporton, ha a baseline-tanítóadat mellé oldalanként $k$ célforgalmat adok (S2)}\label{fig:r1}
 \end{figure}
-% TODO (kérdés 5): értelmezés.
+Ha a baseline-forgalom mellé oldalanként különböző számú obfs4-forgalmat adok
+a modellnek, az drasztikusan növeli a hatékonyságát (\ref{fig:r1}.~ábra): 0
+obfs4-forgalom esetén 39,2\%, 10 obfs4-forgalom esetén már 93,8\% a
+pontosság. A Snowflake-kel ugyanez a logika hasonlóan drasztikus növekedést
+ad, azonban 10 Snowflake-forgalommal oldalanként még mindig csak 72,1\%, és az
+összessel is csak 92,9\% a pontosság, ami mutatja, hogy a Snowflake-re
+nehezebb felkészülni.
+% TODO (te mondod el): miért kell a Snowflake-hez több minta? Nem a hálózati
+% lassúság miatt (a cellás bemenet nem tartalmaz időzítést), hanem mert a
+% forgalma zajosabb: változó proxyk, a kis datagramok rosszul kerekednek
+% cellákra, egy oldalon belül is nagyobb a szórás. Az obfs4 eltolódása viszont
+% szabályos, ezért már egyetlen minta oldalanként 39-ről 80%-ra emeli. (A
+% diktálásod "lassúság" része ezért maradt ki.)
 
 \section{Háttérfül}\label{sec:hatterful}
-% TODO (kérdés 6): értelmezés.
+A háttérfüles kísérletnél a tiszta modell mindössze 16,0\%-ot ér el, ami
+mutatja, mennyire bezavar egy másik weboldal párhuzamos TCP-forgalma a
+felismerésbe. A háttérfület is látott modell is csak 19,8\%-ot ér el; a
+tb-mainen ez 19,0, illetve 28,2\%. Ezekből a számokból egyértelműen látszik,
+hogy a háttérfüles tanítás nagyon keveset segít, és hogy a háttéroldal
+0,5--3 másodperccel a cél előtti indulása milyen sokat zavar.
 
 \section{Nyílt világ, halmazméret és precizitás (R2, R3)}\label{sec:nyilt}
 
@@ -111,7 +168,24 @@ a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
 
 % R2: k megfigyelt oldal, baseline, S2: TPR 90,0/87,8/94,5/94,3 %; precizitás
 % 1 %-nál 90,8 ± 9,7 / 53,6 ± 23,0 / 66,0 ± 25,5 / 32,6 ± 11,2 % (k = 5/10/20/50).
-% TODO (kérdés 7): értelmezés (nyílt világ, R2, R3).
+A nyílt világban küszöb nélkül a TPR 89 és 94\% között, az FPR 34 és 49\%
+között mozgott (\ref{tab:nyilt}.~táblázat). 1\%-os bázisrátánál az S2
+baseline legjobb precizitása mindössze kb. 30\% volt
+(\ref{tab:precizitas}.~táblázat, \ref{fig:precizitas}.~ábra). Érdekesség, hogy
+az obfs4-nél 288 nem megfigyelt forgalomból egy hamis pozitív sem volt; ez az
+alacsony nem megfigyelt forgalomszám viszont a tartományt eléggé nagyra, 33
+és 100\% közöttire növeli.
+
+Öt megfigyelt oldalnál 91\%, 10-nél 54\%, 20-nál 66\%, 50-nél 33\% volt a
+precizitás. Érdekes, hogy a 10 oldalas eset a kakukktojás, mivel a megfigyelt
+oldalak számának duplájára növelése után az elvárt csökkenés helyett nőtt a
+precizitás; ez az eltérés azonban a nagy szórás ($\pm$23 és $\pm$26
+százalékpont) miatt nem biztos, hogy valódi. Az viszont látszik, hogy 50
+megfigyelt oldalnál 1\%-os bázisrátánál a riasztásoknak csak mintegy harmada
+helyes, ami csökkenti a támadás használhatóságát a valós életben.
+% Claude kiegészítése: a "nagy szórás" félmondat (a szórás a mérési fájlból).
+% TODO (egy mondat): mitől lesz használhatóbb? Kevesebb megfigyelt oldal ->
+% nagyobb precizitás (5 oldalnál 91%).
 
 \section{Tanulási görbe (R4)}\label{sec:r4}
 
@@ -120,7 +194,20 @@ a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
   \includegraphics[width=0.62\textwidth]{../figures/thesis/s2_curve.pdf}
   \caption{Zárt világú pontosság a baseline-on az oldalanként használt tanítóforgalmak számának függvényében (S2)}\label{fig:r4}
 \end{figure}
-% TODO (kérdés 8): értelmezés.
+Azt is vizsgáltam, mennyi adatot kell gyűjtenie a támadónak ahhoz, hogy a
+modellje pontos legyen (\ref{fig:r4}.~ábra). Oldalanként 5 tanítóforgalommal
+kb. 80\%, 10-zel 91\%, 15-tel 94\%, 20-szal 95,6\% volt a pontosság, az
+összessel pedig 97,7\%. Ahogy vártuk, a legnagyobb javulás az első lépcsőnél
+van, utána egyre kisebb mértékben nő a modell pontossága.
+% TODO (egy mondat): következtetés: oldalanként 15-20 forgalom már elég.
 
 \section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
-% TODO (kérdés 9): értelmezés.
+Az S2 és a tb-main közötti különbségekkel zárom a fejezetet. Az S2-n a
+transzporton belüli pontosság jobb, bár nem drasztikusan: 97,7\% a 94,6\%-hoz
+képest. Az átvitel viszont jól láthatóan rosszabb: a baseline--obfs4 átvitel
+például 39\% az 55\%-hoz képest, a Snowflake--baseline átvitel pedig 71\% a
+88,5\%-hoz képest. Fontos azonban kiemelni, hogy a két oldalhalmaz
+összevetésénél vigyázni kell, mert a két gyűjtés között a kísérleti környezet
+is változott: a szerver operációs rendszere és a Tor verziója is más volt.
+% TODO (opcionális): mi lehet az ok? (pl. a népszerű oldalak jobban
+% hasonlítanak egymásra, így kisebb eltolódás is összekeveri őket).
