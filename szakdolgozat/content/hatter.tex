@@ -11,18 +11,30 @@
 A Tor célja a felhasználók anonimitásának megőrzése, ugyanakkor a Tor
 hálózatba való belépési ponton látható forgalmi mintázatok alapján egy külső
 megfigyelő következtethet a meglátogatott weboldalakra~\cite{dingledine2004}.
-% TODO (kérdés A1): hogyan működik: hagymaszerű titkosítás, három csomópont
-% (guard, middle, exit), áramkör, 514 bájtos cella; ki mit lát.
+A Tor rétegzett titkosítással működik: a kliens és a szerver között három
+csomópont ül, amelyeken a forgalom átmegy: a guard, a middle és az exit
+csomópont. Ez a három együtt alkot egy áramkört. Erre azért van szükség, hogy
+az adatátvitel bármely résztvevője csak önmagáról és a két szomszédjáról
+tudjon, így egyik sem ismeri egyszerre a klienst és a szervert. A guard az
+első ugrás: tudja, ki a kliens, de nem tudja, hova megy, vagyis ki a szerver.
+Az exit fordítva: tudja, ki a szerver, hiszen tőle kapja a választ, de nem
+tudja, kinek válaszol, vagyis ki a kliens. A forgalom 514 bájtos cellákban
+halad.
 
 \section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
 %% önlab
 A Tor ökoszisztémában emellett megjelentek a forgalom elfedését célzó
 technikák, például az obfs4 pluggable transport~\cite{wiley2013obfs4}.
-% TODO (kérdés A2): miért kellenek (cenzúra, a Tor-forgalom felismerése és
-% blokkolása); hogyan működik az obfs4 (véletlennek látszó bájtfolyam, hossz-
-% és opcionálisan időzítés-elfedés, a hídcím nem nyilvános); hogyan működik a
-% Snowflake (broker, önkéntes WebRTC-proxyk, a Snowflake-híd)~\cite{bocovich2024}.
+A pluggable transportok azért vannak, hogy segítsék a Tor alapvető célját, az
+anonim böngészést. A Tor-forgalom cenzúrázott országokban könnyen
+felismerhető és blokkolható; ebben segítenek a pluggable transportok, amelyek
+a Tor-forgalmat elrejtik, obfuszkálják. Az obfs4 ezt véletlennek látszó
+bájtfolyammal éri el: kitölti a csomagokat, és az obfs4-hidak címei nem
+nyilvánosak. A Snowflake-nél a kliens egy broker segítségével kap egy
+önkéntes WebRTC-proxyt, és azon keresztül éri el a
+Snowflake-hidat~\cite{bocovich2024}. Ezzel segít elkerülni az ilyen
+cenzúrát.
 
 \section{Weboldal-ujjlenyomatozás}\label{sec:wf}
 
@@ -45,9 +57,18 @@ adatokétól. A tanítási és tesztelési adatok eloszlásának eltérése
 (eloszlás-eltolódás, domain shift) azt jelenti, hogy ugyanazon webhelyek
 forgalmi statisztikái megváltoznak a különböző környezetek között. Ebben a
 dolgozatban ezt nevezem átvitelnek.
-% TODO (kérdés A3): a támadó helye (passzív, a kliens és a guard között: helyi
-% hálózat, internetszolgáltató); a két fenyegetési modell (lefedettségi vs.
-% célzott) röviden, a 3.3. szakaszra hivatkozva.
+A támadó egy passzív megfigyelő a kliens és a guard, vagyis az első ugrás
+között. Ez lehet a helyi hálózat vagy az internetszolgáltató. Mindig
+titkosított csomagokat lát, hiszen a Tor-forgalom titkosított, de a forgalom
+metaadataiból tájékozódhat: látja a csomagok méretét, irányát, idejét, a
+köztük eltelt időt és így tovább.
+
+Két fenyegetési modellt alkalmazok. A célzott modell nálam abból áll, hogy
+specifikus, érzékeny témájú oldalakat vizsgálok, például magyar weboldalakat,
+hírportálokat és adatvédelmi oldalakat, míg a lefedettségi modellben a világ
+legnépszerűbb oldalait vizsgálom (\ref{sec:oldalhalmazok}.~szakasz). Mindkettőt
+azért alkalmazom, mert a konzulensem ébresztett rá, hogy nem csak célzott
+támadó lehetséges, hanem általános, lefedő is.
 
 \section{Deep Fingerprinting}\label{sec:df}
 
@@ -58,9 +79,12 @@ leíró statisztikák (pl. csomagszámok, bájtstatisztikák, időtartam,
 irányváltások) kerülnek a modell bemenetére. A másik a mélytanulási
 megközelítés, amely a reprezentációt közvetlenül az adatokból tanulja
 meg~\cite{sirinam2018}.
-% TODO (kérdés A4): mi a DF lényege (1D konvolúciós háló az irány-sorozaton,
-% védelmek ellen is erős; az eredeti cikkben ~98% zárt világban); a részletes
-% architektúra a 4. fejezetben van.
+A DF, vagyis Deep Fingerprinting (mély ujjlenyomatozás) lényege, hogy egy
+egydimenziós konvolúciós hálóból áll, és a forgalom irány-sorozatán tanul,
+teljesen kézi jellemzők nélkül. Az eredeti cikkben, amelyre ez az egész ötlet
+épül, zárt világban 98\%-os pontosságot ért el, és bizonyos védelmek ellen is
+erős volt~\cite{sirinam2018}. Ezért választottam ezt, a cikkből
+inspirálódva.
 
 \section{Kapcsolódó munkák és az önálló laboratórium}\label{sec:kapcsolodo}
 
@@ -68,8 +92,21 @@ meg~\cite{sirinam2018}.
 Korábbi kutatások~\cite{cherubin2022} rámutattak, hogy a WF támadások a Tor
 hálózat valós forgalmában is releváns fenyegetést jelentenek, ami indokolja a
 gyakorlati körülmények közötti vizsgálatukat.
-% TODO (kérdés A5): mit talált az önlab (Chromium, baseline + obfs4, Random
-% Forest és DF; DF: baseline 83,5 ± 1,5%, obfs4 72,7 ± 3,0%, zero-shot
-% 17,1 ± 2,4%), és mi új a szakdolgozatban (valódi Tor Browser, Snowflake,
-% összefésült gyűjtés, nyílt világ, háttérfül, két oldalhalmaz). Opcionális:
-% a többfüles forgalom korábbi vizsgálatai~\cite{juarez2014}.
+Az önlab egyszerűbb eszközökkel dolgozott, mert akkor még nem láttam, mekkora
+hatása van a kísérleti környezetnek a végeredményre, és le akartam
+egyszerűsíteni a saját dolgomat. Így Tor Browser helyett Chromiummal
+dolgoztam; a Snowflake akkor még ötletként sem merült fel, ezért baseline-nal
+és obfs4-gyel kísérleteztem. Az önlabban egy Random Forest~\cite{breiman2001}
+és egy Triplet MLP + KNN modellt hasonlítottam össze. A szakdolgozat elején a
+DF-et ugyanezen a tavaszi adaton futtattam: a pontosság baseline-on 83\%,
+obfs4-en 73\%, átvitelnél pedig 17\% volt. A Random Forestet támadóként a
+szakdolgozatban nem használom, mert úgy gondoltam, hogy a kísérlet
+életszerűségéhez nem tesz hozzá; a \ref{chap:elemzes}.~fejezetben csak
+elemzőeszközként szerepel.
+
+A szakdolgozatban a Tor Browser és a Snowflake mellett bevezettem az
+összefésült gyűjtést az időbeli zaj kiszűrésére, a nyílt világot és a
+háttérfület a támadói valóság közelítésére, valamint két oldalhalmazt.
+% Claude javítása: a diktálásban a DF az önlab része volt; az önlab-beszámoló
+% szerint ott Random Forest és Triplet MLP + KNN volt, a DF-et szeptemberben
+% futtattad a tavaszi adaton. Ellenőrizd, így emlékszel-e.

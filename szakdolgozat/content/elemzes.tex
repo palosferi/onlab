@@ -72,10 +72,13 @@ random forest~\cite{breiman2001} ugyanolyan mintát ad (\ref{fig:transfer-rf}.~�
 minden transzport jellemzőit a saját mediánjával és szórásával átskálázom,
 címkék nélkül, a baseline--obfs4 átvitel körülbelül 15\%-ról 65\%-ra javul. A
 Snowflake-nél ennél jóval kisebb javulást láthatunk (31\%-ról 49\%-ra).
-% TODO (te mondod el, 1-2 mondat): a fejezet következtetése: nyersen az
-% obfs4 van messzebb a baseline-tól, de az eltérése szabályos, egy egyszerű
-% átskálázás nagyrészt eltünteti; a Snowflake-é zaj, azt nem. Ezért volt elég
-% R1-ben egyetlen obfs4-forgalom oldalanként (39 -> 80%).
+Az obfs4 obfuszkációja szisztematikus, viszont átskálázás nélkül ez a
+transzport messzebb ül a baseline-tól, mint a Snowflake. A
+szisztematikusságból az adódik, hogy az átskálázásnak köszönhetően az
+obfuszkáció hatásának nagy része eltűnik, míg a Snowflake esetén az
+átskálázás nem tudja kiszűrni a transzport által behozott zajt.
+% TODO (opcionális félmondat): ezért volt elég az R1-ben oldalanként egyetlen
+% obfs4-forgalom (39 -> 80%).
 
 \section{Az elemzés korlátja}\label{sec:elemzes-korlat}
 A kísérletnek van egy fontos korlátja: a \texttt{tcpdump} segítségével

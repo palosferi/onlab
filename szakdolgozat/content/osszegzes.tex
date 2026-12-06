@@ -1,7 +1,34 @@
 %----------------------------------------------------------------------------
 \chapter{Összegzés}\label{chap:osszegzes}
 %----------------------------------------------------------------------------
+% Összerakva a 12-07-i diktálásodból (docs/writing/ch3_interview.md).
 
 \section{Az eredmények összefoglalása}
+% TODO (kérdés B1): 3-4 mondat: mit csináltál, és mi a három legfontosabb
+% eredmény.
+
 \section{Korlátok}
+
+Fontos megemlíteni a munka korlátait. Három seeddel és fix időrendi vágással
+dolgoztam. Egyetlen obfs4-híddal dolgoztam, ami azért fontos, mert az obfs4
+obfuszkációja a hídtól függ: a kitöltés méretét és módját a híd határozza meg.
+Az S2 és a tb-main oldalhalmaz között a környezet is változott, így a kettő
+közvetlen összehasonlítása nem teljesen fair. Az R3 küszöbét a teszthalmazon
+választottam, nem a tanítás során, így ez sem teljesen érvényes döntés a
+részemről.
+
+Rövid volt a gyűjtés: 4--5 nap alatt megvolt az egész, bár ezt egy hosszabb
+előkészítő, ötletelő és próbálkozó időszak előzte meg. Headless böngészővel
+dolgoztam: igaz, hogy Chromium helyett Tor Browserrel, de nem volt valódi
+kijelző, amelyen az automatizáció kattintgatott. Minden weboldalnak csak a
+főoldalát vizsgáltam. Eleinte az aloldalakra is ki akartam térni, de ezek
+weboldalanként annyira eltérőek, hogy ez nem fért volna bele egy szakdolgozat
+keretei közé. Végül a cellák bájtokból vannak visszaszámolva, nem a valódi
+Tor-cellákat látom; ez azonban a támadó szemszöge, így valós megoldás.
+
 \section{Továbblépési lehetőségek}
+
+Ha tehetném, több obfs4-hidat alkalmaznék, hogy különböző kitöltéseket is
+vizsgálhassak. Vizsgálnám az időbeli driftet, azaz hetente megismételném a
+gyűjtést. Nem csak a támadást, hanem a védelmeket is tesztelném. Több adatot
+gyűjtenék, több seeddel dolgoznék, és a többfüles forgalmat szétválasztanám.
