@@ -1,8 +1,52 @@
 %----------------------------------------------------------------------------
 \chapter{Miért esik a pontosság?}\label{chap:elemzes}
 %----------------------------------------------------------------------------
+% Ábrák és táblázat: src/transport_traffic.py, figures/traffic_s2.json.
+% A szöveg a te diktálásodból lesz: a TODO-k helyére.
 
-\section{Forgalmi jellemzők transzportonként}
-\section{obfs4: felfelé irányú felfújás}
-\section{Snowflake: zaj, nem átformálás}
-\section{Durva jellemzők és átskálázás}
+% TODO (kérdés 1): bevezetés.
+
+\section{Forgalmi jellemzők transzportonként}\label{sec:jellemzok}
+
+\begin{table}[ht]
+  \centering
+  \caption{Forgalmi jellemzők a baseline-hoz képest: az oldalankénti mediánok mediánja, a DF bemenetében (cellák, első 10\,000), S2 (zárójelben tb-main)}\label{tab:jellemzok}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & obfs4 / baseline & Snowflake / baseline \\
+    \midrule
+    bejövő cellák & $\times$1,04 (1,04) & $\times$1,29 (1,14) \\
+    kimenő cellák & $\times$1,75 (1,83) & $\times$1,19 (1,16) \\
+    kimenő bájtok & $\times$1,47 (1,54) & $\times$1,75 (1,69) \\
+    kimenő cellák aránya & $\times$1,60 (1,56) & $\times$0,95 (1,02) \\
+    irányváltások (löketek) & $\times$1,10 (1,11) & $\times$1,27 (1,17) \\
+    bejövő löket, medián hossz & $\times$0,70 (0,67) & $\times$1,09 (0,97) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_shift.pdf}
+  \caption{Oldalankénti arányok a baseline-hoz képest (S2; egy pont egy oldal)}\label{fig:shift}
+\end{figure}
+% TODO (kérdés 2): a sorrend megmarad.
+
+\section{obfs4: felfújt kimenő forgalom}\label{sec:obfs4}
+% TODO (kérdés 3).
+
+\section{Snowflake: zaj, nem átformálás}\label{sec:snowflake}
+% TODO (kérdés 4).
+
+\section{Durva jellemzők és átskálázás}\label{sec:atskalazas}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_transfer.pdf}
+  \caption{Átviteli pontosság: random forest 8 durva jellemzőn, nyersen és transzportonként átskálázva, a DF-fel összevetve (S2)}\label{fig:transfer-rf}
+\end{figure}
+% TODO (kérdés 5).
+
+\section{Az elemzés korlátja}\label{sec:elemzes-korlat}
+% TODO (kérdés 6).
