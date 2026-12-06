@@ -1,20 +1,75 @@
 %----------------------------------------------------------------------------
 \chapter{Háttér}\label{chap:hatter}
 %----------------------------------------------------------------------------
-% Sok minden átvehető az önlab beszámolóból (onlab/irasbeli_beszamolo), saját szöveg.
+% A "%% önlab" jelű bekezdések a saját önlab-beszámolódból jönnek
+% (onlab/irasbeli_beszamolo), szó szerint vagy minimális igazítással.
+% A TODO-k a 12-07-i utolsó kérdéskörből lesznek.
 
-\section{A Tor működése}
-% TODO: onion routing, guard / middle / exit, cellák (514 bájt), áramkörök
+\section{A Tor működése}\label{sec:tor}
 
-\section{Pluggable transportok: obfs4 és Snowflake}
-% TODO: miért kellenek (cenzúra), obfs4: álcázás, hosszkitöltés; Snowflake: WebRTC, önkéntes proxyk
+%% önlab
+A Tor célja a felhasználók anonimitásának megőrzése, ugyanakkor a Tor
+hálózatba való belépési ponton látható forgalmi mintázatok alapján egy külső
+megfigyelő következtethet a meglátogatott weboldalakra~\cite{dingledine2004}.
+% TODO (kérdés A1): hogyan működik: hagymaszerű titkosítás, három csomópont
+% (guard, middle, exit), áramkör, 514 bájtos cella; ki mit lát.
 
-\section{Weboldal-ujjlenyomatozás}
-% TODO: a támadó helye (passzív, kliens és guard között), zárt és nyílt világ,
-% fenyegetési modellek (lefedettségi vs. célzott)
+\section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
-\section{Deep Fingerprinting}
-% TODO: Sirinam et al. 2018, bemenet (irány-szekvencia), architektúra röviden
+%% önlab
+A Tor ökoszisztémában emellett megjelentek a forgalom elfedését célzó
+technikák, például az obfs4 pluggable transport~\cite{wiley2013obfs4}.
+% TODO (kérdés A2): miért kellenek (cenzúra, a Tor-forgalom felismerése és
+% blokkolása); hogyan működik az obfs4 (véletlennek látszó bájtfolyam, hossz-
+% és opcionálisan időzítés-elfedés, a hídcím nem nyilvános); hogyan működik a
+% Snowflake (broker, önkéntes WebRTC-proxyk, a Snowflake-híd)~\cite{bocovich2024}.
 
-\section{Kapcsolódó munkák}
-% TODO: általánosítás, időbeli drift, transzportok közötti eredmények az irodalomban
+\section{Weboldal-ujjlenyomatozás}\label{sec:wf}
+
+%% önlab
+A weboldal-ujjlenyomatozás (website fingerprinting, WF) során a támadó nem a
+hálózati forgalom tartalmát, hanem annak metaadatait (csomagméret, irány,
+érkezési idők) figyeli meg, és ezekből próbálja azonosítani a meglátogatott
+weboldalt. A probléma tipikusan egy felügyelt osztályozási feladat, ahol
+minden weboldal egy önálló osztályt képvisel, a mintákat pedig a
+weboldal-látogatások forgalmi lenyomatai alkotják. Zárt világú (closed-world)
+beállításban kizárólag előre ismert osztályok léteznek, nyílt világban
+(open-world) viszont megjelenik egy aggregált ,,egyéb'' kategória is, amely az
+ismeretlen webhelyeket foglalja magában.
+
+%% önlab
+A zero-shot beállítás esetén a modell kiértékelése olyan forgalmon történik,
+amely eltérő környezetből származik (pl. baseline adaton történő betanítás
+után obfs4 forgalmon), így a tesztadatok jellemzői eltérnek a tanító
+adatokétól. A tanítási és tesztelési adatok eloszlásának eltérése
+(eloszlás-eltolódás, domain shift) azt jelenti, hogy ugyanazon webhelyek
+forgalmi statisztikái megváltoznak a különböző környezetek között. Ebben a
+dolgozatban ezt nevezem átvitelnek.
+% TODO (kérdés A3): a támadó helye (passzív, a kliens és a guard között: helyi
+% hálózat, internetszolgáltató); a két fenyegetési modell (lefedettségi vs.
+% célzott) röviden, a 3.3. szakaszra hivatkozva.
+
+\section{Deep Fingerprinting}\label{sec:df}
+
+%% önlab
+A WF támadások vizsgálata alapvetően két fő irányra bontható. Az egyik a
+kézzel tervezett, aggregált jellemzők használata, ahol egy-egy kapcsolatot
+leíró statisztikák (pl. csomagszámok, bájtstatisztikák, időtartam,
+irányváltások) kerülnek a modell bemenetére. A másik a mélytanulási
+megközelítés, amely a reprezentációt közvetlenül az adatokból tanulja
+meg~\cite{sirinam2018}.
+% TODO (kérdés A4): mi a DF lényege (1D konvolúciós háló az irány-sorozaton,
+% védelmek ellen is erős; az eredeti cikkben ~98% zárt világban); a részletes
+% architektúra a 4. fejezetben van.
+
+\section{Kapcsolódó munkák és az önálló laboratórium}\label{sec:kapcsolodo}
+
+%% önlab
+Korábbi kutatások~\cite{cherubin2022} rámutattak, hogy a WF támadások a Tor
+hálózat valós forgalmában is releváns fenyegetést jelentenek, ami indokolja a
+gyakorlati körülmények közötti vizsgálatukat.
+% TODO (kérdés A5): mit talált az önlab (Chromium, baseline + obfs4, Random
+% Forest és DF; DF: baseline 83,5 ± 1,5%, obfs4 72,7 ± 3,0%, zero-shot
+% 17,1 ± 2,4%), és mi új a szakdolgozatban (valódi Tor Browser, Snowflake,
+% összefésült gyűjtés, nyílt világ, háttérfül, két oldalhalmaz). Opcionális:
+% a többfüles forgalom korábbi vizsgálatai~\cite{juarez2014}.
