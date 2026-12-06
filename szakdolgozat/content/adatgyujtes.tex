@@ -4,19 +4,96 @@
 % Tényanyag: docs/writing/ch3_adatgyujtes_facts.md
 
 \section{Mérési környezet}\label{sec:kornyezet}
-% TODO: szerver, három Tor-példány egymás mellett, saját obfs4-híd, Snowflake
-% A te nyers mondatod, a 3.5-ből áthozva (ide illik, a hálózati útról szól):
-% A szerveren levo tor browser elinditja a folyamatot a 3 transport lehetoseg
-% kozul az egyiken, az elinditja a kerest a halozaton udpn vagy tcpn keresztul a
-% transporttol fuggoen. a szerverrol kilepve, az elso tor hop fele a szerveren
-% futo tcpdump elkapja a csomagokat. a keres atmegy ahalozaton, elerve a
-% weboldalt, mire az visszakuldi a
+% Összerakva a 12-06-i diktálásodból (docs/writing/ch3_interview.md). Olvasd
+% fel, írd át, ami nem úgy hangzik, ahogy te mondanád.
+
+A szerveren lévő Tor Browser a három transzportlehetőség közül az egyiken
+indítja el a kérést, amely a transzporttól függően UDP-n vagy TCP-n keresztül
+megy ki a hálózatra. A szerverről kilépő, az első Tor-csomópont felé tartó
+csomagokat a szerveren futó \texttt{tcpdump} rögzíti. A kérés átmegy a
+Tor-hálózaton, eléri a weboldalt, és az visszaküldi a választ.
+% A novemberi első mondatod volt ez, ott félbemaradt ("mire az visszaküldi
+% a"); így fejeztem be, írd át, ha mást akartál.
+
+A három külön Tor-példány azért van, mert a három kar a transzportban tér el.
+% TODO (te mondod el): és CSAK abban: azonos Tor-verzió és beállítás, csak a
+% híd sora más; saját példány -> saját vezérlőport a NEWNYM-hez, ezért nem a
+% Tor Browser beépített Torját használom.
+
+Azért kellett privát obfs4-híd az önkéntes híd helyett, mert tavasszal a
+kísérlet során problémák voltak vele: volt, amikor leállt, és volt, amikor a
+Tor Project által kiosztott önkéntes hidak egyike sem működött. Ezért egy
+saját magam által futtatott, nem publikus hidat használtam, így a kísérlet
+ezen része nem függött önkéntes hidaktól.
+
+A Snowflake-nél a hidat a Tor Project üzemelteti, ez fix, emellett van egy
+önkéntes WebRTC-proxy, amely gyakran változik, akár egy forgalomrögzítés
+közben is.
+
+A baseline guard azért nincs rögzítve, mert az változhat, és ha az elején
+kiválasztott guard lenne rögzítve, az közben elveszhetne, és ezzel adat
+veszne el a forgalomrögzítésből. A gyakorlatban végül ritkán változott: az S2
+3553 baseline-látogatásából 3551-nek ugyanaz volt a guardja.
+% TODO (opcionális bizonyíték): ez meg is történt: szeptember végén a
+% rögzített guard mellett (StrictNodes) a Tor nem épített áramkört, és egy
+% oldalszűrés adatai elvesztek.
+
+A mérőkörnyezet főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
+
+\begin{table}[ht]
+  \centering
+  \caption{A mérőkörnyezet}\label{tab:kornyezet}
+  \begin{tabular}{ll}
+    \toprule
+    Gép & Intel Core i5-5200U (2 mag, 4 szál), otthoni szerver \\
+    Operációs rendszer & Debian 13 (S2), Linux Mint 22.2 (tb-main) \\
+    Tor (mindhárom karon) & 0.4.9.12 (S2), 0.4.8.10 (tb-main) \\
+    Böngésző & Tor Browser 15.0.23 (Firefox 140.16.0 ESR) \\
+    Vezérlés & tbselenium, Selenium 4.28.1, geckodriver 0.36, headless \\
+    Rögzítés & \texttt{tcpdump}, látogatásonként egy pcap-fájl \\
+    obfs4-híd & saját, nem publikus, Azure-virtuális gép \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{Valódi Tor Browser automatizálása}\label{sec:tbselenium}
-% TODO: miért nem Chromium (önlab), tbselenium
+
+A headless Chromium böngészőről azért váltottam Tor Browserre, mert valójában
+ezt használják a felhasználók. Vannak saját ujjlenyomat-védelmei, más a
+HTTP-működése, és oldalanként külön áramkört használ. Mivel realisztikus
+támadót és támadott felhasználót akarok modellezni, fontos, hogy amikor az
+áldozatot imitálom, a Tor Browsert használjam, mert ők is ezt teszik.
+% TODO (egy mondat): a böngészőt a tbselenium vezérli headless módban, és a
+% saját Tor-példányokhoz csatlakozik, nem a beépített Torhoz.
 
 \section{Az oldalhalmazok}\label{sec:oldalhalmazok}
-% TODO: S2 (lefedettségi) és tb-main (célzott), nem megfigyelt és háttér-oldalak
+
+Kétféle oldalhalmazzal dolgoztam, az S2-vel és a tb-mainnel. Az S2 egy
+lefedettségi támadót képvisel: az internet legnépszerűbb oldalait vizsgálom,
+és az a cél, hogy minél több látogatást felismerjek. A tb-main egy célzott
+támadót imitál; érzékeny, részben magyar oldalakból áll, például
+hírportálokból, adatvédelmi oldalakból és hasonlókból.
+
+A Tranco-lista első 6000 domainjéből a szűkítés után 50 maradt. Kivettem a
+duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és az
+infrastruktúra-domaineket, például a CDN-eket, a DNS-szolgáltatásokat, a
+hirdetési és az API-oldalakat kihagytam. Voltak olyan oldalak is, amelyek a
+próbagyűjtés során csődöt mondtak; ezeket a tartalék oldalak közül cseréltem.
+% TODO (te mondod el): az első lépés kimaradt: minden oldalt egyszer
+% betöltöttem a baseline karon, és 5647-ből csak 2226 működött Tor-on. A
+% duplikátumokat aszerint szűrtem, hova érkezik az oldal (pl. github.io egy
+% megfigyelt oldalra irányít). Az 50 oldal az 1-228. helyről jön; a kihagyottak
+% okkal együtt a függelékben (sites/s2/dropped.csv). A három csere: vk.com,
+% snapchat.com, pinterest.com.
+
+Emellett 500 nem megfigyelt oldallal, 100 háttéroldallal és az s2-extra 1182
+oldalával dolgoztam. Ezekre azért volt szükség, mert a nyílt világot is
+szimuláltam, volt, hogy egy második böngészőfül is töltődött, és a precizitás
+méréséhez nagyobb teszthalmazra volt szükségem.
+
+A tb-main 50 oldalából 35-öt az önlabból vettem át, 15-öt pedig újonnan
+választottam a szakdolgozathoz. Őszintén szólva csak körülbelül a felüket
+választottam kifejezetten a célzott modellhez.
 
 \section{Ütemezés}\label{sec:utemezes}
 % Összerakva a saját válaszaidból (docs/writing/ch3_interview.md, 3.4).
@@ -106,7 +183,52 @@ tovább.
 % és átirányításnál nem, mert ott az oldal viselkedik így.
 
 \section{Az összegyűjtött adathalmaz}\label{sec:adathalmaz}
-% TODO: táblázat a darabszámokkal, hibák megoszlása
+
+Az S2-t október 13. és 17. között gyűjtöttem; a végére 8385 sikeres látogatás
+jött ki, és mind az 50 megfigyelt oldal megmaradt, míg a tb-main halmazból 7
+oldal kiesett. Ez az aránybeli különbség azért van, mert az S2-nél előtte
+leszűrtem az oldalakat a fent említett módokon, és volt próbagyűjtés is. A
+darabszámokat a~\ref{tab:adathalmaz}.~táblázat mutatja.
+% TODO (egy félmondat): egy oldal akkor marad bent, ha minden karon legalább
+% 30 sikeres látogatása van; ezt a szabályt az eredmények előtt rögzítettem.
+
+\begin{table}[ht]
+  \centering
+  \caption{Az összegyűjtött adathalmazok (sikeres látogatások)}\label{tab:adathalmaz}
+  \begin{tabular}{lrr}
+    \toprule
+    & S2 & tb-main \\
+    \midrule
+    Gyűjtés ideje & 2026.\,10.\,13--17. & 2026.\,09.\,28--10.\,02. \\
+    Összes / sikeres látogatás & 8687 / 8385 & 8793 / 7421 \\
+    Megfigyelt: baseline / obfs4 / Snowflake & 1988 / 1985 / 1985 & 1755 / 1739 / 1774 \\
+    Nem megfigyelt, karonként & 478 / 481 / 478 & 424 / 427 / 427 \\
+    Háttérfüles (csak baseline) & 990 & 875 \\
+    Megmaradt oldalak & 50 / 50 & 43 / 50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{Üzemeltetési problémák}\label{sec:problemak}
-% TODO: betelt /tmp, leállt híd, hogyan kezeltem
+
+Október 14-én kétszer is nagyobb hibába futott a gyűjtés. Az egyiket egy
+általam, AI segítségével írt kód hibája okozta: betelt a \texttt{/tmp}, mivel
+a Selenium minden indításnál profilmásolatot hagyott ott, és utána nem
+törölte, amikor már nem volt rá szükség. Ezért 206 látogatást újra kellett
+rögzítenem. Emellett lejárt az Azure-előfizetés, így leállt a híd; ilyenkor
+szüneteltettem a gyűjtést, aztán megújítottam az előfizetést.
+% TODO (te mondod el): miért szüneteltetted (hogy az obfs4-látogatások ne
+% használják el a próbálkozásaikat, és a karok összefésülve maradjanak). Az
+% újragyűjtött 206 látogatás kb. egy nappal a saját batch-e után készült: ez
+% kis korlát.
+% Döntsd el, benne hagyod-e az "AI segítségével" részt: igaz, és az AI-nyilat-
+% kozatba úgyis bekerül a kódgenerálás.
+
+\section{Etikai szempontok}\label{sec:etika}
+
+Csak a saját forgalmamat rögzítettem, és csak nyilvános oldalakat látogattam
+meg. Részben ezért, részben pedig azért, mert a pcap-fájlok és a hídcím nem
+kerülnek nyilvánosságra, a mérésem elfogadható.
+% A diktálásban "publikálok" és "PKP-ek" állt; így értettem. Opcionális: kb.
+% 8700 látogatás négy nap alatt kis terhelés a Tor-hálózatnak, a saját híd
+% pedig nem vett el kapacitást valódi felhasználóktól.
