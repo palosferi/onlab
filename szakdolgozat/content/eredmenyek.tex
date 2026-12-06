@@ -1,12 +1,126 @@
 %----------------------------------------------------------------------------
 \chapter{Eredmények}\label{chap:eredmenyek}
 %----------------------------------------------------------------------------
+% Az ábrák és táblázatok a mérési fájlokból készültek (figures/*.json,
+% figures/thesis/*.pdf). A szöveg a te diktálásodból lesz: a TODO-k helyére.
+% Minden szám három seed (42, 43, 44) átlaga ± szórása.
 
-\section{Zárt világ transzportonként}
-\section{Transzportok közötti átvitel}
-\section{Leave-one-out és vegyes tanítás}
-\section{Mennyi célforgalom kell? (R1)}
-\section{Háttérfül}
-\section{Nyílt világ, halmazméret és precízió (R2, R3)}
-\section{Tanulási görbe (R4)}
-\section{A két oldalhalmaz összevetése}
+A fejezet fő eredményeit az S2 adathalmazon mutatom be; a tb-main eredményei
+a~\ref{tab:fo-eredmenyek}.~táblázatban mellette szerepelnek.
+% TODO (te mondod el, kérdés 1): egy-két mondat bevezetés: mit fogsz látni.
+
+\begin{table}[ht]
+  \centering
+  \caption{A DF pontossága (\%) a két oldalhalmazon, átlag $\pm$ szórás három seedre (S2: 50 oldal, tb-main: 43 oldal)}\label{tab:fo-eredmenyek}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    & S2 & tb-main \\
+    \midrule
+    \multicolumn{3}{l}{\emph{Zárt világ, karonként}} \\
+    baseline & 97,7 $\pm$ 0,6 & 94,6 $\pm$ 0,9 \\
+    obfs4 & 96,7 $\pm$ 0,8 & 92,8 $\pm$ 1,3 \\
+    Snowflake & 92,0 $\pm$ 1,3 & 92,5 $\pm$ 0,3 \\
+    \midrule \multicolumn{3}{l}{\emph{Átvitel: tanítás $\to$ teszt}} \\
+    baseline $\to$ obfs4 & 39,2 $\pm$ 0,8 & 55,2 $\pm$ 5,3 \\
+    baseline $\to$ Snowflake & 42,4 $\pm$ 2,1 & 64,8 $\pm$ 2,0 \\
+    obfs4 $\to$ baseline & 47,4 $\pm$ 4,6 & 45,5 $\pm$ 5,8 \\
+    obfs4 $\to$ Snowflake & 51,0 $\pm$ 1,5 & 68,5 $\pm$ 4,9 \\
+    Snowflake $\to$ baseline & 71,4 $\pm$ 2,3 & 88,5 $\pm$ 1,0 \\
+    Snowflake $\to$ obfs4 & 41,8 $\pm$ 3,8 & 61,3 $\pm$ 6,6 \\
+    \midrule \multicolumn{3}{l}{\emph{Leave-one-out: kihagyott (teszt) kar}} \\
+    baseline & 73,4 $\pm$ 4,8 & 77,4 $\pm$ 2,8 \\
+    obfs4 & 42,9 $\pm$ 9,0 & 52,6 $\pm$ 6,3 \\
+    Snowflake & 54,9 $\pm$ 1,0 & 77,5 $\pm$ 0,6 \\
+    \midrule \multicolumn{3}{l}{\emph{Pooled: tesztelve ezen}} \\
+    baseline & 97,2 $\pm$ 0,1 & 94,6 $\pm$ 0,2 \\
+    obfs4 & 98,5 $\pm$ 0,3 & 96,8 $\pm$ 1,0 \\
+    Snowflake & 94,0 $\pm$ 0,5 & 92,7 $\pm$ 0,8 \\
+    \midrule \multicolumn{3}{l}{\emph{Háttérfül (baseline), háttérfüles teszten}} \\
+    tiszta modell & 16,0 $\pm$ 0,9 & 19,0 $\pm$ 1,2 \\
+    háttérfület is látott modell & 19,8 $\pm$ 1,0 & 28,2 $\pm$ 1,7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Zárt világ transzportonként}\label{sec:zart}
+% TODO (kérdés 2): értelmezés.
+
+\section{Transzportok közötti átvitel}\label{sec:atvitel}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{../figures/thesis/s2_cross_matrix.pdf}
+  \caption{A DF pontossága, ha az egyik transzporton tanítom és egy másikon tesztelem (S2)}\label{fig:cross}
+\end{figure}
+% TODO (kérdés 3): értelmezés.
+
+\section{Leave-one-out és vegyes tanítás}\label{sec:pooled}
+% TODO (kérdés 4): értelmezés.
+
+\section{Mennyi célforgalom kell? (R1)}\label{sec:r1}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../figures/thesis/s2_budget.pdf}
+  \caption{Pontosság a cél transzporton, ha a baseline-tanítóadat mellé oldalanként $k$ célforgalmat adok (S2)}\label{fig:r1}
+\end{figure}
+% TODO (kérdés 5): értelmezés.
+
+\section{Háttérfül}\label{sec:hatterful}
+% TODO (kérdés 6): értelmezés.
+
+\section{Nyílt világ, halmazméret és precizitás (R2, R3)}\label{sec:nyilt}
+
+\begin{table}[ht]
+  \centering
+  \caption{Nyílt világ a legnagyobb biztonságú osztály szerint (küszöb nélkül): TPR és FPR (\%)}\label{tab:nyilt}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{S2} & \multicolumn{2}{c}{tb-main} \\
+    & TPR & FPR & TPR & FPR \\
+    \midrule
+    baseline & 94,3 $\pm$ 1,9 & 34,7 $\pm$ 1,2 & 92,8 $\pm$ 0,9 & 30,6 $\pm$ 2,4 \\
+    obfs4 & 92,7 $\pm$ 1,1 & 34,0 $\pm$ 5,3 & 89,5 $\pm$ 1,2 & 32,5 $\pm$ 5,6 \\
+    Snowflake & 89,1 $\pm$ 1,0 & 49,3 $\pm$ 7,4 & 88,7 $\pm$ 1,3 & 42,0 $\pm$ 3,8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{Legjobb precizitás 1\%-os bázisrátánál, legalább 50\%-os TPR mellett: a három seed összegzett hamis pozitívjaiból, 95\%-os Clopper--Pearson tartománnyal}\label{tab:precizitas}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    & S2 & tb-main \\
+    \midrule
+    baseline & 30,2\% [24,6; 37,0], 47 / 3834 & 21,4\% [10,5; 45,4], 5 / 255 \\
+    obfs4 & 100\% [33,3; 100], 0 / 288 & 23,5\% [11,8; 48,5], 5 / 255 \\
+    Snowflake & 20,0\% [10,4; 40,4], 6 / 288 & 9,8\% [6,1; 16,9], 13 / 255 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../figures/thesis/s2_precision.pdf}
+  \caption{A legjobb elérhető precizitás a bázisráta függvényében (S2; üres jel: nulla hamis pozitív, csak felső korlát)}\label{fig:precizitas}
+\end{figure}
+
+% R2: k megfigyelt oldal, baseline, S2: TPR 90,0/87,8/94,5/94,3 %; precizitás
+% 1 %-nál 90,8 ± 9,7 / 53,6 ± 23,0 / 66,0 ± 25,5 / 32,6 ± 11,2 % (k = 5/10/20/50).
+% TODO (kérdés 7): értelmezés (nyílt világ, R2, R3).
+
+\section{Tanulási görbe (R4)}\label{sec:r4}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{../figures/thesis/s2_curve.pdf}
+  \caption{Zárt világú pontosság a baseline-on az oldalanként használt tanítóforgalmak számának függvényében (S2)}\label{fig:r4}
+\end{figure}
+% TODO (kérdés 8): értelmezés.
+
+\section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
+% TODO (kérdés 9): értelmezés.
