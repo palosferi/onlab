@@ -2,9 +2,10 @@
 \chapter{Miért esik a pontosság?}\label{chap:elemzes}
 %----------------------------------------------------------------------------
 % Ábrák és táblázat: src/transport_traffic.py, figures/traffic_s2.json.
-% A szöveg a te diktálásodból lesz: a TODO-k helyére.
+% Szöveg: a 12-07-i diktálásodból összerakva (docs/writing/ch3_interview.md).
 
-% TODO (kérdés 1): bevezetés.
+Ez a fejezet a pontosság esésének okát vizsgálja: a forgalom jellemzőiben
+és az 5.~fejezetben bemutatott adatokban keresem.
 
 \section{Forgalmi jellemzők transzportonként}\label{sec:jellemzok}
 
@@ -31,13 +32,33 @@
   \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_shift.pdf}
   \caption{Oldalankénti arányok a baseline-hoz képest (S2; egy pont egy oldal)}\label{fig:shift}
 \end{figure}
-% TODO (kérdés 2): a sorrend megmarad.
+Ha az oldalakat sorba rendezem méret, hossz vagy löketszám szerint, tisztán
+látszik, hogy a sorrend minden transzporton ugyanolyan (a Spearman-korreláció
+0,95 és 1,00 között van). Ez nem az információ elvesztését mutatja, hanem
+annak eltolódását; ez az eltolódás viszont elég ahhoz, hogy egy másik
+transzporton tanított modellt megtévesszen.
 
 \section{obfs4: felfújt kimenő forgalom}\label{sec:obfs4}
-% TODO (kérdés 3).
+A számokban látszik (\ref{tab:jellemzok}.~táblázat, \ref{fig:shift}.~ábra),
+hogy míg a bejövő cellák száma alig változik, a kimenőké majdnem kétszeres
+($\times$1,75). Baseline-on a kimenő csomagok 77\%-a csupán ACK, obfs4-en
+viszont ez leesik a kimenő forgalomnak mindössze a felére (49\%). Az obfs4
+obfuszkációja azon alapul, hogy kitölti és keretezi a kis kimenő csomagokat,
+ezzel elrejtve a csomagméreteket; ez viszont azt eredményezi, hogy a csomagok
+cellányi méretűek lesznek, és nem esnek ki. A kimenő cellák nagyobb száma
+feldarabolja a bejövő löketeket: a medián hosszuk mintegy 30\%-kal rövidebb.
+Mivel a DF modell a löketmintákra tanul rá, ez rendkívül megnehezíti a
+dolgát.
 
 \section{Snowflake: zaj, nem átformálás}\label{sec:snowflake}
-% TODO (kérdés 4).
+A Snowflake-nél ezt a kitöltést nem látjuk. A löketekből levonható adatok,
+például a hosszuk és a kimenő arány, az obfs4-gyel ellentétben a
+baseline-éhoz hasonlók. A Snowflake datagramjai viszont rendkívül kicsik, így
+gyakran 0 cellára kerekednek, a bejövő cellák száma pedig 1,3-szorosra nő; az
+obfs4-nél ez az érték jóval kisebb. Ez zajnak tekinthető, de korántsem
+átformálásnak. A Snowflake--baseline átvitel a löketek hasonlóságából adódik,
+a baseline--Snowflake átvitel viszont sokkal kevésbé működik, mivel a modell a
+tiszta környezetből megy a zajosabba, ahol jóval nagyobb a szórás.
 
 \section{Durva jellemzők és átskálázás}\label{sec:atskalazas}
 
@@ -46,7 +67,20 @@
   \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_transfer.pdf}
   \caption{Átviteli pontosság: random forest 8 durva jellemzőn, nyersen és transzportonként átskálázva, a DF-fel összevetve (S2)}\label{fig:transfer-rf}
 \end{figure}
-% TODO (kérdés 5).
+A kísérlet során azt láttam, hogy a DF és egy 8 durva jellemzőn alapuló
+random forest ugyanolyan mintát ad (\ref{fig:transfer-rf}.~ábra). Ha viszont
+minden transzport jellemzőit a saját mediánjával és szórásával átskálázom,
+címkék nélkül, a baseline--obfs4 átvitel körülbelül 15\%-ról 65\%-ra javul. A
+Snowflake-nél ennél jóval kisebb javulást láthatunk (31\%-ról 49\%-ra).
+% TODO (te mondod el, 1-2 mondat): a fejezet következtetése: nyersen az
+% obfs4 van messzebb a baseline-tól, de az eltérése szabályos, egy egyszerű
+% átskálázás nagyrészt eltünteti; a Snowflake-é zaj, azt nem. Ezért volt elég
+% R1-ben egyetlen obfs4-forgalom oldalanként (39 -> 80%).
 
 \section{Az elemzés korlátja}\label{sec:elemzes-korlat}
-% TODO (kérdés 6).
+A kísérletnek van egy fontos korlátja: a \texttt{tcpdump} segítségével
+valójában nem a Tor-cellákat látom, hanem a konkrét bájtokat, amelyek
+bejönnek és kimennek. Ez érvényes megközelítés, mert a támadó is ezt látja,
+de például az obfs4 kitöltése és a Snowflake kerekítése ebben a
+visszaszámolásban felerősödik, így valódi Tor-cellákkal kisebb lenne a
+különbség.
