@@ -148,6 +148,12 @@ tb-mainen ez 19,0, illetve 28,2\%. Ezekből a számokból egyértelműen látszi
 hogy a háttérfüles tanítás nagyon keveset segít, és hogy a háttéroldal
 0,5--3 másodperccel a cél előtti indulása milyen sokat zavar.
 
+A háttérfül nagyon megnehezíti a támadó dolgát, de az én kísérletemet is
+megnehezítette, mert nálam a két weboldal forgalma szinte teljesen átfed: a
+háttérfül csak 0,5--3 másodperccel előbb küldi a kérést, mint a vizsgált
+weboldal. Egy támadónak a sikerhez először jobban szét kellene vágnia a
+forgalmat.
+
 \section{Nyílt világ, halmazméret és precizitás (R2, R3)}\label{sec:nyilt}
 
 \begin{table}[ht]
@@ -197,6 +203,13 @@ az obfs4-nél 288 nem megfigyelt forgalomból egy hamis pozitív sem volt; ez az
 alacsony nem megfigyelt forgalomszám viszont a tartományt eléggé nagyra, 33
 és 100\% közöttire növeli.
 
+A küszöb alkalmazásának szükségességére csak a kutatás felénél jöttem rá: a
+küszöb nélküli, 34\%-os hamis pozitív ráta nem reális, és küszöbre volt
+szükségem ahhoz, hogy olyan számokat tudjak produkálni, amelyek mögé oda
+tudok állni. Küszöb nélkül ugyanis minden forgalom a legvalószínűbb osztályba
+kerül, a küszöb pedig a TPR-t cseréli FPR-re. A legjobb pontot legalább
+50\%-os TPR mellett kerestem.
+
 \begin{table}[ht]
   \centering
   \caption{R2: nyílt világ a baseline-on különböző méretű megfigyelt halmazzal (S2): TPR küszöb nélkül és a legjobb precizitás 1\%-os bázisrátánál (\%)}\label{tab:r2}
@@ -243,6 +256,23 @@ különbségeket. Az 5 és 10 forgalom között jóval nagyobb a különbség, m
 és 20 között, és így tovább.
 % Claude javítása: a diktálásban 1, 2, 5, 10, 20, 50 állt; a mért értékek
 % 5, 10, 15, 20 és az összes.
+
+\section{Az eredmények ellenőrzése}\label{sec:ellenorzes}
+
+A kutatás során kisebb kódváltoztatásokra volt szükség. Ezekkel általánosságban
+azért kell vigyázni, mert egy kódváltoztatás potenciálisan megváltoztatja a
+modell futásának eredményeit. A nyílt világ átírt kiértékelését ezért
+újrafuttattam, és vigyáztam arra, hogy a régi futások pontosan
+megismétlődjenek: ugyanazok az eredmények születtek, ugyanazzal a legjobb
+epochhal, TPR-rel és FPR-rel. Az s2-extra kiértékelésénél is az összes futás
+egyezett a korábbiakkal.
+
+Az S2 október közepi gyűjtése után egy-két héttel egy kontroll-látogatáscsoportot
+is felvettem, amely 145 látogatást foglalt magában a megfigyelt oldalakon. Ezt
+egy másik guardon keresztül végeztem. A legjobb küszöbön a
+kontroll-látogatások 53, 47, illetve 52\%-a ment át, ami megfelel a teszthalmaz
+kb. 52\%-os átlagos TPR-jének. A guard és az eltelt idő tehát alapvetően nem
+változtatta meg a modell viselkedését.
 
 \section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
 Az S2 és a tb-main közötti különbségekkel zárom a fejezetet. Az S2-n a

@@ -82,6 +82,31 @@ körülbelül 40\%-ról 80\%-ra emelte a pontosságot: a szisztematikus kitölt�
 addig működik jól, amíg a modell nem ismeri, de amint már csak egy ilyen
 forgalmat is látott, könnyen rátanul, és túljár az obfs4 eszén.
 
+\section{További megfigyelések}\label{sec:tovabbi}
+
+Volt néhány további forgalmi megfigyelésem is, amelyekre nem feltétlenül
+számítottam. Az obfs4-látogatások általánosságban körülbelül 30\%-kal
+rövidebbek voltak, mint a baseline-látogatások, és az ACK-csomagok aránya
+77\%-ról kevesebb mint 50\%-ra esett, ami nagyon meglepő volt számomra. Az,
+hogy a Snowflake kimenő datagramjainak 84\%-a rendkívül kicsi, 100--256
+bájtos, a Snowflake adottságaiból adódóan megmagyarázható. Az viszont, hogy az
+oldalon belüli szórás 0,17 a 0,10-dal szemben, olyan, amire tényleg nem
+számítottam. Az obfs4-nél a látogatás hossza a híd gyorsaságán múlik, és
+mivel az én hidam gyors volt, ebből adódik a 30\%-os különbség. A DF-et ez
+azonban nem érinti, mert ott nem csomagokat, hanem cellás bemenetet nézünk,
+amelyben nincs időzítés.
+
+\section{Tanulságok támadónak és védekezőnek}\label{sec:tanulsagok}
+
+A kísérlet tanulsága egy támadó számára az lehet, hogy jobban megéri
+transzportonként néhány forgalomra fókuszálnia, mint egyetlen transzportra sok
+forgalommal felkészülnie: minél változatosabb a tanító adathalmaz, annál
+sikeresebb lesz a támadás. A védekező szerepét a jövőben szeretném jobban
+megvizsgálni, esetleg egy további kísérlet keretében. Az eredményekből
+azonban egyértelműen levonható, hogy a védekezőnek az segít a legjobban, ha a
+kitöltés kiszámíthatatlan, nem szisztematikus, mint az obfs4-nél, mert egy
+felkészült támadó a szisztematikus kitöltést nagyon könnyen kivédi.
+
 \section{Az elemzés korlátja}\label{sec:elemzes-korlat}
 A kísérletnek van egy fontos korlátja: a \texttt{tcpdump} segítségével
 valójában nem a Tor-cellákat látom, hanem a konkrét bájtokat, amelyek

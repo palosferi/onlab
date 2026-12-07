@@ -372,6 +372,20 @@ hogy az elvenné a kísérlet érvényességét.
   \end{tabular}
 \end{table}
 
+\section{Kiegészítő gyűjtés: s2-extra}\label{sec:s2extra}
+
+Az s2-extra gyűjtésre azért volt szükség, mert karonként csak körülbelül 100
+nem megfigyelt tesztforgalom volt, és ezt a precizitás méréséhez meg kellett
+növelni. A gyűjtés 1263 további oldalt tartalmazott (a Tranco-lista
+2106--5995. helyéről), csak a baseline karon; ebből 1182 látogatás volt
+sikeres. Ezeket az oldalakat kizárólag tesztre használtam, tanításra soha. Az
+obfs4 és a Snowflake nyílt világát nem bővítettem, ezért azok precizitása
+széles tartományban marad. Ugyanebben a gyűjtésben készültek
+a~\ref{sec:ellenorzes}.~szakaszban bemutatott kontroll-látogatások is.
+% Claude javítása: a tipp hibásan csak az obfs4-re és a Snowflake-re mondta a
+% ~96 forgalmat; mindhárom karon ennyi volt, és az s2-extra csak a baseline-t
+% bővítette.
+
 \section{Üzemeltetési problémák}\label{sec:problemak}
 
 Október 14-én kétszer is nagyobb hibába futott a gyűjtés. Az egyiket egy

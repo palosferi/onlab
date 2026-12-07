@@ -70,6 +70,11 @@ Egy futás nem mérés: ugyanaz a kód két gépen egyszer 73\%-ot, egyszer 28\%
 adott. Ezért futtattam mindent három seeddel. A futások a Kaggle T4-es
 GPU-ján készültek.
 
+A zárt világban pontosságot közlök, nem pedig macro-F1-et vagy precizitást.
+Ez azért lehetséges, mert az osztályok eléggé kiegyensúlyozottak, oldalanként
+mindenhol körülbelül 40 látogatás van, így a macro-F1 szinte ugyanannyi lenne:
+például 97,7\% és 97,6\%, vagyis tizedesre is majdnem megegyezik a kettő.
+
 \section{Kiértékelési forgatókönyvek}\label{sec:forgatokonyvek}
 
 Zárt világú kísérletet futtatok karonként. A transzportok közötti átvitelt egy
@@ -125,4 +130,10 @@ A legjobb küszöböt a teszthalmazon választom, ez optimista. Az obfs4-en és 
 Snowflake-en csak 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem
 látszik; ezért kellett a baseline-hoz az s2-extra 1182 oldala. A három seed
 hamis pozitívjait összegzem, és 95\%-os Clopper--Pearson
-tartományt~\cite{clopper1934} adok.
+tartományt~\cite{clopper1934} adok. Ez eltér attól a módszertől, mintha a
+seedeket külön vettem volna. Annak ellenére, hogy volt olyan eset, ahol 0
+hamis pozitív volt, ez nem 100\%-os precizitást jelent, mert nem volt elég
+minta ahhoz, hogy kimondhassam, tényleg 0 a hamis pozitívok aránya; ehhez
+gyakorlatilag végtelen mintára lett volna szükség. 288 forgalomból 0 hamis
+pozitív csak annyit mond, hogy az FPR valószínűleg 1\% alatti, nem pedig azt,
+hogy 0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.

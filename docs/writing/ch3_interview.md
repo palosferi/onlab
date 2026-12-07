@@ -232,3 +232,10 @@ Answered. Corrections: G7 example arithmetic (990 × 1% ≈ 10 false alarms,
 not 99; conclusion "about half the alarms are real" holds); "$3" → három;
 átskalázás → átskálázás; "az átviteli mérések hatékonysága" → how well the
 attack works across transports.
+
+## H1-H10 (2026-12-07)
+
+Answered in one dictation. Corrections: H3 tip was wrong (all arms had ~96
+unmonitored test traces; s2-extra extended baseline only); control visits
+145, not ~150; Gardonát → guardon; akkarány → ACK-arány; 85% → 84%;
+félkötője 3 → 0,5–3; kivéthető → kivédhető; stray "Ráta." dropped.
