@@ -548,7 +548,12 @@ adatlap; the 10-19 hitelesítés needed nothing from the student).
    from the introduction to the references. `python src/thesis_charcount.py`
    counts running text only (no headings, figures, tables, captions,
    formulas): 50 952 on 12-07 after the style pass and the last gaps; no TODO
-   left in the chapters; 25 references. Left: the student's read-through and check of
+   left in the chapters; 25 references.
+   **v1 sent to the konzulens 2026-12-07 evening** (PDF in
+   `~/Downloads/PalosFerenc_szakdolgozat_v1.pdf`), asking for comments by
+   12-09 and a reviewer for the 01-05 – 01-08 defence. Plan: v2 after the
+   student's read-through on 12-08, v3 from Balázs's comments, submit by
+   12-11 12:00 (12-10 evening if he has not answered by 12-09 evening). Left: the student's read-through and check of
    the AI table (Claude's estimates, filled 12-07), v1 to the konzulens,
    submission by 12-11 12:00 (final, MSc). **On submission day: tag the
    submitted commit (`szakdolgozat-beadas`), push the tag, and point the
