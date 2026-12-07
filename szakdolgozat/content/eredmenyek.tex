@@ -58,8 +58,11 @@ obfuszkációs eszközökre is felkészül egy-egy modell tanításával, akkor 
 is jól fel fogja ismerni a weboldalakat. Így például egy olyan támadó, aki
 obfs4-forgalmon tanít, és az áldozat obfs4-forgalmát akarja felismerni,
 rendkívül sikeres lesz; az obfs4 ellene nem nyújt érdemi védelmet.
-% TODO (te mondod el): miért a Snowflake a leggyengébb (92,0%)? Tipp: a proxy
-% látogatás közben is változhat, a forgalma zajosabb.
+Zárt világban a Snowflake a leggyengébb, 92\%-kal. Ez azt mutatja, hogy a
+három közül a Snowflake nyújtja a legtöbb védelmet a támadó ellen, bár ilyen
+pontosság mellett ez sem jelentős. Ennek oka, hogy a Snowflake forgalma az
+obfs4-gyel ellentétben nem szisztematikusan, hanem zajszerűen tér el
+(\ref{chap:elemzes}.~fejezet).
 
 \section{Transzportok közötti átvitel}\label{sec:atvitel}
 
@@ -130,12 +133,10 @@ pontosság. A Snowflake-kel ugyanez a logika hasonlóan drasztikus növekedést
 ad, azonban 10 Snowflake-forgalommal oldalanként még mindig csak 72,1\%, és az
 összessel is csak 92,9\% a pontosság, ami mutatja, hogy a Snowflake-re
 nehezebb felkészülni.
-% TODO (te mondod el): miért kell a Snowflake-hez több minta? Nem a hálózati
-% lassúság miatt (a cellás bemenet nem tartalmaz időzítést), hanem mert a
-% forgalma zajosabb: változó proxyk, a kis datagramok rosszul kerekednek
-% cellákra, egy oldalon belül is nagyobb a szórás. Az obfs4 eltolódása viszont
-% szabályos, ezért már egyetlen minta oldalanként 39-ről 80%-ra emeli. (A
-% diktálásod "lassúság" része ezért maradt ki.)
+Ennek oka, ahogy a~\ref{chap:elemzes}.~fejezetben látni fogjuk, hogy az obfs4
+eltérése szisztematikus, a Snowflake-é viszont zaj, amelyet néhány minta nem
+tud kiszűrni.
+% A 6. fejezeti diktálásod alapján (ott mondtad el így).
 
 \section{Háttérfül}\label{sec:hatterful}
 A háttérfüles kísérletnél a tiszta modell mindössze 16,0\%-ot ér el, ami
@@ -233,7 +234,11 @@ modellje pontos legyen (\ref{fig:r4}.~ábra). Oldalanként 5 tanítóforgalommal
 kb. 80\%, 10-zel 91\%, 15-tel 94\%, 20-szal 95,6\% volt a pontosság, az
 összessel pedig 97,7\%. Ahogy vártuk, a legnagyobb javulás az első lépcsőnél
 van, utána egyre kisebb mértékben nő a modell pontossága.
-% TODO (egy mondat): következtetés: oldalanként 15-20 forgalom már elég.
+Az eredmény az, amire számítottam: az első lépések adják a legnagyobb
+különbségeket. Az 5 és 10 forgalom között jóval nagyobb a különbség, mint a 10
+és 20 között, és így tovább.
+% Claude javítása: a diktálásban 1, 2, 5, 10, 20, 50 állt; a mért értékek
+% 5, 10, 15, 20 és az összes.
 
 \section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
 Az S2 és a tb-main közötti különbségekkel zárom a fejezetet. Az S2-n a
@@ -263,5 +268,8 @@ is változott: a szerver operációs rendszere és a Tor verziója is más volt.
   \includegraphics[width=0.7\textwidth]{../figures/thesis/tb-main_precision.pdf}
   \caption{A legjobb elérhető precizitás a bázisráta függvényében a tb-main halmazon}\label{fig:prec-tbmain}
 \end{figure}
-% TODO (kérdés E9): egy-két mondat ezekről az ábrákról (\ref{fig:cross-tbmain},
-% \ref{fig:r1-tbmain}, \ref{fig:prec-tbmain}): mi ugyanaz, mi más, mint az S2-n.
+A tb-main ábrái (\ref{fig:cross-tbmain}--\ref{fig:prec-tbmain}.~ábra) azért
+különlegesek, mert nem lefedettségi, hanem célzott támadást ábrázolnak, és
+ehhez mérten el is térnek az S2-éitől, amely lefedettségi támadás.
+% TODO (opcionális): konkrétan mi tér el (pl. jobb átvitel: baseline->obfs4
+% 55 vs 39%, Snowflake->baseline 88,5 vs 71%).

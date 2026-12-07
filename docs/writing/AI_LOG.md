@@ -15,5 +15,6 @@ table's rows.
 | 2026-12-07 | Other: reuse of own text | Claude (Claude Code) | ch. 2 | Copied my own paragraphs from the önlab report into chapter 2, with minimal adjustment |
 | 2026-12-07 | Other: translation | Claude (Claude Code) | English abstract | Translated my Hungarian abstract into English |
 | 2026-12-07 | Other: AI table prefill | Claude (Claude Code) | appendix F.1 | Prefilled the AI declaration from this log; percentages and justification are mine |
+| 2026-12-07 | Literature | Claude (Claude Code) | ch. 2 (2.2, 2.4-2.6) | Interview questions on attack history, defences, censorship and realism critiques carried literature facts as tips (authors, years, results); my dictated answers followed them; BibTeX for 13 more papers |
 | | Program Code Generation | Claude (Claude Code) | whole project | Collection and evaluation code was written with Claude Code's help throughout (fill in a fair estimate) |
 | | Data Visualization | Claude (Claude Code) | figures | `src/thesis_figures.py` and the figures (check and fill in) |

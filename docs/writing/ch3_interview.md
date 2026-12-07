@@ -199,3 +199,15 @@ abstract is Claude's translation, on request. Fixes: name dropped from the
 abstract; VF → WF; "nem jelent óriási előnyt" → obfs4 gives no real
 protection against a prepared attacker; garbled "50 … 500 és 500" sentence
 rebuilt.]
+
+## Round E (background) and F (gaps), one dictation (2026-12-07)
+
+Questions carried literature facts as tips (logged under Irodalomkutatás).
+The verbatim dictation is in the conversation of 2026-12-07; corrections
+applied: iat-mode=0 belongs to the obfs4 bridge, not Snowflake; base → naiv
+Bayes, GoFlow → BuFLO, MIG → meek, Great Fire → Great Firewall; k-FP (RF
+features) is 2016, not 2018; Walkie-Talkie "nem jött be" → not deployed; the
+control port is for NEWNYM, not arm switching; 2226/5647 is the first Tor
+screen; the bridge-outage pause was for retries/interleaving (Claude's
+wording, marked); R4 points are 5/10/15/20/all; the Snowflake "leghatásosabb
+védelem ... cenzúra ellen" claim softened; Tik-Tok uses timing.

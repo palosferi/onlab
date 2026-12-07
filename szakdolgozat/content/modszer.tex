@@ -106,6 +106,12 @@ precizitás dönti el, hasznos-e a támadás: a riasztások hány százaléka ig
 % riasztást jelent.
 
 
+A nyílt világban a modellt $n+1$ osztályon tanítom: a megfigyelt oldalak
+mellé egy plusz osztály kerül, a nem megfigyelt. Mivel minden nem megfigyelt
+oldalt csak egyszer látogattam meg, az időrendi vágás miatt a tanító- és a
+tesztoldalak különböznek, így a teszten nem lehetnek olyan oldalak, amelyeket
+a modell a tanítás során már látott.
+
 A legjobb küszöböt a teszthalmazon választom, ez optimista. Az obfs4-en és a
 Snowflake-en csak 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem
 látszik; ezért kellett a baseline-hoz az s2-extra 1182 oldala. A három seed

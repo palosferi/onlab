@@ -16,9 +16,14 @@ Tor-hálózaton, eléri a weboldalt, és az visszaküldi a választ.
 % a"); így fejeztem be, írd át, ha mást akartál.
 
 A három külön Tor-példány azért van, mert a három kar a transzportban tér el.
-% TODO (te mondod el): és CSAK abban: azonos Tor-verzió és beállítás, csak a
-% híd sora más; saját példány -> saját vezérlőport a NEWNYM-hez, ezért nem a
-% Tor Browser beépített Torját használom.
+Fontos, hogy a három Tor-példány csak a transzportban térjen el, mert a DF
+különben olyan dolgokra is rátanulna, mint például az adott Tor-verzió vagy
+más környezeti tényezők, amelyek a weboldaltól és a transzporttól teljesen
+függetlenek; ezt minél jobban el szerettem volna kerülni. A saját vezérlőport
+(control port) ahhoz kell, hogy minden látogatás után NEWNYM jelet
+küldhessek az adott példánynak.
+% Claude javítása: a diktálásban a vezérlőport "a három közötti váltogatásra"
+% szolgált; a karok között a SOCKS-portok váltanak, a vezérlőport a NEWNYM-hez kell.
 
 Azért kellett privát obfs4-híd az önkéntes híd helyett, mert tavasszal a
 kísérlet során problémák voltak vele: volt, amikor leállt, és volt, amikor a
@@ -108,12 +113,13 @@ duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és a
 infrastruktúra-domaineket, például a CDN-eket, a DNS-szolgáltatásokat, a
 hirdetési és az API-oldalakat kihagytam. Voltak olyan oldalak is, amelyek a
 próbagyűjtés során csődöt mondtak; ezeket a tartalék oldalak közül cseréltem.
-% TODO (te mondod el): az első lépés kimaradt: minden oldalt egyszer
-% betöltöttem a baseline karon, és 5647-ből csak 2226 működött Tor-on. A
-% duplikátumokat aszerint szűrtem, hova érkezik az oldal (pl. github.io egy
-% megfigyelt oldalra irányít). Az 50 oldal az 1-228. helyről jön; a kihagyottak
-% okkal együtt a függelékben (sites/s2/dropped.csv). A három csere: vk.com,
-% snapchat.com, pinterest.com.
+Az oldalszűrés első lépéseként minden oldalt egyszer betöltöttem a baseline
+karon: az 5647 oldalból csak 2226 működött Toron keresztül. Ez rendkívül
+hasznos volt, hogy kiküszöböljem az ilyen nagy hibaarányt a tényleges
+automatizált kísérlet során. A megfigyelt halmazból kihagyott domaineket okkal
+együtt a~\ref{app:dropped}.~függelék sorolja fel.
+% Claude javítása: a 2226 az első, Toron át végzett betöltés eredménye, a
+% duplikátumok és az infrastruktúra-domainek kiszűrése előtt.
 
 Emellett 500 nem megfigyelt oldallal, 100 háttéroldallal és az s2-extra 1182
 oldalával dolgoztam. Ezekre azért volt szükség, mert a nyílt világot is
@@ -317,6 +323,18 @@ tovább.
 % lesz a 3.6 táblázata); hálózati hibánál egy újrapróbálkozás jár, blokkolásnál
 % és átirányításnál nem, mert ott az oldal viselkedik így.
 
+\section{A pcap-fájlok feldolgozása}\label{sec:feldolgozas}
+
+Gyűjtés után, de még mielőtt a DF megkapná, a pcap-fájlokat feldolgozom. Az
+\texttt{extract\_tb\_features.py} programom minden pcap-fájlból (packet
+capture) csomagonként kinyeri a jellemzőket, és CSV-fájlt készít belőlük,
+amelyben csak az adott csomag ideje, iránya és mérete szerepel. Érdekesség,
+hogy ez alapvetően ugyanaz a kód, mint amelyet a tavaszi adatnál, az önálló
+laboratóriumi kísérletem során használtam. Ebből lesznek a cellák
+(\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a
+laptopomon és a Kaggle-ön, ahol a számításokat végzem, már csak a
+CSV-fájlok vannak.
+
 \section{Az összegyűjtött adathalmaz}\label{sec:adathalmaz}
 
 Az S2-t október 13. és 17. között gyűjtöttem; a végére 8385 sikeres látogatás
@@ -352,12 +370,13 @@ a Selenium minden indításnál profilmásolatot hagyott ott, és utána nem
 törölte, amikor már nem volt rá szükség. Ezért 206 látogatást újra kellett
 rögzítenem. Emellett lejárt az Azure-előfizetés, így leállt a híd; ilyenkor
 szüneteltettem a gyűjtést, aztán megújítottam az előfizetést.
-% TODO (te mondod el): miért szüneteltetted (hogy az obfs4-látogatások ne
-% használják el a próbálkozásaikat, és a karok összefésülve maradjanak). Az
-% újragyűjtött 206 látogatás kb. egy nappal a saját batch-e után készült: ez
-% kis korlát.
-% Döntsd el, benne hagyod-e az "AI segítségével" részt: igaz, és az AI-nyilat-
-% kozatba úgyis bekerül a kódgenerálás.
+Amikor a hidam leállt, mert lejárt az egyéves Azure for Students
+előfizetésem, szüneteltetnem kellett a gyűjtést, amíg megújítottam, mert
+különben az obfs4-látogatások elhasználták volna a próbálkozásaikat, és a
+karok összefésülése is felborult volna.
+% Claude javítása: a diktálásban az okként az szerepelt, hogy a Tor által
+% adott többi híd is halott volt; a valódi ok a próbálkozások és az
+% összefésülés. Döntsd el azt is, benne hagyod-e az "AI segítségével" részt.
 
 \section{Etikai szempontok}\label{sec:etika}
 
