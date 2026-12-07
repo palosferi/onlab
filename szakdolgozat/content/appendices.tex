@@ -83,3 +83,34 @@ A~\ref{sec:oldalhalmazok}.~szakaszban leírt szabály szerint a Tranco-lista
   \bottomrule
 \end{longtable}
 \end{small}
+
+\clearpage
+%----------------------------------------------------------------------------
+\section{Forráskód}\label{app:kod}
+%----------------------------------------------------------------------------
+% Claude által összeállított kódtérkép (nem a dolgozat szövege); az AI-naplóban.
+A dolgozathoz tartozó teljes forráskód nyilvánosan elérhető:
+\url{https://github.com/palosferi/onlab/tree/szakdolgozat}. A rögzített
+forgalom (pcap-fájlok) és a híd címe nem része a tárolónak. A fontosabb fájlok:
+
+\begin{small}
+\begin{longtable}{p{62mm}p{82mm}}
+  \toprule
+  Fájl & Szerep \\
+  \midrule
+  \endhead
+  \texttt{scripts/collection/collect\_tb.py} & a gyűjtő: Tor Browser vezérlése, ütemezés, rögzítés, utólagos szűrés (\ref{chap:adatgyujtes}.~fejezet) \\
+  \texttt{scripts/collection/run\_tb.sh} & egy gyűjtés indítása és folytatása, majd a feldolgozás \\
+  \texttt{scripts/collection/setup\_tor\_instances.sh} & a három Tor-példány beállítása \\
+  \texttt{scripts/collection/setup\_obfs4\_bridge.sh} & a saját, nem publikus obfs4-híd telepítése \\
+  \texttt{scripts/collection/build\_site\_lists.py} & az oldalhalmazok összeállítása a Tranco-listából \\
+  \texttt{src/extract\_tb\_features.py} & pcap-fájlokból csomagonkénti CSV (\ref{sec:feldolgozas}.~szakasz) \\
+  \texttt{src/df\_model.py}, \texttt{src/df\_dataset.py} & a DF modell, a cellás bemenet és az időrendi felosztás (\ref{chap:modszer}.~fejezet) \\
+  \texttt{src/evaluate\_transport.py} & zárt világ, átvitel, leave-one-out, pooled, háttérfül, nyílt világ \\
+  \texttt{src/evaluate\_budget.py} & R1--R4 és a precizitás \\
+  \texttt{src/transport\_traffic.py} & a forgalmi jellemzők elemzése (\ref{chap:elemzes}.~fejezet) \\
+  \texttt{src/thesis\_figures.py} & a dolgozat ábrái \\
+  \texttt{figures/*.json} & a mérési eredmények, amelyekből a táblázatok és ábrák készültek \\
+  \bottomrule
+\end{longtable}
+\end{small}
