@@ -7,18 +7,34 @@ This project investigates and compares classical Machine Learning (Random Forest
 * **Zero-shot setting:** Models trained purely on baseline traffic but tested against obfs4 traffic to measure domain generalization.
 * **Open-World Setting:** Introduces an "Other" category containing traffic from unmonitored websites to test the model's ability to handle unknown, real-world traffic.
 
-## Continuation: concept drift (2026/27/1)
+## Szakdolgozat (BSc, 2026/27/1) – ezen az ágon
 
-This repository now also hosts the BSc thesis work that continues the project:
-measuring how fast website fingerprinting accuracy decays over time, and what
-retraining policy holds a target accuracy at the lowest labelling cost. The
-spring 2026 collection serves as the time origin. See
-`docs/SZAKDOLGOZAT_temavazlat.md` for the plan and
-`docs/LONGITUDINAL_SETUP.md` for the collection runbook.
+**Mélytanulás-alapú weboldal-ujjlenyomatozás általánosítása a Tor hálózaton**
+(Pálos Ferenc, konzulens: dr. Sonkoly Balázs, BME TMIT).
+
+A Deep Fingerprinting (DF) támadást vizsgálja három Tor-kapcsolódási mód
+(baseline, obfs4, Snowflake) között, valódi Tor Browserrel, saját gyűjtésű,
+összefésült adathalmazokon (S2, tb-main), zárt és nyílt világban. A dolgozat
+forrása a `szakdolgozat/` mappában van (`latexmk -xelatex thesis.tex`), a
+fájlok szerepét a dolgozat „Forráskód” függeléke sorolja fel.
+
+| Lépés | Fájl |
+|---|---|
+| Gyűjtés (Tor Browser, három kar, ütemezés, rögzítés) | `scripts/collection/collect_tb.py`, `run_tb.sh` |
+| Tor-példányok, saját obfs4-híd | `scripts/collection/setup_tor_instances.sh`, `setup_obfs4_bridge.sh` |
+| Oldalhalmazok (Tranco) | `scripts/collection/build_site_lists.py`, `scripts/collection/sites/` |
+| pcap → csomagonkénti CSV | `src/extract_tb_features.py` |
+| DF modell, cellás bemenet, időrendi felosztás | `src/df_model.py`, `src/df_dataset.py` |
+| Kiértékelés (átvitel, leave-one-out, pooled, háttérfül, nyílt világ; R1–R4) | `src/evaluate_transport.py`, `src/evaluate_budget.py` |
+| Forgalmi elemzés, ábrák | `src/transport_traffic.py`, `src/thesis_figures.py` |
+| Eredmények | `figures/*.json`, `figures/thesis/*.pdf` |
+
+A rögzített forgalom (pcap) és a saját híd címe szándékosan nincs a tárolóban.
+Az alábbi részek a tavaszi önálló laboratórium (önlab) leírását tartalmazzák.
 
 ## Data Availability
 The underlying dataset consisting of 2,300 anonymized network traffic traces and their respective engineered features is publicly available on Zenodo:
-* **Dataset Repository:** [Zenodo Record 20493234](https://zenodo.org/records/20493234?token=eyJhbGciOiJIUzUxMiJ9.eyJpZCI6ImQxMTQ4ZDUxLWNmN2QtNDY5ZS05OTczLTZjODFlYTY4OWYwOCIsImRhdGEiOnt9LCJyYW5kb20iOiI5MDdkMmIwYmYyNmE5NzIwZjlkMzQ2NzQ4NDg2MjU5NSJ9.QKqFF6V8eopaoBGEy8V2pVp4tq8eyAIEzPTbSW_Ch0AAewHHoVz_fMSj3uDic5G_era0gIZArKG0F1nEc9KjkQ)
+* **Dataset Repository:** [Zenodo Record 20493234](https://doi.org/10.5281/zenodo.20493234)
 * **Citation Metadata:** Use this permanent link/DOI within the thesis methodology and bibliography when referencing the benchmark traffic profiles.
 
 ## Methodology
