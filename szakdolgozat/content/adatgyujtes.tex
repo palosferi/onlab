@@ -137,9 +137,12 @@ választottam kifejezetten a célzott modellhez.
 
 Ha a három transzportot egymás után, transzportonként külön gyűjtöttem volna,
 akkor az adatba zaj került volna a weboldalak időbeli változásának formájában.
-% TODO (opcionális, a legerősebb érv): ez nem csak zaj, hanem keveredés: a
-% transzportok közötti különbség összemosódna a napok közötti különbséggel, és
-% nem lehetne eldönteni, melyik okozza a pontosság esését.
+Ez azonban nem csupán zaj, hanem keveredés. Az összefésüléssel a weboldalak,
+a környezet és a Tor Browser időbeli változását akartam minél jobban kizárni.
+Ha például az A napon vettem volna fel az összes obfs4-látogatást, a B napon
+pedig az összes baseline-t, és teljesen véletlenül úgy alakult volna, hogy az
+obfs4-en általánosságban jóval rosszabb a pontosság, akkor nem tudnám
+eldönteni, hogy ez az adott napnak köszönhető, vagy magának a transzportnak.
 
 Ezért a gyűjtést 40 batchre osztottam (\ref{fig:osszefesules}.~ábra). Egy slot egy adott megfigyelt oldal
 három látogatásából áll, amelyeket a három kar közvetlenül egymás után,
@@ -244,9 +247,12 @@ teszthalmazba. Ha a karok teszthalmazai más időpontokból, más napokból
 gyűjtenének forgalmat, akkor az adatban benne lenne az a hiba, hogy a
 Tor-hálózat és az adott weboldalak is változtak. Az összefésült ütemezés miatt
 a vágás mindhárom karnál ugyanabban az időpontban történik.
-% TODO (opcionális): miért időrendi és nem véletlen felosztás (a támadó is
-% előbb tanít, aztán később támad; véletlen felosztásnál szinte azonos idejű
-% látogatások kerülnének a tanító- és a teszthalmazba is).
+Az időrendi felosztás azért fontos, mert ha véletlenszerűen osztanám fel az
+oldalak látogatásait, akkor potenciálisan lenne olyan oldal, amelynél a
+tanító- és a teszthalmaz egy-egy látogatása majdnem egyszerre készült. Ezzel a
+szabállyal a támadómodellhez igazodom: a támadó is előbb tanít, vagyis előbb
+felkészíti a modelljét, és csak utána támadja meg az áldozatot, vagyis
+tesztel.
 
 \section{Egy látogatás menete}\label{sec:latogatas}
 % Összerakva a saját válaszaidból (docs/writing/ch3_interview.md): csak sorrend,
@@ -316,10 +322,11 @@ maximális 120 másodperc, így időtúllépés sem történt. Egy sikertelen
 látogatást ugyanúgy elmentem, de egy másik mappába. A sikertelenek közé
 tartozik a blokkolt, az időtúllépéses és az átirányított látogatás, és így
 tovább.
-% TODO (rövid kiegészítés, ha akarod): az is hiba, ha hibaoldal vagy ellenőrző
-% (challenge) oldal jelenik meg; minden próbálkozás bekerül a manifestbe (ebből
-% lesz a 3.6 táblázata); hálózati hibánál egy újrapróbálkozás jár, blokkolásnál
-% és átirányításnál nem, mert ott az oldal viselkedik így.
+A hibáknál azt a szabályt hoztam, hogy hálózati hiba esetén a rendszer
+újrapróbálkozik, a blokkolt, átirányított vagy hibás oldalaknál, illetve az
+ellenőrző oldalaknál viszont nem, mert ezek jellemzően akárhányszor
+próbálkozunk újra, mindig ugyanazt fogják adni. Ezek az oldal szándékos
+viselkedései, nem hibák, míg a hálózati hiba csak egy anomália.
 
 \section{A pcap-fájlok feldolgozása}\label{sec:feldolgozas}
 
@@ -340,8 +347,11 @@ jött ki, és mind az 50 megfigyelt oldal megmaradt, míg a tb-main halmazból 7
 oldal kiesett. Ez az aránybeli különbség azért van, mert az S2-nél előtte
 leszűrtem az oldalakat a fent említett módokon, és volt próbagyűjtés is. A
 darabszámokat a~\ref{tab:adathalmaz}.~táblázat mutatja.
-% TODO (egy félmondat): egy oldal akkor marad bent, ha minden karon legalább
-% 30 sikeres látogatása van; ezt a szabályt az eredmények előtt rögzítettem.
+Egy oldal csak akkor marad bent az oldalhalmazban, ha minden karon legalább
+30 sikeres látogatása van. Ez azért fontos, mert ha ezek a számok jóval
+kisebbek és eltérőek lennének, például lenne olyan weboldal, ahol 40, és
+olyan, ahol csak 10 sikeres látogatás van, akkor olyan nagy lenne a szórás,
+hogy az elvenné a kísérlet érvényességét.
 
 \begin{table}[ht]
   \centering

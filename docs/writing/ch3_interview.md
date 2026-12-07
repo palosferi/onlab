@@ -211,3 +211,11 @@ control port is for NEWNYM, not arm switching; 2226/5647 is the first Tor
 screen; the bridge-outage pause was for retries/interleaving (Claude's
 wording, marked); R4 points are 5/10/15/20/all; the Snowflake "leghatásosabb
 védelem ... cenzúra ellen" claim softened; Tik-Tok uses timing.
+
+## Round G (gaps), one dictation (2026-12-07)
+
+Answered G1, G2, G4, G5, G8-G12; G3 (tbselenium), G6 (R4 in ch. 4) and G7
+(precision formula) not yet. Corrections: "Transportokat egymás után gyűjtöm"
+→ conditional (they were not); S2 vs tb-main did not differ in Tor Browser
+vs Chromium (both Tor Browser) → removed; −0,67 → ×0,67; alnapon → A napon;
+UBFS → obfs4; "intended feature" → szándékos viselkedés.

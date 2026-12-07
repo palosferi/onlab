@@ -83,8 +83,10 @@ a legrosszabbul. A számokból azt vonhatjuk le, hogy ha a támadónak csak egy
 transzporton való tanításra van erőforrása, akkor a Snowflake éri meg a
 legjobban, az obfs4 a második, a baseline-on tanított modell pedig a
 leggyengébb eredményt éri el.
-% TODO (egy mondat): melyik lóg ki? Az obfs4-en bármelyik másik transzporton
-% tanított modell csak 39-42%-ot ér el; az okát a 6. fejezet mutatja meg.
+A transzportok közötti összehasonlításnál egyértelműen látszik, hogy az obfs4
+kilóg a többi közül: bármelyik másik transzporton tanított modell az
+obfs4-en tesztelve csak kb. 40\%-ot, legfeljebb 42\%-ot ér el, míg a többi
+irányban ez jóval magasabb is lehet.
 
 \section{Leave-one-out és vegyes tanítás}\label{sec:pooled}
 Leave-one-out esetben, azaz ha a harmadik transzportot kihagyom a tanításból,
@@ -219,8 +221,10 @@ százalékpont) miatt nem biztos, hogy valódi. Az viszont látszik, hogy 50
 megfigyelt oldalnál 1\%-os bázisrátánál a riasztásoknak csak mintegy harmada
 helyes, ami csökkenti a támadás használhatóságát a valós életben.
 % Claude kiegészítése: a "nagy szórás" félmondat (a szórás a mérési fájlból).
-% TODO (egy mondat): mitől lesz használhatóbb? Kevesebb megfigyelt oldal ->
-% nagyobb precizitás (5 oldalnál 91%).
+Láttuk, hogy a nyílt világbeli pontosságok és precizitások eléggé gyérek.
+Ami mégis használhatóbbá teszi a támadást a nyílt világban, az az, hogy a
+gyakorlatban gyakran kevesebb megfigyelt oldallal kell csak számolni, és
+5 oldalnál a modell 91\%-os precizitást is elért.
 
 \section{Tanulási görbe (R4)}\label{sec:r4}
 
@@ -248,8 +252,10 @@ például 39\% az 55\%-hoz képest, a Snowflake--baseline átvitel pedig 71\% a
 88,5\%-hoz képest. Fontos azonban kiemelni, hogy a két oldalhalmaz
 összevetésénél vigyázni kell, mert a két gyűjtés között a kísérleti környezet
 is változott: a szerver operációs rendszere és a Tor verziója is más volt.
-% TODO (opcionális): mi lehet az ok? (pl. a népszerű oldalak jobban
-% hasonlítanak egymásra, így kisebb eltolódás is összekeveri őket).
+Ez talán azért lehetséges, mert az S2-ben vizsgált népszerű oldalak jobban
+hasonlítanak egymásra, mint a tb-mainben vizsgált specifikus, egyedi oldalak.
+Az összehasonlítással összességében vigyázni kell, mivel a környezet nagyban
+változott, például az operációs rendszer és a Tor verziója is.
 
 \begin{figure}[ht]
   \centering
@@ -271,5 +277,6 @@ is változott: a szerver operációs rendszere és a Tor verziója is más volt.
 A tb-main ábrái (\ref{fig:cross-tbmain}--\ref{fig:prec-tbmain}.~ábra) azért
 különlegesek, mert nem lefedettségi, hanem célzott támadást ábrázolnak, és
 ehhez mérten el is térnek az S2-éitől, amely lefedettségi támadás.
-% TODO (opcionális): konkrétan mi tér el (pl. jobb átvitel: baseline->obfs4
-% 55 vs 39%, Snowflake->baseline 88,5 vs 71%).
+Láthattuk, hogy a transzporton belüli pontosság a tb-mainen alacsonyabb,
+viszont az átvitel jobb: például baseline--obfs4 irányban 55\% a 39\%-kal,
+Snowflake--baseline irányban 88,5\% a 71\%-kal szemben.

@@ -77,8 +77,10 @@ transzport messzebb ül a baseline-tól, mint a Snowflake. A
 szisztematikusságból az adódik, hogy az átskálázásnak köszönhetően az
 obfuszkáció hatásának nagy része eltűnik, míg a Snowflake esetén az
 átskálázás nem tudja kiszűrni a transzport által behozott zajt.
-% TODO (opcionális félmondat): ezért volt elég az R1-ben oldalanként egyetlen
-% obfs4-forgalom (39 -> 80%).
+Az R1-ben ezért volt elég oldalanként egyetlen obfs4-forgalom is, amely
+körülbelül 40\%-ról 80\%-ra emelte a pontosságot: a szisztematikus kitöltés
+addig működik jól, amíg a modell nem ismeri, de amint már csak egy ilyen
+forgalmat is látott, könnyen rátanul, és túljár az obfs4 eszén.
 
 \section{Az elemzés korlátja}\label{sec:elemzes-korlat}
 A kísérletnek van egy fontos korlátja: a \texttt{tcpdump} segítségével
@@ -101,6 +103,7 @@ különbség.
   \includegraphics[width=0.75\textwidth]{../figures/thesis/tb-main_traffic_transfer.pdf}
   \caption{Átviteli pontosság: random forest durva jellemzőkön, nyersen és átskálázva, a DF-fel összevetve (tb-main)}\label{fig:transfer-rf-tbmain}
 \end{figure}
-% TODO (kérdés E10): egy-két mondat: a tb-mainen ugyanaz a kép? (Arányok a
-% 6.1. táblázat zárójeleiben: obfs4 kimenő x1,83, bejövő löket x0,67;
-% átskálázva baseline->obfs4 18,2 -> 65,6%.)
+A tb-mainen is ugyanez a kép látszik. Az obfs4 az átskálázásra itt is
+érzékenyen reagált: a baseline--obfs4 átvitel 18\%-ról 66\%-ra nőtt. Érdekes
+megfigyelni azt is, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros,
+a bejövő löketek hossza viszont $\times$0,67-szeres a baseline-hoz képest.
