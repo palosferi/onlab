@@ -33,7 +33,27 @@ A DF modell négy konvolúciós blokkból áll, rendre 32, 64, 128 és 256 szűr
 blokkban ELU, a többiben ReLU aktivációt használok. Utána két 512-es, teljesen
 összekötött réteg és egy softmax kimenet következik. A tanítás Adamax
 optimalizálóval, 0{,}002-es tanulási rátával és 128-as batch-mérettel
-történik.
+történik. A beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
+
+\begin{table}[ht]
+  \centering
+  \caption{A DF modell és a tanítás beállításai}\label{tab:df}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    Bemenet & 10\,000 cella, irány ($\pm 1$), nullákkal kitöltve \\
+    Konvolúciós blokkok & 4 blokk, 32 / 64 / 128 / 256 szűrő, kernel 8 \\
+    Blokkon belül & 2 konvolúció, batch normalizáció, max pooling (8, lépés 4), dropout 0,1 \\
+    Aktiváció & ELU az első blokkban, ReLU a többiben \\
+    Osztályozó & 2 $\times$ 512 teljesen összekötött réteg (dropout 0,7 és 0,5), softmax \\
+    Optimalizáló & Adamax, tanulási ráta 0,002, batch 128 \\
+    Epochok & legfeljebb 150, legalább 50; korai leállítás, türelem 30 \\
+    Validáció & a tanítórész legkésőbbi 2--3 forgalma oldalanként \\
+    Seedek & 42, 43, 44 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 
 Az eredeti cikk fix 30 epochot használ, oldalanként 800-nál több
 forgalommal~\cite{sirinam2018}. Nekem általában 30--40 forgalom van
@@ -75,7 +95,16 @@ fölött van. Itt nem pontosságot mérek, hanem TPR-t, FPR-t és precizitást. 
 TPR azt mutatja, hogy a megfigyelt látogatások hányadát ismeri fel, az FPR
 azt, hogy a nem megfigyeltek hányadát hiszi megfigyeltnek. A valóságban a
 látogatások túlnyomó része nem megfigyelt (a bázisráta például 1\%), ezért a
-precizitás dönti el, hasznos-e a támadás: a riasztások hány százaléka igazi.
+precizitás dönti el, hasznos-e a támadás: a riasztások hány százaléka igazi (\ref{eq:precizitas}.~képlet).
+
+\begin{equation}
+  \text{precizitás} = \frac{\mathrm{TPR}\cdot b}{\mathrm{TPR}\cdot b + \mathrm{FPR}\cdot (1-b)}
+  \label{eq:precizitas}
+\end{equation}
+% TODO (kérdés E6): egy mondat a képletről: b a bázisráta, vagyis a látogatások
+% hányada, amely megfigyelt oldalra megy; ha b kicsi, már kis FPR is sok hamis
+% riasztást jelent.
+
 
 A legjobb küszöböt a teszthalmazon választom, ez optimista. Az obfs4-en és a
 Snowflake-en csak 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem

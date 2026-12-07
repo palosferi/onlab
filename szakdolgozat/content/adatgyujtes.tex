@@ -38,7 +38,36 @@ veszne el a forgalomrögzítésből. A gyakorlatban végül ritkán változott: 
 % rögzített guard mellett (StrictNodes) a Tor nem épített áramkört, és egy
 % oldalszűrés adatai elvesztek.
 
-A mérőkörnyezet főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
+A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=white},
+      lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+    \node[box, minimum width=22mm] (tb) at (0,0) {Tor Browser\\(tbselenium)};
+    \node[box, minimum width=24mm] (b) at (3.4,1.5) {Tor-példány:\\baseline};
+    \node[box, minimum width=24mm] (o) at (3.4,0) {Tor-példány:\\obfs4};
+    \node[box, minimum width=24mm] (s) at (3.4,-1.5) {Tor-példány:\\Snowflake};
+    \node[box, minimum width=60mm] (td) at (1.7,-3.0) {\texttt{tcpdump} a hálózati interfészen};
+    \node[draw, dashed, rounded corners=4pt, inner sep=6pt, fit=(tb)(b)(o)(s)(td),
+          label={[font=\small]above:gyűjtőszerver}] (srv) {};
+    \draw[dashed, very thick] (5.55,2.6) -- (5.55,-3.6) node[below, font=\scriptsize, align=center] {a támadó\\nézőpontja};
+    \node[box, minimum width=26mm] (g) at (7.6,1.5) {guard\\(nem rögzített)};
+    \node[box, minimum width=26mm] (br) at (7.6,0) {saját obfs4-híd\\(Azure)};
+    \node[box, minimum width=26mm] (px) at (7.6,-1.5) {önkéntes\\WebRTC-proxy};
+    \node[box, minimum width=26mm] (sb) at (7.6,-3.0) {Snowflake-híd};
+    \node[box, minimum width=22mm, minimum height=24mm] (net) at (11.2,0) {Tor-hálózat\\(middle,\\exit)\\[2pt]$\downarrow$\\weboldal};
+    \draw[->] (tb) -- (b); \draw[->] (tb) -- (o); \draw[->] (tb) -- (s);
+    \draw[->] (b) -- node[lab, above, pos=0.3] {TCP} (g);
+    \draw[->] (o) -- node[lab, above, pos=0.3] {TCP} (br);
+    \draw[->] (s) -- node[lab, above, pos=0.3] {UDP} (px);
+    \draw[->] (px) -- (sb);
+    \draw[->] (g) -- (net); \draw[->] (br) -- (net); \draw[->] (sb.east) -- (net);
+  \end{tikzpicture}
+  \caption{A mérőkörnyezet: látogatásonként egy kar, a \texttt{tcpdump} a szerver és az első ugrás közötti forgalmat rögzíti}\label{fig:setup}
+\end{figure}
+
 
 \begin{table}[ht]
   \centering
@@ -106,11 +135,103 @@ akkor az adatba zaj került volna a weboldalak időbeli változásának formáj�
 % transzportok közötti különbség összemosódna a napok közötti különbséggel, és
 % nem lehetne eldönteni, melyik okozza a pontosság esését.
 
-Ezért a gyűjtést 40 batchre osztottam. Egy slot egy adott megfigyelt oldal
+Ezért a gyűjtést 40 batchre osztottam (\ref{fig:osszefesules}.~ábra). Egy slot egy adott megfigyelt oldal
 három látogatásából áll, amelyeket a három kar közvetlenül egymás után,
 véletlen sorrendben végez. Egy batch az összes megfigyelt oldal egy slotjának
 összessége, kiegészítve a nem megfigyelt és a háttérfüles látogatások egy
 részével, véletlenszerűen összekeverve.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \node[anchor=west, align=left] at (0,2.0) {egymás után\\[-2pt]{\scriptsize (nem így)}};
+    \fill[black!25] (2.6,1.7) rectangle (5.78,2.3); \node at (4.19,2.0) {baseline};
+    \fill[black!55] (5.82,1.7) rectangle (9.0,2.3); \node[white] at (7.41,2.0) {obfs4};
+    \fill[black!90] (9.04,1.7) rectangle (12.2,2.3); \node[white] at (10.62,2.0) {Snowflake};
+    \node[anchor=west, align=left] at (0,0.3) {összefésülve\\[-2pt]{\scriptsize (így)}};
+    \fill[black!90] (2.600,0) rectangle (2.693,0.6);
+    \fill[black!25] (2.713,0) rectangle (2.807,0.6);
+    \fill[black!55] (2.827,0) rectangle (2.920,0.6);
+    \fill[black!90] (3.000,0) rectangle (3.093,0.6);
+    \fill[black!25] (3.113,0) rectangle (3.207,0.6);
+    \fill[black!55] (3.227,0) rectangle (3.320,0.6);
+    \fill[black!55] (3.400,0) rectangle (3.493,0.6);
+    \fill[black!90] (3.513,0) rectangle (3.607,0.6);
+    \fill[black!25] (3.627,0) rectangle (3.720,0.6);
+    \fill[black!90] (3.800,0) rectangle (3.893,0.6);
+    \fill[black!25] (3.913,0) rectangle (4.007,0.6);
+    \fill[black!55] (4.027,0) rectangle (4.120,0.6);
+    \fill[black!55] (4.200,0) rectangle (4.293,0.6);
+    \fill[black!25] (4.313,0) rectangle (4.407,0.6);
+    \fill[black!90] (4.427,0) rectangle (4.520,0.6);
+    \fill[black!55] (4.600,0) rectangle (4.693,0.6);
+    \fill[black!90] (4.713,0) rectangle (4.807,0.6);
+    \fill[black!25] (4.827,0) rectangle (4.920,0.6);
+    \fill[black!25] (5.000,0) rectangle (5.093,0.6);
+    \fill[black!90] (5.113,0) rectangle (5.207,0.6);
+    \fill[black!55] (5.227,0) rectangle (5.320,0.6);
+    \fill[black!55] (5.400,0) rectangle (5.493,0.6);
+    \fill[black!90] (5.513,0) rectangle (5.607,0.6);
+    \fill[black!25] (5.627,0) rectangle (5.720,0.6);
+    \fill[black!90] (5.800,0) rectangle (5.893,0.6);
+    \fill[black!55] (5.913,0) rectangle (6.007,0.6);
+    \fill[black!25] (6.027,0) rectangle (6.120,0.6);
+    \fill[black!55] (6.200,0) rectangle (6.293,0.6);
+    \fill[black!90] (6.313,0) rectangle (6.407,0.6);
+    \fill[black!25] (6.427,0) rectangle (6.520,0.6);
+    \fill[black!55] (6.600,0) rectangle (6.693,0.6);
+    \fill[black!90] (6.713,0) rectangle (6.807,0.6);
+    \fill[black!25] (6.827,0) rectangle (6.920,0.6);
+    \fill[black!25] (7.000,0) rectangle (7.093,0.6);
+    \fill[black!55] (7.113,0) rectangle (7.207,0.6);
+    \fill[black!90] (7.227,0) rectangle (7.320,0.6);
+    \fill[black!55] (7.400,0) rectangle (7.493,0.6);
+    \fill[black!90] (7.513,0) rectangle (7.607,0.6);
+    \fill[black!25] (7.627,0) rectangle (7.720,0.6);
+    \fill[black!55] (7.800,0) rectangle (7.893,0.6);
+    \fill[black!90] (7.913,0) rectangle (8.007,0.6);
+    \fill[black!25] (8.027,0) rectangle (8.120,0.6);
+    \fill[black!25] (8.200,0) rectangle (8.293,0.6);
+    \fill[black!90] (8.313,0) rectangle (8.407,0.6);
+    \fill[black!55] (8.427,0) rectangle (8.520,0.6);
+    \fill[black!55] (8.600,0) rectangle (8.693,0.6);
+    \fill[black!90] (8.713,0) rectangle (8.807,0.6);
+    \fill[black!25] (8.827,0) rectangle (8.920,0.6);
+    \fill[black!25] (9.000,0) rectangle (9.093,0.6);
+    \fill[black!55] (9.113,0) rectangle (9.207,0.6);
+    \fill[black!90] (9.227,0) rectangle (9.320,0.6);
+    \fill[black!55] (9.400,0) rectangle (9.493,0.6);
+    \fill[black!25] (9.513,0) rectangle (9.607,0.6);
+    \fill[black!90] (9.627,0) rectangle (9.720,0.6);
+    \fill[black!55] (9.800,0) rectangle (9.893,0.6);
+    \fill[black!90] (9.913,0) rectangle (10.007,0.6);
+    \fill[black!25] (10.027,0) rectangle (10.120,0.6);
+    \fill[black!90] (10.200,0) rectangle (10.293,0.6);
+    \fill[black!25] (10.313,0) rectangle (10.407,0.6);
+    \fill[black!55] (10.427,0) rectangle (10.520,0.6);
+    \fill[black!55] (10.600,0) rectangle (10.693,0.6);
+    \fill[black!25] (10.713,0) rectangle (10.807,0.6);
+    \fill[black!90] (10.827,0) rectangle (10.920,0.6);
+    \fill[black!55] (11.000,0) rectangle (11.093,0.6);
+    \fill[black!25] (11.113,0) rectangle (11.207,0.6);
+    \fill[black!90] (11.227,0) rectangle (11.320,0.6);
+    \fill[black!55] (11.400,0) rectangle (11.493,0.6);
+    \fill[black!25] (11.513,0) rectangle (11.607,0.6);
+    \fill[black!90] (11.627,0) rectangle (11.720,0.6);
+    \fill[black!25] (11.800,0) rectangle (11.893,0.6);
+    \fill[black!90] (11.913,0) rectangle (12.007,0.6);
+    \fill[black!55] (12.027,0) rectangle (12.120,0.6);
+    \draw[dashed, very thick] (10.28,-0.2) -- (10.28,0.9);
+    \node[font=\scriptsize] at (6.44,-0.4) {tanító: minden oldal első 80\%-a};
+    \node[font=\scriptsize] at (11.24,-0.4) {teszt: utolsó 20\%};
+    \draw[-{Stealth}] (2.6,-0.9) -- (12.3,-0.9) node[right, font=\scriptsize] {idő};
+    \fill[black!25] (2.6,2.7) rectangle (2.9,2.95); \node[anchor=west, font=\scriptsize] at (2.95,2.82) {baseline};
+    \fill[black!55] (4.4,2.7) rectangle (4.7,2.95); \node[anchor=west, font=\scriptsize] at (4.75,2.82) {obfs4};
+    \fill[black!90] (5.9,2.7) rectangle (6.2,2.95); \node[anchor=west, font=\scriptsize] at (6.25,2.82) {Snowflake};
+  \end{tikzpicture}
+  \caption{Egymás utáni és összefésült gyűjtés. Összefésülve egy slot egy oldalt mindhárom karon, véletlen sorrendben látogat meg, így az időrendi vágás minden kart ugyanott vág el}\label{fig:osszefesules}
+\end{figure}
+
 
 Az időrendi felosztásnál minden oldal utolsó 20\%-nyi látogatása kerül a
 teszthalmazba. Ha a karok teszthalmazai más időpontokból, más napokból
@@ -133,7 +254,21 @@ Elindítom a Tor Browsert, amely az ütemezés által kijelölt Tor-példánynak
 Tor-áramkörön, a Tor-hálózaton keresztül éri el a weboldalt. A forgalmat a
 szerveren futó \texttt{tcpdump} rögzíti. A sorrend kötött: először a böngésző
 indul el, csak utána a \texttt{tcpdump}, és egy másodperc múlva kezdődik az
-oldal betöltése.
+oldal betöltése (\ref{fig:latogatas}.~ábra).
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \foreach \a/\b/\t/\c in {0/1.3/{böngésző\\indul}/black!12, 1.3/1.9/{1 s}/black!35, 1.9/6.4/{oldalbetöltés\\(legfeljebb 120 s)}/black!35, 6.4/9.3/{lecsengés: 2 s új erőforrás\\nélkül (legfeljebb 15 s)}/black!35, 9.3/9.9/{1 s}/black!35, 9.9/11.2/{böngésző\\leáll}/black!12, 11.2/13.4/{vágás, besorolás,\\NEWNYM}/black!12}
+      \node[draw, fill=\c, minimum height=10mm, minimum width={(\b-\a)*1cm-1pt}, align=center, inner sep=1pt, anchor=west] at (\a,0) {\t};
+    \draw[decorate, decoration={brace, amplitude=5pt}, thick] (1.3,0.65) -- (9.9,0.65)
+      node[midway, above=6pt, font=\small] {rögzítési ablak: csak ez kerül a pcap-fájlba};
+    \draw (1.3,-0.55) -- (1.3,-0.75) node[below] {\texttt{tcpdump} indul};
+    \draw (9.9,-0.55) -- (9.9,-0.75) node[below] {\texttt{tcpdump} leáll};
+  \end{tikzpicture}
+  \caption{Egy látogatás menete: a böngésző indítása és leállítása kívül esik a rögzítési ablakon}\label{fig:latogatas}
+\end{figure}
+
 
 Ha a \texttt{tcpdump}ot előbb indítanám el, mint a Tor Browsert, akkor minden
 egyes pcap-fájl zajos lenne, mert a Tor Browser is lekér dolgokat az

@@ -105,8 +105,26 @@ azt mutatja, hogy a három közül kissé ez a legellenállóbb.
   \includegraphics[width=0.7\textwidth]{../figures/thesis/s2_budget.pdf}
   \caption{Pontosság a cél transzporton, ha a baseline-tanítóadat mellé oldalanként $k$ célforgalmat adok (S2)}\label{fig:r1}
 \end{figure}
+\begin{table}[ht]
+  \centering
+  \caption{R1: pontosság (\%) a cél transzporton, ha a baseline-tanítóadat mellé oldalanként $k$ célforgalom kerül}\label{tab:r1}
+  \small
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{S2} & \multicolumn{2}{c}{tb-main} \\
+    $k$ & $\to$ obfs4 & $\to$ Snowflake & $\to$ obfs4 & $\to$ Snowflake \\
+    \midrule
+    0 (átvitel) & 39,2 $\pm$ 0,8 & 42,4 $\pm$ 2,1 & 55,2 $\pm$ 5,3 & 64,8 $\pm$ 2,0 \\
+    1 & 79,7 $\pm$ 1,1 & 47,7 $\pm$ 2,9 & 82,3 $\pm$ 1,1 & 65,5 $\pm$ 1,5 \\
+    3 & 88,8 $\pm$ 1,6 & 55,3 $\pm$ 1,8 & 86,4 $\pm$ 1,3 & 73,2 $\pm$ 0,8 \\
+    5 & 91,9 $\pm$ 0,6 & 64,0 $\pm$ 0,4 & 86,5 $\pm$ 0,5 & 74,0 $\pm$ 2,2 \\
+    10 & 93,8 $\pm$ 0,5 & 72,1 $\pm$ 1,1 & 89,6 $\pm$ 1,1 & 81,4 $\pm$ 1,1 \\
+    mind (pooled) & 97,4 $\pm$ 0,5 & 92,9 $\pm$ 0,1 & 94,3 $\pm$ 0,5 & 94,2 $\pm$ 0,3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 Ha a baseline-forgalom mellé oldalanként különböző számú obfs4-forgalmat adok
-a modellnek, az drasztikusan növeli a hatékonyságát (\ref{fig:r1}.~ábra): 0
+a modellnek, az drasztikusan növeli a hatékonyságát (\ref{fig:r1}.~ábra, \ref{tab:r1}.~táblázat): 0
 obfs4-forgalom esetén 39,2\%, 10 obfs4-forgalom esetén már 93,8\% a
 pontosság. A Snowflake-kel ugyanez a logika hasonlóan drasztikus növekedést
 ad, azonban 10 Snowflake-forgalommal oldalanként még mindig csak 72,1\%, és az
@@ -176,7 +194,23 @@ az obfs4-nél 288 nem megfigyelt forgalomból egy hamis pozitív sem volt; ez az
 alacsony nem megfigyelt forgalomszám viszont a tartományt eléggé nagyra, 33
 és 100\% közöttire növeli.
 
-Öt megfigyelt oldalnál 91\%, 10-nél 54\%, 20-nál 66\%, 50-nél 33\% volt a
+\begin{table}[ht]
+  \centering
+  \caption{R2: nyílt világ a baseline-on különböző méretű megfigyelt halmazzal (S2): TPR küszöb nélkül és a legjobb precizitás 1\%-os bázisrátánál (\%)}\label{tab:r2}
+  \small
+  \begin{tabular}{rrr}
+    \toprule
+    megfigyelt oldalak & TPR & precizitás, $b = 1\%$ \\
+    \midrule
+    5 & 90,0 $\pm$ 11,5 & 90,8 $\pm$ 9,7 \\
+    10 & 87,8 $\pm$ 0,8 & 53,6 $\pm$ 23,0 \\
+    20 & 94,5 $\pm$ 3,2 & 66,0 $\pm$ 25,5 \\
+    50 & 94,3 $\pm$ 1,9 & 32,6 $\pm$ 11,2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Öt megfigyelt oldalnál (\ref{tab:r2}.~táblázat) 91\%, 10-nél 54\%, 20-nál 66\%, 50-nél 33\% volt a
 precizitás. Érdekes, hogy a 10 oldalas eset a kakukktojás, mivel a megfigyelt
 oldalak számának duplájára növelése után az elvárt csökkenés helyett nőtt a
 precizitás; ez az eltérés azonban a nagy szórás ($\pm$23 és $\pm$26
@@ -211,3 +245,23 @@ például 39\% az 55\%-hoz képest, a Snowflake--baseline átvitel pedig 71\% a
 is változott: a szerver operációs rendszere és a Tor verziója is más volt.
 % TODO (opcionális): mi lehet az ok? (pl. a népszerű oldalak jobban
 % hasonlítanak egymásra, így kisebb eltolódás is összekeveri őket).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{../figures/thesis/tb-main_cross_matrix.pdf}
+  \caption{A DF pontossága transzportok között a tb-main halmazon (43 oldal)}\label{fig:cross-tbmain}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../figures/thesis/tb-main_budget.pdf}
+  \caption{R1 a tb-main halmazon: pontosság a cél transzporton $k$ célforgalommal oldalanként}\label{fig:r1-tbmain}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.7\textwidth]{../figures/thesis/tb-main_precision.pdf}
+  \caption{A legjobb elérhető precizitás a bázisráta függvényében a tb-main halmazon}\label{fig:prec-tbmain}
+\end{figure}
+% TODO (kérdés E9): egy-két mondat ezekről az ábrákról (\ref{fig:cross-tbmain},
+% \ref{fig:r1-tbmain}, \ref{fig:prec-tbmain}): mi ugyanaz, mi más, mint az S2-n.

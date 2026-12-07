@@ -87,3 +87,20 @@ bejönnek és kimennek. Ez érvényes megközelítés, mert a támadó is ezt l�
 de például az obfs4 kitöltése és a Snowflake kerekítése ebben a
 visszaszámolásban felerősödik, így valódi Tor-cellákkal kisebb lenne a
 különbség.
+
+\section{Ugyanez a tb-main halmazon}\label{sec:elemzes-tbmain}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/thesis/tb-main_traffic_shift.pdf}
+  \caption{Oldalankénti arányok a baseline-hoz képest (tb-main)}\label{fig:shift-tbmain}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\textwidth]{../figures/thesis/tb-main_traffic_transfer.pdf}
+  \caption{Átviteli pontosság: random forest durva jellemzőkön, nyersen és átskálázva, a DF-fel összevetve (tb-main)}\label{fig:transfer-rf-tbmain}
+\end{figure}
+% TODO (kérdés E10): egy-két mondat: a tb-mainen ugyanaz a kép? (Arányok a
+% 6.1. táblázat zárójeleiben: obfs4 kimenő x1,83, bejövő löket x0,67;
+% átskálázva baseline->obfs4 18,2 -> 65,6%.)
