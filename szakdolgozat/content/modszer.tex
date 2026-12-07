@@ -103,9 +103,16 @@ precizitás dönti el, hasznos-e a támadás: a riasztások hány százaléka ig
   \text{precizitás} = \frac{\mathrm{TPR}\cdot b}{\mathrm{TPR}\cdot b + \mathrm{FPR}\cdot (1-b)}
   \label{eq:precizitas}
 \end{equation}
-% TODO (kérdés E6): egy mondat a képletről: b a bázisráta, vagyis a látogatások
-% hányada, amely megfigyelt oldalra megy; ha b kicsi, már kis FPR is sok hamis
-% riasztást jelent.
+A precizitás képletében $b$ a bázisráta (base rate): az összes látogatásnak
+az a része, amely megfigyelt oldalakra irányul. Például $b = 1\%$ esetén 1000
+látogatásból 10 megy megfigyelt oldalra, 990 pedig nem. Ha a TPR 90\%, akkor
+a DF modell a 10 megfigyelt látogatásból 9-et ismer fel helyesen. Ezt
+azonban már egy 1\%-os FPR is ellensúlyozza: a 990 nem megfigyelt látogatásból
+körülbelül 10-et is megfigyeltnek hisz, így a riasztásoknak csak nagyjából a
+fele igazi. Minél ritkább egy megfigyelt oldal, vagyis minél kisebb a
+bázisráta, annál több hamis riasztás jut egy igazira.
+% Claude javítása: a diktálásban 990-ből 99 hamis riasztás szerepelt; 990
+% 1%-a kb. 10.
 
 
 A nyílt világban a modellt $n+1$ osztályon tanítom: a megfigyelt oldalak

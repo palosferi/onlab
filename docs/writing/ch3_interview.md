@@ -225,3 +225,10 @@ UBFS → obfs4; "intended feature" → szándékos viselkedés.
 G3 (tbselenium) and G6 (R4) answered; "100% egyre növekvő" → the accuracy
 kept growing; "resource to accuracy ratio" → erőforrás–pontosság arány. G7
 (precision formula) not known yet: explained, still TODO.
+
+## G7, H11, H12 (2026-12-07)
+
+Answered. Corrections: G7 example arithmetic (990 × 1% ≈ 10 false alarms,
+not 99; conclusion "about half the alarms are real" holds); "$3" → három;
+átskalázás → átskálázás; "az átviteli mérések hatékonysága" → how well the
+attack works across transports.
