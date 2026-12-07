@@ -16,8 +16,9 @@ ACK-csomagok 0 cellára kerekednek és kiesnek. A cellákban mért hossz a háro
 transzportnál 15\%-on belül egyezett, ez mutatta a módszer hatékonyságát. A
 tavaszi adaton ez a módszer jobb eredményt is adott, mint a sima irányokkal
 való munka.
-% TODO (opcionális, egy félmondat): a gép a TCP-szegmenseket is összevonja
-% (GRO, akár ~6 KB-os keretek), ezért a baseline csomagjai sem állandó méretűek.
+A gép a TCP-szegmenseket is összevonja (GRO), így nemcsak a Snowflake és az
+obfs4, hanem a baseline csomagjai sem állandó méretűek: a több TCP-szegmensből
+összevont keretek akár kb. 6 kilobájtosak is lehetnek.
 
 \section{Szekvenciahossz}\label{sec:hossz}
 

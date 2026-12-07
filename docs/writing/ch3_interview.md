@@ -248,3 +248,12 @@ September on spring data (I4); I8's claim that results generalise to other
 bridges and periods contradicted the bridge-specific padding limitation, so
 it was softened and backed by the control visits (marked); gárrögzítés →
 guard rögzítése; kapcsa → captcha; "Fogalmam nélkül." dropped.
+
+## Last gaps and recent literature (2026-12-07)
+
+GRO, the pinned-guard incident, DF reads the start, both filter cases in the
+pilots, NetCLR and Robust Fingerprinting. Corrections: guard incident cause
+and effect reversed (descriptor change → no circuits); the changing Snowflake
+port is the volunteer proxy's, not a private Snowflake bridge's; GRU → GRO,
+PKP → pcap, Bahrami → Bahramali, Sen → Shen, USNX → USENIX; trailing fragment
+dropped.

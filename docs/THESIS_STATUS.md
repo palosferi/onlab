@@ -547,7 +547,8 @@ adatlap; the 10-19 hitelesítés needed nothing from the student).
    (`~/Downloads/Pontozolap_v3_hu.xlsx`): precondition ≥ 50 000 characters
    from the introduction to the references. `python src/thesis_charcount.py`
    counts running text only (no headings, figures, tables, captions,
-   formulas): 50 246 on 12-07. Left: the student's read-through and check of
+   formulas): 50 952 on 12-07 after the style pass and the last gaps; no TODO
+   left in the chapters; 25 references. Left: the student's read-through and check of
    the AI table (Claude's estimates, filled 12-07), v1 to the konzulens,
    submission by 12-11 12:00 (final, MSc). **On submission day: tag the
    submitted commit (`szakdolgozat-beadas`), push the tag, and point the

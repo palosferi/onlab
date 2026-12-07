@@ -39,9 +39,10 @@ A baseline guard azért nincs rögzítve, mert az változhat, és ha az elején
 kiválasztott guard lenne rögzítve, az közben elveszhetne, és ezzel adat
 veszne el a forgalomrögzítésből. A gyakorlatban végül ritkán változott: az S2
 3553 baseline-látogatásából 3551-nek ugyanaz volt a guardja.
-% TODO (opcionális bizonyíték): ez meg is történt: szeptember végén a
-% rögzített guard mellett (StrictNodes) a Tor nem épített áramkört, és egy
-% oldalszűrés adatai elvesztek.
+Szeptember végén ez meg is történt: a gyűjtés során rögzített guard leírója
+megváltozott, a StrictNodes beállítás mellett a Tor ezután nem tudott
+áramkört építeni, és egy oldalszűrés adatai sajnos elvesztek.
+% Claude javítása: a diktálásban fordított volt az ok-okozat.
 
 A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
 
@@ -292,8 +293,10 @@ Ha a \texttt{tcpdump}ot előbb indítanám el, mint a Tor Browsert, akkor minden
 egyes pcap-fájl zajos lenne, mert a Tor Browser is lekér dolgokat az
 internetről, és ez összevegyülne az igazi forgalommal. Ugyanezért a rögzítés a
 böngésző bezárása előtt áll le.
-% TODO (opcionális): a DF a forgalom elejét olvassa (az első 10000 cellát), így
-% a zaj épp oda kerülne, ahová a modell néz.
+A böngészőindítás zaját azért is mindenképp ki kell szűrni, mert ha a
+pcap-fájl elejére kerül, az a DF működése miatt különösen rossz: a DF a
+forgalom elejét, az első 10\,000 cellát olvassa, a maradékot levágja. Ha ebbe
+nagy mennyiségű, a környezetből származó zaj kerül, az elrontja a modellt.
 
 Egy fix időablak, mint például az önlabban használt 18 másodperc, azért nem
 megfelelő, mert egy gyors oldalnál az oldalbetöltés utáni forgalmat is
@@ -312,8 +315,12 @@ már az elején legyen szűrő, míg a baseline-nál és a Snowflake-nél rugalm
 szűrés. A pcap levágásának módja az, hogy a rendszer fél másodpercenként
 megnézi, milyen portokat és milyen címeket használ a Tor-folyamat, és a
 látogatás után minden más forgalom, amely nem ezeket használja, eldobódik.
-% TODO (opcionális): mindkét esetet (Snowflake-portváltás, második guard)
-% láttad a próbagyűjtésekben; ez a bizonyíték, egy félmondat elég.
+A próbagyűjtésekben tapasztaltam, hogy a Snowflake önkéntes proxyjához tartozó
+UDP-port és a baseline guardja, vagyis az első ugrás, látogatás közben
+megváltozhat. Mindkettőt élőben láttam változni, ezért volt szükséges utólag
+szűrni, és ezért nem rögzíthettem egyiket sem a rögzítés előtt.
+% Claude javítása: a port az önkéntes proxyhoz tartozik, nem egy privát
+% Snowflake-hídhoz.
 
 Minden látogatás után \texttt{NEWNYM} jelet küldök a Tornak, mert fontos, hogy
 minden látogatás különböző áramkört használjon. Ha két egymás utáni látogatás
