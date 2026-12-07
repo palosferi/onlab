@@ -97,8 +97,10 @@ ezt használják a felhasználók. Vannak saját ujjlenyomat-védelmei, más a
 HTTP-működése, és oldalanként külön áramkört használ. Mivel realisztikus
 támadót és támadott felhasználót akarok modellezni, fontos, hogy amikor az
 áldozatot imitálom, a Tor Browsert használjam, mert ők is ezt teszik.
-% TODO (egy mondat): a böngészőt a tbselenium vezérli headless módban, és a
-% saját Tor-példányokhoz csatlakozik, nem a beépített Torhoz.
+A Tor Browsert headless módban valahogyan vezérelni kell; ezt az én
+összeállításomban a tbselenium végzi. A böngésző nem a beépített Torhoz
+csatlakozik, hanem a saját Tor-példányaimhoz, amelyekből három különböző van,
+és mindig csak az adott látogatás transzportjához tartozót éri el.
 
 \section{Az oldalhalmazok}\label{sec:oldalhalmazok}
 

@@ -83,10 +83,12 @@ Továbbá az R1-ben az a kérdés, hány célforgalom kell: a baseline mellé
 oldalanként $k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben
 az a kérdés, hogy mekkora a megfigyelt halmaz: 5, 10, 20 vagy 50 oldal. Az R4
 a tanulási görbe.
-% TODO (te mondod el): mit mér az R4 (hogyan függ a pontosság az oldalanként
-% tanításra használt forgalmak számától: 5, 10, 15, 20, mind), és miért
-% érdekes (mennyi adatot kell a támadónak gyűjtenie). Az R3 a precizitás, lásd
-% lent. Egy-egy félmondat: melyik kísérlet melyik kérdésre felel.
+Az R4, azaz a tanulási görbe kérdése azt firtatja, hogy a támadónak mennyi
+adatot kell gyűjtenie egy adott oldalról, és mi az ideális
+erőforrás--pontosság arány, amely jó támadási pontot ad neki, de nem
+pazarolja az erőforrásait. Ennek alapján oldalanként 5, 10, 15, 20 és az
+összes látogatással külön-külön mértem a pontosságot, amely nyilvánvalóan
+egyre nőtt, de eltérő lépésekben.
 
 \section{Nyílt világ és precizitás}\label{sec:nyiltvilag}
 

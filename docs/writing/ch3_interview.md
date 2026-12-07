@@ -219,3 +219,9 @@ Answered G1, G2, G4, G5, G8-G12; G3 (tbselenium), G6 (R4 in ch. 4) and G7
 → conditional (they were not); S2 vs tb-main did not differ in Tor Browser
 vs Chromium (both Tor Browser) → removed; −0,67 → ×0,67; alnapon → A napon;
 UBFS → obfs4; "intended feature" → szándékos viselkedés.
+
+## G3, G6 (2026-12-07)
+
+G3 (tbselenium) and G6 (R4) answered; "100% egyre növekvő" → the accuracy
+kept growing; "resource to accuracy ratio" → erőforrás–pontosság arány. G7
+(precision formula) not known yet: explained, still TODO.
