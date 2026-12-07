@@ -239,3 +239,12 @@ Answered in one dictation. Corrections: H3 tip was wrong (all arms had ~96
 unmonitored test traces; s2-extra extended baseline only); control visits
 145, not ~150; Gardonát → guardon; akkarány → ACK-arány; 85% → 84%;
 félkötője 3 → 0,5–3; kivéthető → kivédhető; stray "Ráta." dropped.
+
+## I1-I8 (2026-12-07)
+
+Answered. Corrections: Azure was for the bridge, not DF (removed from I5);
+the spring önlab did not use cells; the cells-vs-direction comparison ran in
+September on spring data (I4); I8's claim that results generalise to other
+bridges and periods contradicted the bridge-specific padding limitation, so
+it was softened and backed by the control visits (marked); gárrögzítés →
+guard rögzítése; kapcsa → captcha; "Fogalmam nélkül." dropped.

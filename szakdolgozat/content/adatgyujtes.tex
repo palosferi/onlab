@@ -115,6 +115,11 @@ duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és a
 infrastruktúra-domaineket, például a CDN-eket, a DNS-szolgáltatásokat, a
 hirdetési és az API-oldalakat kihagytam. Voltak olyan oldalak is, amelyek a
 próbagyűjtés során csődöt mondtak; ezeket a tartalék oldalak közül cseréltem.
+Az 50 megfigyelt oldalt azért nem egyszerűen a Tranco első 50 helyéről
+választottam, mert a lista élén számos olyan domain van, amely átirányít,
+hibát vagy ellenőrző oldalt (captchát) ad, CDN, például a Cloudflare, és
+további olyan oldalak, amelyeket senki nem nyit meg böngészőben, csak más
+oldalak töltik be őket.
 Az oldalszűrés első lépéseként minden oldalt egyszer betöltöttem a baseline
 karon: az 5647 oldalból csak 2226 működött Toron keresztül. Ez rendkívül
 hasznos volt, hogy kiküszöböljem az ilyen nagy hibaarányt a tényleges

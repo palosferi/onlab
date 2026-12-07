@@ -26,6 +26,12 @@ teljesen belefér a 10\,000 cella hosszú bemenetbe. A rövidebbet nullákkal
 töltöm fel, a hosszabbat pedig levágom. A hossz mindhárom transzportra
 ugyanaz. Az eredeti DF 5000-et használ~\cite{sirinam2018}.
 
+A cellás bemenetet azért választottam, mert a tavaszi adaton végzett
+összehasonlításban jobb eredményt adott a sima iránynál: a baseline-on
+87,7\%, obfs4-en 79,5\%, átvitelnél 17,6\%, szemben az irány 84,5, 73,0 és
+15,2\%-ával. Ez azt jelenti, hogy egy támadó is cellát használna, ha erre
+rájön, így ezt volt realisztikusabb imitálnom.
+
 \section{A modell és a tanítás}\label{sec:modell}
 
 A DF modell négy konvolúciós blokkból áll, rendre 32, 64, 128 és 256 szűrővel,
@@ -68,7 +74,12 @@ kerül, a tanítórész legkésőbbi 2--3 forgalma pedig a validációs halmazba
 seedek 42, 43 és 44, és az eredményeket átlag~$\pm$~szórás formában közlöm.
 Egy futás nem mérés: ugyanaz a kód két gépen egyszer 73\%-ot, egyszer 28\%-ot
 adott. Ezért futtattam mindent három seeddel. A futások a Kaggle T4-es
-GPU-ján készültek.
+GPU-ján készültek. A Kaggle GPU azért kellett a DF futtatásához, mert ezt a
+szerver és a laptop már nem bírta volna: az otthoni szerverem túl lassú
+ehhez, a laptopon a CPU-s futások nagyon sokáig tartottak, és a laptopra a
+mindennapi tanulmányaimhoz és munkámhoz is szükségem volt. A Kaggle T4-en
+ugyanaz a kód futott, a szervernél gyorsabban, a laptopnál szabadabban. A
+tb-main CPU-n és GPU-n mellesleg egy százalékponton belül ugyanazt adta.
 
 A zárt világban pontosságot közlök, nem pedig macro-F1-et vagy precizitást.
 Ez azért lehetséges, mert az osztályok eléggé kiegyensúlyozottak, oldalanként
