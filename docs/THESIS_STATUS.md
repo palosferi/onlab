@@ -547,8 +547,11 @@ adatlap; the 10-19 hitelesítés needed nothing from the student).
    (`~/Downloads/Pontozolap_v3_hu.xlsx`): precondition ≥ 50 000 characters
    from the introduction to the references. `python src/thesis_charcount.py`
    counts running text only (no headings, figures, tables, captions,
-   formulas): 50 246 on 12-07. Left: the student's read-through, the AI table
-   percentages, v1 to the konzulens, submission by 12-11 12:00 (final, MSc). The
+   formulas): 50 246 on 12-07. Left: the student's read-through and check of
+   the AI table (Claude's estimates, filled 12-07), v1 to the konzulens,
+   submission by 12-11 12:00 (final, MSc). **On submission day: tag the
+   submitted commit (`szakdolgozat-beadas`), push the tag, and point the
+   Forráskód appendix link at the tag** (agreed 12-07). The
    önlab report and its documents moved under `onlab/`.
    `docs/SZAKDOLGOZAT_temavazlat.md` still describes the drift plan, and its
    schedule had a zeroth draft to the konzulens by the end of November. Points
