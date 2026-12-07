@@ -541,7 +541,14 @@ adatlap; the 10-19 hitelesítés needed nothing from the student).
    (headings only). Workflow: Claude writes a fact sheet per chapter
    (`docs/writing/ch*_facts.md`, English bullets), the student writes the
    Hungarian prose, Claude reviews it against the repo. Every AI use goes into
-   `docs/writing/AI_LOG.md` for the nyilatkozat table. Chapter 3 first. The
+   `docs/writing/AI_LOG.md` for the nyilatkozat table. Chapter 3 first.
+   **2026-12-07: full draft (v1) done**, all chapters, abstracts, appendix
+   (dropped domains, prefilled AI table). Reviewer sheet
+   (`~/Downloads/Pontozolap_v3_hu.xlsx`): precondition ≥ 50 000 characters
+   from the introduction to the references. `python src/thesis_charcount.py`
+   counts running text only (no headings, figures, tables, captions,
+   formulas): 50 246 on 12-07. Left: the student's read-through, the AI table
+   percentages, v1 to the konzulens, submission by 12-11 12:00 (final, MSc). The
    önlab report and its documents moved under `onlab/`.
    `docs/SZAKDOLGOZAT_temavazlat.md` still describes the drift plan, and its
    schedule had a zeroth draft to the konzulens by the end of November. Points
