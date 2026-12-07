@@ -49,9 +49,9 @@ történik. A beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
     \toprule
     Bemenet & 10\,000 cella, irány ($\pm 1$), nullákkal kitöltve \\
     Konvolúciós blokkok & 4 blokk, 32 / 64 / 128 / 256 szűrő, kernel 8 \\
-    Blokkon belül & 2 konvolúció, batch normalizáció, max pooling (8, lépés 4), dropout 0,1 \\
+    Blokkon belül & 2 konvolúció, batch normalizáció, \\ & max pooling (8, lépés 4), dropout 0,1 \\
     Aktiváció & ELU az első blokkban, ReLU a többiben \\
-    Osztályozó & 2 $\times$ 512 teljesen összekötött réteg (dropout 0,7 és 0,5), softmax \\
+    Osztályozó & 2 $\times$ 512 teljesen összekötött réteg \\ & (dropout 0,7 és 0,5), softmax \\
     Optimalizáló & Adamax, tanulási ráta 0,002, batch 128 \\
     Epochok & legfeljebb 150, legalább 50; korai leállítás, türelem 30 \\
     Validáció & a tanítórész legkésőbbi 2--3 forgalma oldalanként \\
