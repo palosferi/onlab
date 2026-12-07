@@ -47,11 +47,10 @@ obfuszkációja azon alapul, hogy kitölti és keretezi a kis kimenő csomagokat
 ezzel elrejtve a csomagméreteket; ez viszont azt eredményezi, hogy a csomagok
 cellányi méretűek lesznek, és nem esnek ki. A kimenő cellák nagyobb száma
 feldarabolja a bejövő löketeket: a medián hosszuk mintegy 30\%-kal rövidebb.
-Mivel a DF modell a löketmintákra tanul rá, ez rendkívül megnehezíti a
-dolgát.
+Mivel a DF modell a löketmintákra tanul rá, ez erősen megnehezíti a dolgát.
 
 \section{Snowflake: zaj, nem átformálás}\label{sec:snowflake}
-A Snowflake-nél ezt a kitöltést nem látjuk. A löketekből levonható adatok,
+A Snowflake-nél ez a kitöltés nem látható. A löketekből levonható adatok,
 például a hosszuk és a kimenő arány, az obfs4-gyel ellentétben a
 baseline-éhoz hasonlók. A Snowflake datagramjai viszont rendkívül kicsik, így
 gyakran 0 cellára kerekednek, a bejövő cellák száma pedig 1,3-szorosra nő; az
@@ -71,29 +70,31 @@ A kísérlet során azt láttam, hogy a DF és egy 8 durva jellemzőn alapuló
 random forest~\cite{breiman2001} ugyanolyan mintát ad (\ref{fig:transfer-rf}.~ábra). Ha viszont
 minden transzport jellemzőit a saját mediánjával és szórásával átskálázom,
 címkék nélkül, a baseline--obfs4 átvitel körülbelül 15\%-ról 65\%-ra javul. A
-Snowflake-nél ennél jóval kisebb javulást láthatunk (31\%-ról 49\%-ra).
+Snowflake-nél ennél jóval kisebb javulás látható (31\%-ról 49\%-ra).
+
 Az obfs4 obfuszkációja szisztematikus, viszont átskálázás nélkül ez a
 transzport messzebb ül a baseline-tól, mint a Snowflake. A
 szisztematikusságból az adódik, hogy az átskálázásnak köszönhetően az
 obfuszkáció hatásának nagy része eltűnik, míg a Snowflake esetén az
 átskálázás nem tudja kiszűrni a transzport által behozott zajt.
+
 Az R1-ben ezért volt elég oldalanként egyetlen obfs4-forgalom is, amely
 körülbelül 40\%-ról 80\%-ra emelte a pontosságot: a szisztematikus kitöltés
 addig működik jól, amíg a modell nem ismeri, de amint már csak egy ilyen
-forgalmat is látott, könnyen rátanul, és túljár az obfs4 eszén.
+forgalmat is látott, könnyen rátanul, és az obfs4 elfedése hatástalanná válik.
 
 \section{További megfigyelések}\label{sec:tovabbi}
 
 Volt néhány további forgalmi megfigyelésem is, amelyekre nem feltétlenül
 számítottam. Az obfs4-látogatások általánosságban körülbelül 30\%-kal
-rövidebbek voltak, mint a baseline-látogatások, és az ACK-csomagok aránya
-77\%-ról kevesebb mint 50\%-ra esett, ami nagyon meglepő volt számomra. Az,
-hogy a Snowflake kimenő datagramjainak 84\%-a rendkívül kicsi, 100--256
+rövidebbek voltak, mint a baseline-látogatások, és az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esése
+is meglepő volt számomra. Az,
+hogy a Snowflake kimenő datagramjainak 84\%-a kicsi, 100--256
 bájtos, a Snowflake adottságaiból adódóan megmagyarázható. Az viszont, hogy az
 oldalon belüli szórás 0,17 a 0,10-dal szemben, olyan, amire tényleg nem
-számítottam. Az obfs4-nél a látogatás hossza a híd gyorsaságán múlik, és
-mivel az én hidam gyors volt, ebből adódik a 30\%-os különbség. A DF-et ez
-azonban nem érinti, mert ott nem csomagokat, hanem cellás bemenetet nézünk,
+számítottam. A 30\%-os különbség valószínűleg abból adódik, hogy a saját hidam
+gyors első ugrás volt. A DF-et ez
+azonban nem érinti, mert ott nem csomagokat, hanem cellás bemenetet kap a modell,
 amelyben nincs időzítés.
 
 \section{Tanulságok támadónak és védekezőnek}\label{sec:tanulsagok}
@@ -129,6 +130,5 @@ különbség.
   \caption{Átviteli pontosság: random forest durva jellemzőkön, nyersen és átskálázva, a DF-fel összevetve (tb-main)}\label{fig:transfer-rf-tbmain}
 \end{figure}
 A tb-mainen is ugyanez a kép látszik. Az obfs4 az átskálázásra itt is
-érzékenyen reagált: a baseline--obfs4 átvitel 18\%-ról 66\%-ra nőtt. Érdekes
-megfigyelni azt is, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros,
+érzékenyen reagált: a baseline--obfs4 átvitel 18\%-ról 66\%-ra nőtt. Az is megfigyelhető, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros,
 a bejövő löketek hossza viszont $\times$0,67-szeres a baseline-hoz képest.

@@ -30,7 +30,7 @@ A cellás bemenetet azért választottam, mert a tavaszi adaton végzett
 összehasonlításban jobb eredményt adott a sima iránynál: a baseline-on
 87,7\%, obfs4-en 79,5\%, átvitelnél 17,6\%, szemben az irány 84,5, 73,0 és
 15,2\%-ával. Ez azt jelenti, hogy egy támadó is cellát használna, ha erre
-rájön, így ezt volt realisztikusabb imitálnom.
+rájön, így ezt volt valószerűbb modelleznem.
 
 \section{A modell és a tanítás}\label{sec:modell}
 
@@ -82,7 +82,7 @@ ugyanaz a kód futott, a szervernél gyorsabban, a laptopnál szabadabban. A
 tb-main CPU-n és GPU-n mellesleg egy százalékponton belül ugyanazt adta.
 
 A zárt világban pontosságot közlök, nem pedig macro-F1-et vagy precizitást.
-Ez azért lehetséges, mert az osztályok eléggé kiegyensúlyozottak, oldalanként
+Ez azért lehetséges, mert az osztályok kiegyensúlyozottak, oldalanként
 mindenhol körülbelül 40 látogatás van, így a macro-F1 szinte ugyanannyi lenne:
 például 97,7\% és 97,6\%, vagyis tizedesre is majdnem megegyezik a kettő.
 
@@ -91,20 +91,19 @@ például 97,7\% és 97,6\%, vagyis tizedesre is majdnem megegyezik a kettő.
 Zárt világú kísérletet futtatok karonként. A transzportok közötti átvitelt egy
 $3\times3$-as mátrixszal vizsgálom: a tanítás az egyik, a teszt a másik
 transzporton történik. A leave-one-out két transzporton tanít, és a
-harmadikon tesztel. A pooled változatban mindhárom transzport együtt szerepel
+harmadikon tesztel. Az együttes (pooled) tanításban mindhárom transzport együtt szerepel
 a tanításban. A háttérfülnél a tiszta modellt vetem össze azzal, amelyik
 háttérfüles forgalmat is látott. Végül van a nyílt világ.
 
 Továbbá az R1-ben az a kérdés, hány célforgalom kell: a baseline mellé
 oldalanként $k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben
-az a kérdés, hogy mekkora a megfigyelt halmaz: 5, 10, 20 vagy 50 oldal. Az R4
-a tanulási görbe.
+az a kérdés, hogy mekkora a megfigyelt halmaz: 5, 10, 20 vagy 50 oldal. 
+
 Az R4, azaz a tanulási görbe kérdése azt firtatja, hogy a támadónak mennyi
 adatot kell gyűjtenie egy adott oldalról, és mi az ideális
 erőforrás--pontosság arány, amely jó támadási pontot ad neki, de nem
 pazarolja az erőforrásait. Ennek alapján oldalanként 5, 10, 15, 20 és az
-összes látogatással külön-külön mértem a pontosságot, amely nyilvánvalóan
-egyre nőtt, de eltérő lépésekben.
+összes látogatással külön-külön mértem a pontosságot, amely egyre nőtt, de eltérő lépésekben.
 
 \section{Nyílt világ és precizitás}\label{sec:nyiltvilag}
 
@@ -137,9 +136,10 @@ oldalt csak egyszer látogattam meg, az időrendi vágás miatt a tanító- és 
 tesztoldalak különböznek, így a teszten nem lehetnek olyan oldalak, amelyeket
 a modell a tanítás során már látott.
 
-A legjobb küszöböt a teszthalmazon választom, ez optimista. Az obfs4-en és a
-Snowflake-en csak 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem
-látszik; ezért kellett a baseline-hoz az s2-extra 1182 oldala. A három seed
+A legjobb küszöböt a teszthalmazon választom, ez optimista. Karonként csak kb. 96 nem megfigyelt
+tesztforgalom van, így 1\% alatti FPR nem látszik; a baseline-on ezt az
+s2-extra 1182 oldalával bővítettem, az obfs4 és a Snowflake precizitása ezért
+széles tartományban marad. A három seed
 hamis pozitívjait összegzem, és 95\%-os Clopper--Pearson
 tartományt~\cite{clopper1934} adok. Ez eltér attól a módszertől, mintha a
 seedeket külön vettem volna. Annak ellenére, hogy volt olyan eset, ahol 0

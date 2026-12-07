@@ -8,8 +8,8 @@
 A Tor-alapú weboldal-ujjlenyomatozás azért fontos téma, mert a Torra
 leginkább azok szorulnak rá, akik cenzúrázott hálózatból csatlakoznak. Nekik
 van a legnagyobb szükségük rá, és ők vannak leginkább kitéve annak, hogy
-országukban vagy tartományukban a Tor-forgalmat cenzúrázzák, így pluggable
-transportok használatára vannak utalva. Ha a weboldal-ujjlenyomatozás a
+országukban vagy tartományukban a Tor-forgalmat cenzúrázzák, így pluggable transportok (a továbbiakban: transzportok) használatára vannak
+utalva. Ha a weboldal-ujjlenyomatozás a
 transzporton keresztül is működik, akkor éppen azok vannak a legnagyobb
 veszélyben, akiknek a legnagyobb szükségük van az anonim és biztonságos
 böngészésre.
@@ -33,7 +33,7 @@ legnépszerűbb oldalai közül került ki.
 Fontos szempont volt a DF modell implementálása és kiértékelése: mennyire
 ismeri fel az oldalakat, ha ugyanazon vagy ha egy másik kapcsolódási mód
 forgalmán tanítják, javít-e, ha a tanítóadat több módot is tartalmaz, vagy ha
-egyet a háromból kihagyunk. Fontos volt a támadás vizsgálata nyílt világ
+egyet a háromból kihagyok. Fontos volt a támadás vizsgálata nyílt világ
 esetén is, amikor a felhasználó a megfigyelt oldalakon túl bármely oldalt
 meglátogathat. A kapcsolódási módok közötti teljesítménycsökkenés okainak
 elemzése a forgalom jellemzői alapján már az elejétől egyértelmű célom volt,
@@ -50,7 +50,7 @@ A saját hozzájárulásom egy valódi Tor Browserrel, három transzporton
 különböző támadómodellt vizsgál. Mértem azt is, mennyire működik a támadás a
 transzportok között (átvitel), továbbá azt, hogy mekkora a célforgalom
 költsége. Ezen kívül a pontosság esésének okait elemeztem átskálázással,
-amelyre például az obfs4 rendkívül érzékeny volt.
+amelyre például az obfs4 különösen érzékeny volt.
 
 \section{A dolgozat felépítése}
 
@@ -60,8 +60,7 @@ vagyis az önlabot mutatja be. A~\ref{chap:adatgyujtes}.~fejezetben az
 adatgyűjtésre térek rá: hogyan zajlott, mit javítottam az önlabhoz képest, és
 miért. A~\ref{chap:modszer}.~fejezet a módszertanról szól: hogyan történt a
 kiértékelés, és hogyan értem el a végeredményeket, amelyeket
-a~\ref{chap:eredmenyek}.~fejezetben taglalok: az átvitel, a leave-one-out, a
-pooled és a többi kísérlet konkrét számait. A~\ref{chap:elemzes}.~fejezetet
+a~\ref{chap:eredmenyek}.~fejezetben taglalok: az átvitel, a leave-one-out, az együttes tanítás (pooled) és a többi kísérlet konkrét számait. A~\ref{chap:elemzes}.~fejezetet
 az elemzésnek szántam: mit jelentenek az előző fejezet adatai, számai és
 trendjei. A~\ref{chap:osszegzes}.~fejezetben összegzem a dolgozatot: néhány
 mondatban megismétlem, mit csináltam és mik voltak a legfontosabb

@@ -15,8 +15,8 @@ Tor-hálózaton, eléri a weboldalt, és az visszaküldi a választ.
 % A novemberi első mondatod volt ez, ott félbemaradt ("mire az visszaküldi
 % a"); így fejeztem be, írd át, ha mást akartál.
 
-A három külön Tor-példány azért van, mert a három kar a transzportban tér el.
-Fontos, hogy a három Tor-példány csak a transzportban térjen el, mert a DF
+Három külön Tor-példányt futtatok, és fontos, hogy ezek csak a transzportban
+térjenek el, mert a DF
 különben olyan dolgokra is rátanulna, mint például az adott Tor-verzió vagy
 más környezeti tényezők, amelyek a weboldaltól és a transzporttól teljesen
 függetlenek; ezt minél jobban el szerettem volna kerülni. A saját vezérlőport
@@ -94,10 +94,8 @@ A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyeze
 
 A headless Chromium böngészőről azért váltottam Tor Browserre, mert valójában
 ezt használják a felhasználók. Vannak saját ujjlenyomat-védelmei, más a
-HTTP-működése, és oldalanként külön áramkört használ. Mivel realisztikus
-támadót és támadott felhasználót akarok modellezni, fontos, hogy amikor az
-áldozatot imitálom, a Tor Browsert használjam, mert ők is ezt teszik.
-A Tor Browsert headless módban valahogyan vezérelni kell; ezt az én
+HTTP-működése, és oldalanként külön áramkört használ. Mivel valószerű támadót és támadott felhasználót akarok modellezni, fontos, hogy amikor az áldozatot modellezem, a Tor Browsert használjam, mert ők is ezt teszik.
+A Tor Browsert headless módban automatizáltan kell vezérelni; ezt az én
 összeállításomban a tbselenium végzi. A böngésző nem a beépített Torhoz
 csatlakozik, hanem a saját Tor-példányaimhoz, amelyekből három különböző van,
 és mindig csak az adott látogatás transzportjához tartozót éri el.
@@ -106,24 +104,26 @@ csatlakozik, hanem a saját Tor-példányaimhoz, amelyekből három különböz�
 
 Kétféle oldalhalmazzal dolgoztam, az S2-vel és a tb-mainnel. Az S2 egy
 lefedettségi támadót képvisel: az internet legnépszerűbb oldalait vizsgálom,
-és az a cél, hogy minél több látogatást felismerjek. A tb-main egy célzott
-támadót imitál; érzékeny, részben magyar oldalakból áll, például
+és az a cél, hogy minél több látogatást felismerjek. A tb-main egy célzott támadót modellez; érzékeny, részben magyar oldalakból áll, például
 hírportálokból, adatvédelmi oldalakból és hasonlókból.
 
-A Tranco-lista~\cite{lepochat2019} első 6000 domainjéből a szűkítés után 50 maradt. Kivettem a
-duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és az
+A Tranco-lista~\cite{lepochat2019} első 6000 domainjéből indultam ki. Az
+oldalszűrés első lépéseként minden oldalt egyszer betöltöttem a baseline
+karon: a felnőtt tartalmú és ismétlődő domainek nélkül maradt 5647 oldalból
+csak 2226 működött Toron keresztül. Ez nagyon hasznos volt, hogy kiküszöböljem
+az ilyen nagy hibaarányt a tényleges automatizált kísérlet során.
+
+A szűkítés végén 50 oldal maradt. Kivettem a duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és az
 infrastruktúra-domaineket, például a CDN-eket, a DNS-szolgáltatásokat, a
 hirdetési és az API-oldalakat kihagytam. Voltak olyan oldalak is, amelyek a
 próbagyűjtés során csődöt mondtak; ezeket a tartalék oldalak közül cseréltem.
+
 Az 50 megfigyelt oldalt azért nem egyszerűen a Tranco első 50 helyéről
 választottam, mert a lista élén számos olyan domain van, amely átirányít,
 hibát vagy ellenőrző oldalt (captchát) ad, CDN, például a Cloudflare, és
 további olyan oldalak, amelyeket senki nem nyit meg böngészőben, csak más
 oldalak töltik be őket.
-Az oldalszűrés első lépéseként minden oldalt egyszer betöltöttem a baseline
-karon: az 5647 oldalból csak 2226 működött Toron keresztül. Ez rendkívül
-hasznos volt, hogy kiküszöböljem az ilyen nagy hibaarányt a tényleges
-automatizált kísérlet során. A megfigyelt halmazból kihagyott domaineket okkal
+A megfigyelt halmazból kihagyott domaineket okkal
 együtt a~\ref{app:dropped}.~függelék sorolja fel.
 % Claude javítása: a 2226 az első, Toron át végzett betöltés eredménye, a
 % duplikátumok és az infrastruktúra-domainek kiszűrése előtt.
@@ -134,7 +134,7 @@ szimuláltam, volt, hogy egy második böngészőfül is töltődött, és a pre
 méréséhez nagyobb teszthalmazra volt szükségem.
 
 A tb-main 50 oldalából 35-öt az önlabból vettem át, 15-öt pedig újonnan
-választottam a szakdolgozathoz. Őszintén szólva csak körülbelül a felüket
+választottam a szakdolgozathoz. Csak körülbelül a felüket
 választottam kifejezetten a célzott modellhez.
 
 \section{Ütemezés}\label{sec:utemezes}
@@ -254,6 +254,7 @@ teszthalmazba. Ha a karok teszthalmazai más időpontokból, más napokból
 gyűjtenének forgalmat, akkor az adatban benne lenne az a hiba, hogy a
 Tor-hálózat és az adott weboldalak is változtak. Az összefésült ütemezés miatt
 a vágás mindhárom karnál ugyanabban az időpontban történik.
+
 Az időrendi felosztás azért fontos, mert ha véletlenszerűen osztanám fel az
 oldalak látogatásait, akkor potenciálisan lenne olyan oldal, amelynél a
 tanító- és a teszthalmaz egy-egy látogatása majdnem egyszerre készült. Ezzel a
@@ -329,10 +330,10 @@ maximális 120 másodperc, így időtúllépés sem történt. Egy sikertelen
 látogatást ugyanúgy elmentem, de egy másik mappába. A sikertelenek közé
 tartozik a blokkolt, az időtúllépéses és az átirányított látogatás, és így
 tovább.
+
 A hibáknál azt a szabályt hoztam, hogy hálózati hiba esetén a rendszer
 újrapróbálkozik, a blokkolt, átirányított vagy hibás oldalaknál, illetve az
-ellenőrző oldalaknál viszont nem, mert ezek jellemzően akárhányszor
-próbálkozunk újra, mindig ugyanazt fogják adni. Ezek az oldal szándékos
+ellenőrző oldalaknál viszont nem, mert ezek jellemzően akárhányszor próbálkozik újra a rendszer, mindig ugyanazt fogják adni. Ezek az oldal szándékos
 viselkedései, nem hibák, míg a hálózati hiba csak egy anomália.
 
 \section{A pcap-fájlok feldolgozása}\label{sec:feldolgozas}
@@ -340,8 +341,7 @@ viselkedései, nem hibák, míg a hálózati hiba csak egy anomália.
 Gyűjtés után, de még mielőtt a DF megkapná, a pcap-fájlokat feldolgozom. Az
 \texttt{extract\_tb\_features.py} programom minden pcap-fájlból (packet
 capture) csomagonként kinyeri a jellemzőket, és CSV-fájlt készít belőlük,
-amelyben csak az adott csomag ideje, iránya és mérete szerepel. Érdekesség,
-hogy ez alapvetően ugyanaz a kód, mint amelyet a tavaszi adatnál, az önálló
+amelyben csak az adott csomag ideje, iránya és mérete szerepel. Ez alapvetően ugyanaz a kód, mint amelyet a tavaszi adatnál, az önálló
 laboratóriumi kísérletem során használtam. Ebből lesznek a cellák
 (\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a
 laptopomon és a Kaggle-ön, ahol a számításokat végzem, már csak a
@@ -354,6 +354,7 @@ jött ki, és mind az 50 megfigyelt oldal megmaradt, míg a tb-main halmazból 7
 oldal kiesett. Ez az aránybeli különbség azért van, mert az S2-nél előtte
 leszűrtem az oldalakat a fent említett módokon, és volt próbagyűjtés is. A
 darabszámokat a~\ref{tab:adathalmaz}.~táblázat mutatja.
+
 Egy oldal csak akkor marad bent az oldalhalmazban, ha minden karon legalább
 30 sikeres látogatása van. Ez azért fontos, mert ha ezek a számok jóval
 kisebbek és eltérőek lennének, például lenne olyan weboldal, ahol 40, és
@@ -397,9 +398,9 @@ Október 14-én kétszer is nagyobb hibába futott a gyűjtés. Az egyiket egy
 általam, AI segítségével írt kód hibája okozta: betelt a \texttt{/tmp}, mivel
 a Selenium minden indításnál profilmásolatot hagyott ott, és utána nem
 törölte, amikor már nem volt rá szükség. Ezért 206 látogatást újra kellett
-rögzítenem. Emellett lejárt az Azure-előfizetés, így leállt a híd; ilyenkor
-szüneteltettem a gyűjtést, aztán megújítottam az előfizetést.
-Amikor a hidam leállt, mert lejárt az egyéves Azure for Students
+rögzítenem. 
+
+Emellett, amikor a hidam leállt, mert lejárt az egyéves Azure for Students
 előfizetésem, szüneteltetnem kellett a gyűjtést, amíg megújítottam, mert
 különben az obfs4-látogatások elhasználták volna a próbálkozásaikat, és a
 karok összefésülése is felborult volna.
@@ -409,16 +410,12 @@ karok összefésülése is felborult volna.
 
 \section{Etikai szempontok}\label{sec:etika}
 
-Csak a saját forgalmamat rögzítettem, és csak nyilvános oldalakat látogattam
-meg. Részben ezért, részben pedig azért, mert a pcap-fájlok és a hídcím nem
-kerülnek nyilvánosságra, a mérésem elfogadható.
-
-Fontos kiemelni, hogy csak a saját forgalmamat rögzítettem és elemeztem. Saját
-hidat használtam, így az nem vett el kapacitást a valódi felhasználóktól; a
+Csak a saját forgalmamat rögzítettem és elemeztem, és csak nyilvános oldalakat
+látogattam meg. Saját hidat használtam, így az nem vett el kapacitást a valódi felhasználóktól; a
 hidat az ingyenes, diákoknak szóló Microsoft Azure-keretemből futtattam. A
-pcap-fájlok és a híd címe nem nyilvánosak. Összesen körülbelül 8700 látogatás
-történt, amelyet, ahogy már említettem, október 13. és 17. között, négy nap
-alatt gyűjtöttem.
+pcap-fájlok és a híd címe nem nyilvánosak. Összesen körülbelül 8700 látogatás történt, amelyet
+október 13. és 17. között, négy nap alatt gyűjtöttem. Mindezek miatt a mérésem
+elfogadható.
 % A diktálásban "publikálok" és "PKP-ek" állt; így értettem. Opcionális: kb.
 % 8700 látogatás négy nap alatt kis terhelés a Tor-hálózatnak, a saját híd
 % pedig nem vett el kapacitást valódi felhasználóktól.
