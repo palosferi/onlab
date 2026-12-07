@@ -8,7 +8,35 @@
 %----------------------------------------------------------------------------
 \chapter*{Kivonat}\addcontentsline{toc}{chapter}{Kivonat}
 
-% TODO (kérdés D1): a magyar összefoglaló, kb. 150-250 szó.
+% A 12-07-i diktálásodból rövidítve (a saját mondataid, kb. 230 szó).
+A Tor hálózat elrejti, hogy az interneten böngésző felhasználó melyik
+weboldalt látogatja meg, a forgalom metaadatai (csomagméret, irány, időzítés)
+azonban sok információt hordoznak egy támadónak. Erre épül a
+weboldal-ujjlenyomatozás (website fingerprinting, WF), amikor a támadó a
+felhasználó és a Tor hálózat belépési pontja, a guard között hallgatja le a
+forgalmat, például internetszolgáltatóként vagy az otthoni router
+segítségével, és gépi tanulással felismeri a meglátogatott oldalt. A
+legismertebb mélytanulás-alapú változat a Deep Fingerprinting (DF), egy
+egydimenziós konvolúciós neurális háló, amely kísérleti környezetben
+95--98\%-os pontossággal azonosítja az oldalakat. Az ilyen támadásokat
+jellemzően egyetlen, egységes körülmények között gyűjtött adathalmazon mérik;
+kevésbé ismert, mennyire működnek, ha a forgalom álcázott kapcsolaton,
+pluggable transporton (obfs4 híd vagy Snowflake) keresztül jut be a Tor
+hálózatba. A dolgozatban a közvetlen Tor-forgalom mellett ezt a két módot
+vizsgáltam, valódi Tor Browserrel gyűjtött saját adathalmazokon.
+
+Transzporton belül mindhárom kapcsolódási módon konzisztensen 92--98\%-os
+pontosságot értem el. Transzportok között ez 39--71\%-ra csökkent, és
+egyértelműen az obfs4 lógott ki, amelynek szisztematikus kitöltése
+feldarabolja a baseline-forgalomra jellemző löketeket, amelyekre a modell
+tanult. Mivel ez a kitöltés viszonylag egységes, már egyetlen obfs4-forgalom
+látása után 39\%-ról 80\%-ra emelkedett a modell pontossága, az együttes
+tanítás pedig semmibe sem kerül. Nyílt világban 1\%-os bázisrátánál a
+riasztásoknak csak kb. harmada igazi, a háttérfüles kísérletekben pedig a
+pontosság 16--20\%-ra esik. Összegzésképpen a pluggable transportok, amelyek
+főleg a cenzúrázott országokból és hálózatokból csatlakozó felhasználók
+segítségére vannak, nem jelentenek teljes megoldást a Tor-forgalom
+jellemzőinek felismerése ellen.
 
 
 \vfill
@@ -20,7 +48,33 @@
 %----------------------------------------------------------------------------
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
 
-% TODO (D1): the English abstract (your dictation or a logged translation).
+% Translation of the Hungarian abstract (Claude, logged in AI_LOG.md).
+The Tor network hides which website an internet user visits, yet the
+metadata of the traffic (packet size, direction, timing) carries a great deal
+of information for an attacker. Website fingerprinting (WF) builds on this:
+the attacker eavesdrops between the user and the entry point of the Tor
+network, the guard, for example as an internet service provider or through
+the home router, and recognises the visited page with machine learning. The
+best-known deep-learning variant is Deep Fingerprinting (DF), a
+one-dimensional convolutional neural network that identifies pages with
+95--98\% accuracy in experimental settings. Such attacks are usually measured
+on a single dataset collected under uniform conditions; less is known about
+how well they work when the traffic enters the Tor network over a disguised
+connection, a pluggable transport (an obfs4 bridge or Snowflake). In this
+thesis I examined these two modes alongside direct Tor traffic, on my own
+datasets collected with the real Tor Browser.
+
+Within a transport I consistently reached 92--98\% accuracy on all three
+connection modes. Across transports this dropped to 39--71\%, and obfs4
+clearly stood out: its systematic padding breaks up the bursts of baseline
+traffic that the model learned. Because this padding is fairly uniform, a
+single obfs4 trace per site raised the model's accuracy from 39\% to 80\%, and
+training on all transports together costs nothing. In the open world, at a
+1\% base rate, only about a third of the alarms are real, and in the
+background-tab experiments accuracy falls to 16--20\%. In conclusion,
+pluggable transports, which mainly help users connecting from censored
+countries and networks, are not a complete solution against recognising the
+characteristics of Tor traffic.
 
 
 \vfill

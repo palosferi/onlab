@@ -13,5 +13,7 @@ table's rows.
 | 2026-12-06 | Data Visualization | Claude (Claude Code) | ch. 3 and 5 tables | Set the environment, dataset counts and result numbers as LaTeX tables from the manifests and result files |
 | 2026-12-06 | Literature | Claude (Claude Code) | bib | BibTeX entries for the cited papers (DF, Clopper-Pearson, Tor, Cherubin, obfs4, Snowflake, Juarez, Tranco, Random Forest); placed the citations |
 | 2026-12-07 | Other: reuse of own text | Claude (Claude Code) | ch. 2 | Copied my own paragraphs from the önlab report into chapter 2, with minimal adjustment |
+| 2026-12-07 | Other: translation | Claude (Claude Code) | English abstract | Translated my Hungarian abstract into English |
+| 2026-12-07 | Other: AI table prefill | Claude (Claude Code) | appendix F.1 | Prefilled the AI declaration from this log; percentages and justification are mine |
 | | Program Code Generation | Claude (Claude Code) | whole project | Collection and evaluation code was written with Claude Code's help throughout (fill in a fair estimate) |
 | | Data Visualization | Claude (Claude Code) | figures | `src/thesis_figures.py` and the figures (check and fill in) |

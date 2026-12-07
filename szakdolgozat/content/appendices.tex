@@ -11,28 +11,75 @@
 
 \input{include/\AIdeclaration}
 
-
-
-
-
+\clearpage
 %----------------------------------------------------------------------------
-\section{A TeXstudio felülete}
+\section{Az S2 megfigyelt halmazából kihagyott domainek}\label{app:dropped}
 %----------------------------------------------------------------------------
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=150mm, keepaspectratio]{figures/TeXstudio.png}
-\caption{A TeXstudio \LaTeX-szerkesztő.} 
-\end{figure}
-
-%----------------------------------------------------------------------------
-\clearpage\section{Válasz az ,,Élet, a világmindenség, meg minden'' kérdésére}
-%----------------------------------------------------------------------------
-A Pitagorasz-tételből levezetve
-\begin{align}
-c^2=a^2+b^2=42.
-\end{align}
-A Faraday-indukciós törvényből levezetve
-\begin{align}
-\rot E=-\frac{dB}{dt}\hspace{1cm}\longrightarrow \hspace{1cm}
-U_i=\oint\limits_\mathbf{L}{\mathbf{E}\mathbf{dl}}=-\frac{d}{dt}\int\limits_A{\mathbf{B}\mathbf{da}}=42.
-\end{align}
+A~\ref{sec:oldalhalmazok}.~szakaszban leírt szabály szerint a Tranco-lista
+(Y8YJG) élén ezeket a domaineket hagytam ki a megfigyelt halmazból.
+\begin{small}
+\begin{longtable}{rlll}
+  \toprule
+  Hely & Domain & Ide érkezik & Ok \\
+  \midrule
+  \endhead
+    2 & \texttt{cloudflare.com} & \texttt{cloudflare.com} & CDN \\
+    8 & \texttt{amazonaws.com} & \texttt{amazon.com} & API \\
+    28 & \texttt{azure.com} & \texttt{microsoft.com} & ugyanoda érkezik \\
+    36 & \texttt{fastly.net} & \texttt{fastly.com} & CDN \\
+    38 & \texttt{doubleclick.net} & \texttt{google.com} & ugyanoda érkezik \\
+    45 & \texttt{gandi.net} & \texttt{gandi.net} & domainregisztrátor \\
+    46 & \texttt{youtu.be} & \texttt{youtube.com} & ugyanoda érkezik \\
+    47 & \texttt{digicert.com} & \texttt{digicert.com} & tanúsítványkiadó \\
+    50 & \texttt{x.com} & \texttt{x.com} & ugyanoda érkezik \\
+    56 & \texttt{pinterest.com} & \texttt{pinterest.com} & a próbagyűjtésben hibázott \\
+    58 & \texttt{googledomains.com} & \texttt{domains.google} & domainregisztrátor \\
+    60 & \texttt{googlesyndication.com} & \texttt{google.com} & ugyanoda érkezik \\
+    71 & \texttt{ntp.org} & \texttt{ntp.org} & időszolgáltatás \\
+    76 & \texttt{cloudflare-dns.com} & \texttt{one.one} & DNS \\
+    80 & \texttt{workers.dev} & \texttt{cloudflare.com} & ugyanoda érkezik \\
+    83 & \texttt{yandex.net} & \texttt{ya.ru} & CDN \\
+    92 & \texttt{sentry.io} & \texttt{sentry.io} & API \\
+    93 & \texttt{windows.com} & \texttt{microsoft.com} & ugyanoda érkezik \\
+    108 & \texttt{b-cdn.net} & \texttt{bunny.net} & CDN \\
+    116 & \texttt{google-analytics.com} & \texttt{google.com} & ugyanoda érkezik \\
+    117 & \texttt{bit.ly} & \texttt{bitly.com} & linkátirányító \\
+    126 & \texttt{github.io} & \texttt{github.com} & ugyanoda érkezik \\
+    127 & \texttt{snapchat.com} & \texttt{snapchat.com} & a próbagyűjtésben hibázott \\
+    130 & \texttt{vk.com} & \texttt{vk.com} & a próbagyűjtésben hibázott \\
+    132 & \texttt{criteo.com} & \texttt{criteo.com} & hirdetés, mérés \\
+    139 & \texttt{triplinkintl.com} & \texttt{triplinkintl.com} & API \\
+    149 & \texttt{afternic.com} & \texttt{afternic.com} & domainregisztrátor \\
+    154 & \texttt{gravatar.com} & \texttt{gravatar.com} & API \\
+    161 & \texttt{one.one} & \texttt{one.com} & ugyanoda érkezik \\
+    164 & \texttt{adtrafficquality.google} & \texttt{google.com} & ugyanoda érkezik \\
+    169 & \texttt{adobe.io} & \texttt{adobe.com} & API \\
+    170 & \texttt{discord.com} & \texttt{discord.com} & ugyanoda érkezik \\
+    178 & \texttt{vk.ru} & \texttt{vk.ru} & duplikátum \\
+    180 & \texttt{lencr.org} & \texttt{letsencrypt.org} & tanúsítványkiadó \\
+    188 & \texttt{telekom.net} & \texttt{telekom.com} & hálózati infrastruktúra \\
+    215 & \texttt{doi.org} & \texttt{doi.org} & linkátirányító \\
+    223 & \texttt{taboola.com} & \texttt{taboola.com} & hirdetés, mérés \\
+    233 & \texttt{pages.dev} & \texttt{cloudflare.com} & ugyanoda érkezik \\
+    235 & \texttt{userapi.com} & \texttt{vk.com} & ugyanoda érkezik \\
+    236 & \texttt{bbc.co.uk} & \texttt{bbc.co.uk} & duplikátum \\
+    238 & \texttt{stripe.com} & \texttt{stripe.com} & API \\
+    240 & \texttt{gmail.com} & \texttt{google.com} & ugyanoda érkezik \\
+    250 & \texttt{telegram.org} & \texttt{telegram.org} & ugyanoda érkezik \\
+    251 & \texttt{wikimedia.org} & \texttt{wikimedia.org} & CDN \\
+    252 & \texttt{miui.com} & \texttt{miui.com} & API \\
+    255 & \texttt{pubmatic.com} & \texttt{pubmatic.com} & hirdetés, mérés \\
+    256 & \texttt{scorecardresearch.com} & \texttt{scorecardresearch.com} & hirdetés, mérés \\
+    264 & \texttt{hubspot.com} & \texttt{hubspot.com} & hirdetés, mérés \\
+    265 & \texttt{adsrvr.org} & \texttt{adsrvr.org} & hirdetés, mérés \\
+    272 & \texttt{hcaptcha.com} & \texttt{hcaptcha.com} & API \\
+    290 & \texttt{dnsmadeeasy.com} & \texttt{dnsmadeeasy.com} & DNS \\
+    292 & \texttt{samsungcloud.com} & \texttt{samsungcloud.com} & API \\
+    295 & \texttt{mzstatic.com} & \texttt{apple.com} & ugyanoda érkezik \\
+    296 & \texttt{telegram.me} & \texttt{telegram.org} & ugyanoda érkezik \\
+    297 & \texttt{tinyurl.com} & \texttt{tinyurl.com} & linkátirányító \\
+    298 & \texttt{ipify.org} & \texttt{ipify.org} & API \\
+    307 & \texttt{inmobi.com} & \texttt{inmobi.com} & hirdetés, mérés \\
+  \bottomrule
+\end{longtable}
+\end{small}

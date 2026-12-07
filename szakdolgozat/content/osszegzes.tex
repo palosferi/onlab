@@ -4,8 +4,32 @@
 % Összerakva a 12-07-i diktálásodból (docs/writing/ch3_interview.md).
 
 \section{Az eredmények összefoglalása}
-% TODO (kérdés B1): 3-4 mondat: mit csináltál, és mi a három legfontosabb
-% eredmény.
+A szakdolgozatomat a mélytanulás-alapú weboldal-ujjlenyomatozás
+általánosításáról írtam a Tor hálózaton. A három legfontosabb eredményem a
+következő. Transzporton belül mindhárom kapcsolódási módon konzisztensen
+92--98\%-os pontosságot tudtam elérni. Transzportok között ez 39--71\%-ra
+csökkent, és egyértelműen az obfs4 lógott ki, amelynek szisztematikus
+kitöltése feldarabolja a baseline-forgalomra jellemző löketeket, amelyekre a
+modell tanult. Mivel ez a kitöltés viszonylag egységes, már egyetlen
+obfs4-forgalom látása után a modell pontossága 39\%-ról 80\%-ra emelkedett,
+az együttes tanítás pedig semmibe sem kerül, így az obfs4 nem nyújt érdemi
+védelmet egy olyan támadóval szemben, aki felkészült a használatára.
+
+Nyílt világban 1\%-os bázisrátánál a riasztásoknak csak kb. harmada igazi,
+ami mutatja, hogy nyílt világ esetén a modell elég gyenge. A háttérfüles
+kísérletekben, ahol a fő böngészőfülön kívül a háttérben egy másik oldal is
+töltődött, amely fél--három másodperccel előbb indult, a pontosság
+16--20\%-ra romlik. Ez is mutatja, hogy amikor kilépünk a kísérleti
+környezetből, a sterilitás hiánya a pontosság drasztikus csökkenésével jár.
+
+Rájöttem, hogy annak ellenére, hogy nagy javításokat tudtam elérni a félév
+eleji koncepcióhoz és különösen az önlabhoz képest, még mindig lenne hova
+fejlődnie ennek a kísérletnek, de ezeket a számomra elérhető erőforrások,
+vagyis az idő és a számítási kapacitás szűkössége miatt nem tudtam véghez
+vinni. Összegzésképpen a pluggable transportok, amelyek főleg a cenzúrázott
+országokból, régiókból és hálózatokból csatlakozó felhasználók segítségére
+vannak, nem jelentenek teljes megoldást a Tor-forgalom jellemzőinek
+felismerése és kiszűrése ellen.
 
 \section{Korlátok}
 

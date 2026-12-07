@@ -1,53 +1,40 @@
 %--------------------------------------------------------------------------------------
 % AI Nyilatkozat
 %--------------------------------------------------------------------------------------
+% Előre kitöltve a docs/writing/AI_LOG.md alapján. A ?? helyére a TE becslésed
+% kerül (felhasználási módonként és összesítve), az indoklás is a tiéd: te írod
+% alá. Ellenőrizd minden sor tartalmát is. A jelölőnégyzet: \Box = üres,
+% \boxtimes = bejelölt.
 %----------------------------------------------------------------------------
 \section{Nyilatkozat generatív mesterséges intelligencia alkalmazásáról}
 %----------------------------------------------------------------------------
 
 \noindent $\Box$ \textbf{Nem használtam} semmilyen generatív MI segédeszközt.
 
-\noindent $\Box$ \textbf{Használtam} generatív MI segédeszközt. Az MI-vel generált tartalmakat ellenőriztem, a generált kimenetek valóságtartalmáról meggyőződtem, az alábbi táblázatban megfelelően jelöltem minden használatot.
+\noindent $\boxtimes$ \textbf{Használtam} generatív MI segédeszközt. Az MI-vel generált tartalmakat ellenőriztem, a generált kimenetek valóságtartalmáról meggyőződtem, az alábbi táblázatban megfelelően jelöltem minden használatot.
 
 \small{\noindent
-	\begin{tabular}{|c|c|c|c|}\hline
-		\hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\ 
-		\textbf{Felhasználási módok}	& \textbf{Generatív MI} 	& \textbf{Érintett részek} 	& \textbf{Használat becsült} \\
-		& \textbf{eszköz(ök) neve} & (fejezet, oldalszám, & \textbf{aránya} (felhasználási \\ 
-		& & hivatkozás) & módonként) \\
-		\hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\ \hline \hline
-		Irodalomkutatás & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Programkód generálása & & & \\ \hline
-		\textbf{Prompt lényegi része } & \multicolumn{3}{|l|}{} \\ \hline \hline
-		Új ötletek, megoldási & & & \\ 
-		javaslatok generálása & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Vázlat létrehozása & & & \\
-		(szövegstruktúra, & & & \\ 
-		vázlatpontok) & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Szövegblokkok létrehozása & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Képek generálása & & & \\
-		illusztrációs célból & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Adatvizualizáció, & & & \\
-		grafikonok generálása & & & \\
-		adatpontok alapján & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Prezentáció készítése & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Egyéb (nevezze meg) & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline
-		\multicolumn{3}{|l|}{\textbf{Összesített százalékos érték (a feladat érdemi részére nézve):}} & \\ \hline
-		\multicolumn{4}{|l|}{\textbf{Összesített érték rövid, szöveges indoklása:}} \\ 
-		\multicolumn{4}{|l|}{} \\ 
-		\multicolumn{4}{|l|}{} \\
-		\multicolumn{4}{|l|}{} \\
-		\multicolumn{4}{|l|}{} \\ \hline
-		
-	\end{tabular}
+	\begin{longtable}{|p{33mm}|p{28mm}|p{38mm}|p{18mm}|}\hline
+		\textbf{Felhasználási módok} & \textbf{Generatív MI eszköz(ök) neve} & \textbf{Érintett részek} (fejezet, oldalszám, hivatkozás) & \textbf{Használat becsült aránya} \\ \hline \hline
+		Irodalomkutatás & Claude (Claude Code) & irodalomjegyzék & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{A hivatkozott cikkek bibliográfiai adatainak (BibTeX) összeállítása.} \\ \hline \hline
+		Programkód generálása & Claude (Claude Code) & a gyűjtő- és kiértékelő kód (\texttt{scripts/}, \texttt{src/}) & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{A Tor Browseres gyűjtő, a feldolgozás, a DF-kiértékelés és a forgalomelemzés kódjának megírása és hibakeresése az általam megadott feladatok alapján.} \\ \hline \hline
+		Új ötletek, megoldási javaslatok generálása & Claude (Claude Code) & 3--4.~fejezet (módszer) & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{Módszertani javaslatok, amelyekről én döntöttem: összefésült gyűjtés, időrendi felosztás, cellás bemenet, a lecsengés kivárása, utólagos szűrés, az S2 kiválasztási szabálya, az R1--R4 kísérletek, a precizitás tartománya.} \\ \hline \hline
+		Vázlat létrehozása (szövegstruktúra, vázlatpontok) & Claude (Claude Code) & a fejezetek és szakaszok szerkezete & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{A dolgozat fejezet- és szakaszszerkezetének javaslata; fejezetenkénti tényösszesítő vázlatpontokban, szöveg nélkül.} \\ \hline \hline
+		Szövegblokkok létrehozása & Claude (Claude Code) & 1--7.~fejezet, kivonat, köszönetnyilvánítás & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{Kérdéseket tett fel a munkámról (tényszerű tippekkel); a válaszaimat diktáltam, ezeket sorba rendezte, és javította a helyesírást, a nyelvtant és a tárgyi hibákat, új tartalom nélkül. Az angol kivonat a magyar kivonatom fordítása.} \\ \hline \hline
+		Képek generálása illusztrációs célból & -- & -- & 0\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{--} \\ \hline \hline
+		Adatvizualizáció, grafikonok generálása adatpontok alapján & Claude (Claude Code) & az 5--6.~fejezet ábrái és a táblázatok & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{Az ábrákat rajzoló kód (\texttt{thesis\_figures.py}, \texttt{transport\_traffic.py}) és a táblázatok összeállítása a mérési fájlokból.} \\ \hline \hline
+		Prezentáció készítése & -- & -- & 0\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{--} \\ \hline \hline
+		Egyéb (nevezze meg) & Claude (Claude Code) & 2.~fejezet & ??\,\% \\ \hline
+		\textbf{Prompt lényegi része} & \multicolumn{3}{p{90mm}|}{A saját önlab-beszámolóm bekezdéseinek átemelése a 2.~fejezetbe, minimális igazítással.} \\ \hline
+		\multicolumn{3}{|l|}{\textbf{Összesített százalékos érték (a feladat érdemi részére nézve):}} & ??\,\% \\ \hline
+		\multicolumn{4}{|p{131mm}|}{\textbf{Összesített érték rövid, szöveges indoklása:} ??} \\ \hline
+	\end{longtable}
 } % end of \small
-
-

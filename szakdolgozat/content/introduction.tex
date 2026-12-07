@@ -15,8 +15,33 @@ veszélyben, akiknek a legnagyobb szükségük van az anonim és biztonságos
 böngészésre.
 
 \section{Célkitűzés}
-% TODO (kérdés C2): mi volt a feladatod, és mit tettél hozzá (a
-% feladatkiírás pontjai a saját szavaiddal).
+A célom az volt, hogy belássak a releváns szakirodalomba, vagyis a Tor-alapú
+weboldal-ujjlenyomatozás és a Deep Fingerprinting irodalmába, és áttekintsem
+a Tor transzportjaival végzett kísérleteket. Célom volt továbbá az önlabomhoz
+hasonlóan egy automatizált mérőkörnyezet kialakítása, amely ezúttal a
+Chromium helyett valódi Tor Browsert használt (fontos, hogy még mindig
+headless módban), és a korábbi kettő helyett már három kapcsolódási módon
+felváltva látogatta a weboldalakat. A keletkező hálózati forgalmat
+rögzítettem, majd később ezeken tanítottam a modellt.
+
+Az adathalmazom két részből állt, mivel a kísérlet első felében ráébredtem,
+hogy nem feltétlenül a legérdekesebb kérdést vizsgálom, és egy másik
+oldalhalmaz gyűjtésével jobb irányba terelhetem a dolgozatomat. Az új
+halmazban az 50 megfigyelt és az 500 további weboldal is az internet
+legnépszerűbb oldalai közül került ki.
+
+Fontos szempont volt a DF modell implementálása és kiértékelése: mennyire
+ismeri fel az oldalakat, ha ugyanazon vagy ha egy másik kapcsolódási mód
+forgalmán tanítják, javít-e, ha a tanítóadat több módot is tartalmaz, vagy ha
+egyet a háromból kihagyunk. Fontos volt a támadás vizsgálata nyílt világ
+esetén is, amikor a felhasználó a megfigyelt oldalakon túl bármely oldalt
+meglátogathat. A kapcsolódási módok közötti teljesítménycsökkenés okainak
+elemzése a forgalom jellemzői alapján már az elejétől egyértelmű célom volt,
+valamint az is, hogy a párhuzamosan töltődő második oldal hogyan befolyásolja
+a pontosságot; ennek fontosságára és érdekességére a konzulensem ébresztett
+rá. Az eredmények értékelése, a módszer korlátainak és etikai szempontjainak
+bemutatása és a továbbfejlesztési lehetőségek megfogalmazása a félév végén
+került hangsúlyba.
 
 \section{A dolgozat felépítése}
 
