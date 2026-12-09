@@ -5,64 +5,72 @@
 
 \section{Motiváció}
 
-A Tor-alapú weboldal-ujjlenyomatozás azért fontos téma, mert a Torra
-leginkább azok szorulnak rá, akik cenzúrázott hálózatból csatlakoznak. Nekik
-van a legnagyobb szükségük rá, és ők vannak leginkább kitéve annak, hogy
-országukban vagy tartományukban a Tor-forgalmat cenzúrázzák, így pluggable transportok (a továbbiakban: transzportok) használatára vannak
-utalva. Ha a weboldal-ujjlenyomatozás a
-transzporton keresztül is működik, akkor éppen azok vannak a legnagyobb
-veszélyben, akiknek a legnagyobb szükségük van az anonim és biztonságos
-böngészésre.
+A Tor-alapú weboldal-ujjlenyomatozás elsősorban azért fontos téma, mert a
+Torra azoknak van a legnagyobb szükségük, akik cenzúrázott hálózatból
+csatlakoznak. Éppen ők vannak leginkább kitéve annak, hogy országukban vagy
+tartományukban magát a Tor-forgalmat is cenzúrázzák, ezért úgynevezett
+pluggable transportokra (a továbbiakban: transzportok) vannak utalva. Ha a
+weboldal-ujjlenyomatozás a transzporton keresztül is működik, akkor a támadás
+pont azokat fenyegeti a leginkább, akiknek a legnagyobb szükségük van az
+anonim és biztonságos böngészésre.
 
 \section{Célkitűzés}
-A célom az volt, hogy belássak a releváns szakirodalomba, vagyis a Tor-alapú
-weboldal-ujjlenyomatozás és a Deep Fingerprinting irodalmába, és áttekintsem
-a Tor transzportjaival végzett kísérleteket. Célom volt továbbá az önlabomhoz
-hasonlóan egy automatizált mérőkörnyezet kialakítása, amely ezúttal a
-Chromium helyett valódi Tor Browsert használt (fontos, hogy még mindig
-headless módban), és a korábbi kettő helyett már három kapcsolódási módon
+
+A célom egyrészt az volt, hogy megismerjem a téma szakirodalmát, vagyis a
+Tor-alapú weboldal-ujjlenyomatozás és a Deep Fingerprinting (DF) irodalmát,
+és áttekintsem a Tor transzportjaival végzett kísérleteket. Másrészt az
+önlabomhoz hasonlóan egy automatizált mérőkörnyezetet akartam kialakítani,
+ezúttal azonban Chromium helyett valódi Tor Browserrel (igaz, továbbra is
+headless módban), amely a korábbi kettő helyett már három kapcsolódási módon,
 felváltva látogatta a weboldalakat. A keletkező hálózati forgalmat
-rögzítettem, majd később ezeken tanítottam a modellt.
+rögzítettem, és később ezen tanítottam a modellt.
 
-Az adathalmazom két részből állt, mivel a kísérlet első felében ráébredtem,
+Az adathalmaz végül két részből állt. A kísérlet első felében ráébredtem,
 hogy nem feltétlenül a legérdekesebb kérdést vizsgálom, és egy másik
-oldalhalmaz gyűjtésével jobb irányba terelhetem a dolgozatomat. Az új
-halmazban az 50 megfigyelt és az 500 további weboldal is az internet
-legnépszerűbb oldalai közül került ki.
+oldalhalmaz gyűjtésével jobb irányba vihetem a dolgozatot. Az új halmaz 50
+megfigyelt és 500 további weboldala egyaránt az internet legnépszerűbb
+oldalai közül került ki.
 
-Fontos szempont volt a DF modell implementálása és kiértékelése: mennyire
-ismeri fel az oldalakat, ha ugyanazon vagy ha egy másik kapcsolódási mód
-forgalmán tanítják, javít-e, ha a tanítóadat több módot is tartalmaz, vagy ha
-egyet a háromból kihagyok. Fontos volt a támadás vizsgálata nyílt világ
-esetén is, amikor a felhasználó a megfigyelt oldalakon túl bármely oldalt
-meglátogathat. A kapcsolódási módok közötti teljesítménycsökkenés okainak
-elemzése a forgalom jellemzői alapján már az elejétől egyértelmű célom volt,
-valamint az is, hogy a párhuzamosan töltődő második oldal hogyan befolyásolja
-a pontosságot; ennek fontosságára és érdekességére a konzulensem ébresztett
-rá. Az eredmények értékelése, a módszer korlátainak és etikai szempontjainak
-bemutatása és a továbbfejlesztési lehetőségek megfogalmazása a félév végén
-került hangsúlyba.
+A munka középpontjában a DF modell implementálása és kiértékelése állt.
+Azt vizsgáltam, mennyire ismeri fel az oldalakat, ha ugyanazon, illetve ha
+egy másik kapcsolódási mód forgalmán tanítják; javít-e, ha a tanítóadat több
+módot is tartalmaz; és mi történik, ha a háromból egyet kihagyok. A támadást
+nyílt világban is megvizsgáltam, vagyis abban az esetben, amikor a
+felhasználó a megfigyelt oldalakon túl bármely más oldalt is meglátogathat.
+Kezdettől egyértelmű célom volt, hogy a kapcsolódási módok közötti
+teljesítménycsökkenés okait a forgalom jellemzői alapján elemezzem. A
+konzulensem hívta fel a figyelmemet arra, hogy a párhuzamosan töltődő második
+oldal hatása a pontosságra szintén fontos és érdekes kérdés. Az eredmények
+értékelése, a módszer korlátainak és etikai szempontjainak bemutatása,
+valamint a továbbfejlesztési lehetőségek megfogalmazása a félév végén került
+előtérbe.
 
 \section{Hozzájárulások}
 
-A saját hozzájárulásom egy valódi Tor Browserrel, három transzporton
-összefésülve gyűjtött saját adathalmaz, amely két oldalhalmazból áll, és két
-különböző támadómodellt vizsgál. Mértem azt is, mennyire működik a támadás a
-transzportok között (átvitel), továbbá azt, hogy mekkora a célforgalom
-költsége. Ezen kívül a pontosság esésének okait elemeztem átskálázással,
-amelyre például az obfs4 különösen érzékeny volt.
+A dolgozat saját hozzájárulásai a következők:
+\begin{itemize}
+  \item egy valódi Tor Browserrel, három transzporton összefésülve gyűjtött
+    adathalmaz, amely két oldalhalmazból áll, és két különböző támadómodell
+    vizsgálatát teszi lehetővé;
+  \item annak mérése, mennyire működik a támadás a transzportok között
+    (átvitel), és mekkora a célforgalom költsége, vagyis mennyi forgalmat kell
+    a támadónak egy új transzporton gyűjtenie;
+  \item a pontosság esésének elemzése átskálázással, amelyre például az obfs4
+    különösen érzékeny volt.
+\end{itemize}
 
 \section{A dolgozat felépítése}
 
-A dolgozatot logikai fejezetekre bontottam. A~\ref{chap:hatter}.~fejezet a
-Tor, a weboldal-ujjlenyomatozás és a DF hátterét, valamint az előzményeket,
-vagyis az önlabot mutatja be. A~\ref{chap:adatgyujtes}.~fejezetben az
-adatgyűjtésre térek rá: hogyan zajlott, mit javítottam az önlabhoz képest, és
-miért. A~\ref{chap:modszer}.~fejezet a módszertanról szól: hogyan történt a
-kiértékelés, és hogyan értem el a végeredményeket, amelyeket
-a~\ref{chap:eredmenyek}.~fejezetben taglalok: az átvitel, a leave-one-out, az együttes tanítás (pooled) és a többi kísérlet konkrét számait. A~\ref{chap:elemzes}.~fejezetet
-az elemzésnek szántam: mit jelentenek az előző fejezet adatai, számai és
-trendjei. A~\ref{chap:osszegzes}.~fejezetben összegzem a dolgozatot: néhány
-mondatban megismétlem, mit csináltam és mik voltak a legfontosabb
-eredményeim, majd a korlátokat és a jövőbeli kitekintést tárgyalom. A dolgozathoz tartozó
+A~\ref{chap:hatter}.~fejezet a Tor, a weboldal-ujjlenyomatozás és a DF
+hátterét, valamint az előzményeket, vagyis az önlabot mutatja be.
+A~\ref{chap:adatgyujtes}.~fejezetben az adatgyűjtésre térek rá: hogyan
+zajlott, mit javítottam az önlabhoz képest, és miért.
+A~\ref{chap:modszer}.~fejezet a módszertanról szól: hogyan értékeltem a
+modellt, és hogyan jutottam el a végeredményekhez. Ezeket
+a~\ref{chap:eredmenyek}.~fejezetben mutatom be, az átvitel, a leave-one-out,
+az együttes tanítás (pooled) és a többi kísérlet konkrét számaival.
+A~\ref{chap:elemzes}.~fejezetet az elemzésnek szántam: mit jelentenek az
+előző fejezet számai és trendjei. A~\ref{chap:osszegzes}.~fejezetben röviden
+összefoglalom, mit csináltam és mik voltak a legfontosabb eredményeim, majd a
+korlátokat és a jövőbeli kitekintést tárgyalom. A dolgozathoz tartozó
 forráskód elérhetőségét és felépítését a~\ref{app:kod}.~függelék írja le.
