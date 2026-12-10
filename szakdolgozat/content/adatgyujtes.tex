@@ -22,7 +22,8 @@ Erre azért van szükség, mert a DF különben olyan tényezőkre is rátanulha
 mint az adott Tor-verzió vagy más környezeti jellemzők, amelyek a weboldaltól
 és a transzporttól teljesen függetlenek; ezt szerettem volna a lehető
 legjobban elkerülni. Mindegyik példánynak saját vezérlőportja (control port)
-van, ezen keresztül küldök neki minden látogatás után NEWNYM jelet.
+van, ezen keresztül küldök neki minden látogatás után NEWNYM jelet, amellyel új
+áramkört kérek (\ref{sec:latogatas}.~szakasz).
 % Claude javítása: a diktálásban a vezérlőport "a három közötti váltogatásra"
 % szolgált; a karok között a SOCKS-portok váltanak, a vezérlőport a NEWNYM-hez kell.
 
@@ -38,9 +39,11 @@ WebRTC-proxy viszont gyakran változik, akár egy forgalomrögzítés közben is
 A baseline guardját azért nem rögzítettem, mert a guard változhat: ha az
 elején kiválasztott guardot rögzíteném, az a gyűjtés közben kieshetne, és
 ezzel adat veszne el. Szeptember végén ez meg is történt: a gyűjtés során
-rögzített guard leírója megváltozott, a StrictNodes beállítás mellett a Tor
-ezután nem tudott áramkört építeni, és egy oldalszűrés adatai sajnos
-elvesztek. A gyakorlatban a guard végül ritkán változott: az S2 3553
+rögzített guard leírója (a csomópont adatait tartalmazó, a hálózatban
+közzétett leírás) megváltozott, a StrictNodes beállítás mellett, amely
+megtiltja, hogy a Tor a rögzített guardon kívül mást használjon, a Tor
+ezután nem tudott áramkört építeni, és egy előzetes oldalszűrés (\ref{sec:oldalhalmazok}.~szakasz) adatai
+sajnos elvesztek. A gyakorlatban a guard végül ritkán változott: az S2 oldalhalmaz 3553
 baseline-látogatásából 3551-nek ugyanaz volt a guardja.
 % Claude javítása: a diktálásban fordított volt az ok-okozat.
 
@@ -97,7 +100,8 @@ A headless Chromiumról azért váltottam Tor Browserre, mert a valódi
 Tor-felhasználók ezt használják, és a forgalma több ponton eltér a
 Chromiumétól: saját ujjlenyomat-védelmei vannak, eltér a HTTP-működése, és
 oldalanként külön áramkört épít. Valószerű áldozatot ezért csak Tor Browserrel
-modellezhetek. A böngészőt headless módban a tbselenium vezérli, és nem a
+modellezhetek. A böngészőt headless módban a tbselenium, a Tor Browser automatizálására
+készült Python-könyvtár vezérli, és nem a
 beépített Torhoz csatlakozik, hanem a három saját Tor-példányom közül mindig
 ahhoz, amelyik az adott látogatás transzportjához tartozik.
 
@@ -132,7 +136,8 @@ sorolja fel.
 % duplikátumok és az infrastruktúra-domainek kiszűrése előtt.
 
 A megfigyelt oldalakon kívül 500 nem megfigyelt oldallal, 100 háttéroldallal
-és az s2-extra 1182 oldalával dolgoztam. Ezekre azért volt szükség, mert a
+és az s2-extra kiegészítő gyűjtés (\ref{sec:s2extra}.~szakasz) 1182
+oldalával dolgoztam. Ezekre azért volt szükség, mert a
 nyílt világot is szimuláltam, egyes látogatásoknál egy második böngészőfül is
 töltődött, és a precizitás méréséhez nagyobb teszthalmaz kellett. Ezeket az oldalakat
 nem egyenként választottam: a Tranco-lista sorrendjében, a megfigyelt oldalak
@@ -361,7 +366,8 @@ amelyben csak az adott csomag ideje, iránya és mérete szerepel. A kód
 nagyrészt ugyanaz, amelyet a tavaszi adaton, az önálló laboratóriumi
 kísérletem során használtam. A CSV-fájlokból készülnek a cellák
 (\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a laptopomon
-és a Kaggle-ön, ahol a számításokat végzem, már csak a CSV-fájlok vannak meg.
+és a Kaggle-ön (ingyenes GPU-t biztosító felhőszolgáltatás), ahol a
+számításokat végzem, már csak a CSV-fájlok vannak meg.
 
 \section{Az összegyűjtött adathalmaz}\label{sec:adathalmaz}
 

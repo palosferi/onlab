@@ -30,24 +30,23 @@ Először meg akartam ismerni a Tor elleni weboldal-ujjlenyomatozás és a Deep
 Fingerprinting (DF) szakirodalmát, és át akartam tekinteni a Tor
 transzportjaival végzett kísérleteket. Ezután az önálló laboratóriumi
 munkámhoz hasonlóan automatizált mérőkörnyezetet akartam kialakítani,
-ezúttal azonban Chromium helyett valódi Tor Browserrel (igaz, továbbra is
-headless módban), amely a korábbi kettő helyett három kapcsolódási módon,
+ezúttal azonban Chromium helyett valódi Tor Browserrel (igaz, továbbra is headless, vagyis grafikus felület nélküli módban), amely a korábbi kettő helyett három kapcsolódási módon,
 felváltva látogatja a weboldalakat, és rögzíti a keletkező hálózati
-forgalmat. Az adathalmaz két oldalhalmazból áll: az egyikben célzottan
-kiválasztott, érzékeny témájú oldalak vannak, a másik 50 megfigyelt és 500
-további oldala pedig az internet legnépszerűbb oldalai közül került ki. A
+forgalmat. Az adathalmaz két oldalhalmazból áll: az egyikben (tb-main) célzottan
+kiválasztott, érzékeny témájú oldalak vannak, a másik (S2) 50 megfigyelt és
+500 további oldala pedig az internet legnépszerűbb oldalai közül került ki. A
 második halmazt a munka közben vettem fel, mert a célzott támadó mellett a
 széles lefedettségre törekvő támadó is valószerű.
 
 A munka középpontjában a DF modell kiértékelése állt ezen az adaton. Azt
 vizsgáltam, mennyire ismeri fel az oldalakat, ha ugyanazon, illetve ha egy
-másik kapcsolódási mód forgalmán tanítják; javít-e, ha a tanítóadat több
-módot is tartalmaz; és mi történik, ha a háromból egyet kihagyok. A támadást nyílt világban is megvizsgáltam, vagyis abban az esetben, amikor a
+másik kapcsolódási mód forgalmán tanítják; javít-e, ha a tanítóadat több módot is tartalmaz (együttes tanítás); és mi
+történik, ha a háromból egyet kihagyok (leave-one-out). A támadást nyílt világban is megvizsgáltam, vagyis abban az esetben, amikor a
 felhasználó a megfigyelt oldalakon túl más oldalakat is meglátogathat; ezt a
-Tranco-lista további, előre rögzített szabályokkal kiválasztott oldalaival
+Tranco népszerűségi lista~\cite{lepochat2019} további, előre rögzített szabályokkal kiválasztott oldalaival
 közelítettem.
 Azt is megmértem, hogyan hat a pontosságra, ha a
-háttérben egy második oldal is töltődik. Végül a kapcsolódási módok közötti
+háttérben, egy másik böngészőfülön egy második oldal is töltődik (háttérfül). Végül a kapcsolódási módok közötti
 teljesítménycsökkenés okait a forgalom jellemzői alapján elemeztem.
 
 \section{Hozzájárulások}

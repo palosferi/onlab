@@ -51,12 +51,17 @@ számát használja.
 
 %% önlab
 A Tor mellett a forgalom elfedésére is születtek eszközök, ilyen például az
-obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok a Tor alapvető
+obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok hidakon
+(bridge) keresztül csatlakoznak a Tor-hálózathoz: a híd olyan belépő
+csomópont, amelynek címe nem szerepel a Tor nyilvános csomópontlistáján, így a
+cenzor nem tudja előre letiltani. A transzportok a Tor alapvető
 célját, az anonim böngészést segítik: cenzúrázott országokban a Tor-forgalom
 könnyen felismerhető és blokkolható, ezért a transzportok elrejtik,
 obfuszkálják. Az obfs4 ezt véletlennek látszó bájtfolyammal éri el: kitölti a
 csomagokat, az obfs4-hidak címei pedig nem nyilvánosak. A Snowflake-nél a
-kliens egy broker segítségével kap egy önkéntes WebRTC-proxyt, és azon
+kliens egy közvetítő szervertől (broker) kap egy önkéntes WebRTC-proxyt
+(a WebRTC a böngészők valós idejű, például videóhívásokhoz használt
+protokollja), és azon
 keresztül éri el a Snowflake-hidat~\cite{bocovich2024}, így szintén megkerüli
 a cenzúrát.
 
@@ -69,11 +74,13 @@ gyanús címekre, és ha azok Tor-hídként válaszolnak, blokkolja
 obfs4 nevében a négyes a generációszám, elődei az obfs2 és az obfs3 voltak.
 Velük ellentétben az obfs4 próbálgatásálló: a híd tanúsítványa nélkül
 senkinek, így a Great Firewallnak sem válaszol. A transzportok közé tartozik
-még a domain frontingot használó meek~\cite{fifield2015} és az általam is
+még a domain frontingot használó meek~\cite{fifield2015}, amely a
+forgalmat egy nagy, ezért nehezen tiltható szolgáltató domainje mögé rejti, és az általam is
 vizsgált Snowflake, amelynek forgalma egy önkéntes WebRTC-proxyn keresztül
 halad, így a metaadatok alapján WebRTC-kapcsolatnak, például videóhívásnak
 látszik; a brokert a kliens egy álcázott csatornán éri el. Az általam használt
-saját obfs4-híd iat-mode=0 beállítással futott, ezért az obfs4 a csomagok
+saját obfs4-híd iat-mode=0 beállítással futott, vagyis az obfs4
+időzítés-elfedése ki volt kapcsolva, ezért az obfs4 a csomagok
 méretét elfedte, az időzítésüket viszont nem.
 
 \section{Weboldal-ujjlenyomatozás}\label{sec:wf}
@@ -100,10 +107,12 @@ megváltoznak a környezetek között. Ebben a dolgozatban az ilyen, környezete
 közötti kiértékelést nevezem átvitelnek.
 
 A támadó passzív megfigyelő a kliens és a guard, vagyis az első ugrás
-között; ez lehet a helyi hálózat vagy az internetszolgáltató. Mivel a
-Tor-forgalom titkosított, mindig csak titkosított csomagokat lát, a forgalom
-metaadataiból azonban tájékozódhat: látja a csomagok méretét, irányát,
-idejét, a köztük eltelt időt és így tovább.
+között; ez lehet a helyi hálózat vagy az internetszolgáltató. Mivel a Tor-forgalom titkosított, mindig csak titkosított csomagokat lát, a
+forgalom metaadataiból azonban tájékozódhat: látja a csomagok méretét,
+irányát, idejét, a köztük eltelt időt és így tovább. Ezekből a jellemzőkből a
+WF-irodalom egyik legfontosabbja a löket (burst): az egy irányba, a másik
+irány csomagjai által meg nem szakítva haladó csomagok sorozata, például egy
+nagyobb letöltés bejövő csomagjai.
 
 Két fenyegetési modellt alkalmazok. A célzott modellben specifikus, érzékeny
 témájú oldalakat vizsgálok, például magyar weboldalakat, hírportálokat és
@@ -137,7 +146,9 @@ akár 98\%-os pontosságot is elért~\cite{sirinam2018}. 2020 környékén jelen
 meg a Tik-Tok, amely az irányt és az időzítést együtt
 használja~\cite{rahman2020}. Végül a Triplet
 Fingerprintinget~\cite{sirinam2019} említem meg, amely viszonylag kevés
-mintából is tanul, ezért az R1 kísérletem szempontjából különösen releváns.
+mintából is tanul, ezért különösen releváns annak a kísérletemnek a
+szempontjából (R1), amelyben azt mérem, hány új transzporton gyűjtött
+forgalom kell a támadónak.
 
 Az elmúlt húsz év irodalma mellett kiemelem Bahramali és társai 2023-as
 NetCLR-cikkét~\cite{bahramali2023}. A módszer adat-augmentációval készíti fel

@@ -33,8 +33,7 @@ okot a forgalom jellemzőiben és az 5.~fejezetben bemutatott adatokban keresem.
   \caption{Oldalankénti arányok a baseline-hoz képest (S2; egy pont egy oldal)}\label{fig:shift}
 \end{figure}
 Ha az oldalakat méret, hossz vagy löketszám szerint sorba rendezem, tisztán
-látszik, hogy a sorrend minden transzporton ugyanaz (a Spearman-korreláció
-0,95 és 1,00 között van). Az információ tehát nem vész el, csak eltolódik; ez
+látszik, hogy a sorrend minden transzporton ugyanaz (a Spearman-féle rangkorreláció 0,95 és 1,00 között van). Az információ tehát nem vész el, csak eltolódik; ez
 az eltolódás viszont elég ahhoz, hogy megtévessze a másik transzporton
 tanított modellt.
 
@@ -102,8 +101,7 @@ tartalmazza, időzítést nem. Meglepett
 az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esése is.
 Az, hogy a Snowflake kimenő datagramjainak 84\%-a kicsi, 100--256 bájtos, a
 Snowflake működéséből adódóan megmagyarázható. Arra viszont tényleg nem
-számítottam, hogy az S2-n a Snowflake-látogatások hosszának oldalon belüli
-relatív szórása 0,17 lesz a baseline 0,10-ével szemben.
+számítottam, hogy az S2-n a Snowflake-látogatások hosszának oldalon belüli relatív szórása (szórás osztva az átlaggal) 0,17 lesz a baseline 0,10-ével szemben.
 
 \section{Tanulságok támadónak és védekezőnek}\label{sec:tanulsagok}
 
