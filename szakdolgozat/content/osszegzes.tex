@@ -25,15 +25,13 @@ tb-mainen 19--28\%-ra romlik. Ez is azt mutatja, hogy amikor kilépek a
 kísérleti környezetből, a sterilitás hiánya a pontosság drasztikus
 csökkenésével jár.
 
-Rájöttem, hogy bár a félév eleji koncepcióhoz és különösen az önlabhoz képest
-sokat javítottam a kísérleten, még mindig lenne hova fejlődnie; ezeket a
-fejlesztéseket azonban a számomra elérhető erőforrások, vagyis az idő és a
-számítási kapacitás szűkössége miatt nem tudtam véghez vinni. Összegzésképpen
+Összegzésképpen
 a pluggable transportok, amelyek főleg a cenzúrázott országokból, régiókból és
 hálózatokból csatlakozó felhasználókat segítik, a Tor-forgalmat elrejthetik a
-cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek: egy
-felkészült támadó a transzporton keresztül is felismeri a meglátogatott
-oldalt.
+cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek: egy felkészült támadó a
+transzporton keresztül is felismeri a meglátogatott oldalt. A támadást a
+valós böngészés körülményei, a sok nem megfigyelt oldal és a párhuzamosan
+töltődő fülek jobban korlátozzák, mint a transzport.
 
 Egy cenzúrázott hálózatról csatlakozó valódi Tor-felhasználó számára az
 eredmények azt jelentik, hogy egy támadó sajnos a transzportokra is jól fel
@@ -43,7 +41,10 @@ modelljét.
 
 \section{Korlátok}
 
-A munkának több korlátja is van. Három seeddel és rögzített időrendi vágással
+Bár a félév eleji koncepcióhoz és különösen az önálló laboratóriumhoz képest
+sokat javítottam a kísérleten, még mindig lenne hova fejlődnie; ezeket a
+fejlesztéseket az idő és a számítási kapacitás szűkössége miatt nem tudtam
+véghez vinni. A munkának így több korlátja is van. Három seeddel és rögzített időrendi vágással
 dolgoztam. Egyetlen obfs4-hidat használtam, ami azért lényeges, mert az obfs4
 obfuszkációja a hídtól függ: a kitöltés méretét és módját a híd határozza meg.
 Az S2 és a tb-main gyűjtése között a környezet is változott, így a kettő
@@ -106,7 +107,7 @@ gyűjtést. Nemcsak a támadást, hanem a védelmeket is tesztelném. Több adat
 gyűjtenék, több seeddel dolgoznék, és a többfüles forgalmat szétválasztanám.
 
 A lehetséges jövőbeli irányok közül leginkább a védekező szerepe érdekel. A
-concept drift már februárban, az önlab kapcsán felmerült bennem lehetséges fő
+concept drift már februárban, az önálló laboratórium kapcsán felmerült bennem lehetséges fő
 irányként, majd a szakdolgozatnál is, végül azonban mégsem ez lett a dolgozat
 témája; szerintem ez továbbra is a Tor-alapú weboldal-ujjlenyomatozás egyik
 kardinális kérdése. A háttérfüles kísérletet is jó lenne tovább vizsgálni,

@@ -7,28 +7,45 @@
 
 \section{A Tor működése}\label{sec:tor}
 
-%% önlab
-A Tor célja a felhasználók anonimitásának megőrzése, a Tor-hálózat belépési
-pontján látható forgalmi mintázatok alapján azonban egy külső megfigyelő
-mégis következtethet a meglátogatott weboldalakra~\cite{dingledine2004}.
-A Tor rétegzett titkosítással működik: a kliens és a szerver között a
-forgalom három csomóponton, a guardon, a middle-ön és az exiten halad át,
-amelyek együtt egy áramkört alkotnak. Így az adatátvitel minden résztvevője
-csak önmagáról és a két szomszédjáról tud, és egyik sem ismeri egyszerre a
-klienst és a szervert. A guard az első ugrás: tudja, ki a kliens, azt viszont
-nem, hogy hova megy a forgalom, vagyis ki a szerver. Az exit éppen fordítva:
-ismeri a szervert, hiszen tőle kapja a választ, de nem tudja, kinek
-továbbítja, vagyis ki a kliens. A forgalom 514 bájtos cellákban halad.
+%% önlab (átírva 12-10)
+A Tor célja a felhasználók anonimitásának megőrzése: se a hálózat
+csomópontjai, se egy külső megfigyelő ne tudja összekapcsolni, ki melyik
+szerverrel kommunikál~\cite{dingledine2004}. A kliens és a szerver között a
+forgalom három, önkéntesek által üzemeltetett csomóponton (relay) halad át:
+a belépő (guard), a középső (middle) és a kilépő (exit) csomóponton, amelyek
+együtt egy Tor-áramkört (circuit) alkotnak. A kliens az adatot rétegesen
+titkosítja, és minden csomópont csak a neki szóló réteget bontja ki, ezért
+mindegyik csak a két szomszédját ismeri, és egyik sem tudja egyszerre, ki a
+kliens és ki a szerver. A guard tudja, ki a kliens, azt viszont nem, hogy
+hova megy a forgalom. Az exit éppen fordítva: ismeri a szervert, hiszen neki
+továbbítja a kérést, de nem tudja, kitől származik.
 
-Minél tovább használja a kliens ugyanazt a guardot, annál jobb, mert így
-kisebb az esélye, hogy rosszindulatú guardot választ. Ez az esély sosem nulla,
-de minél hosszabb ideig és minél kevesebb különböző guardot használ a kliens,
-annál inkább csökkenthető. A cellák rögzített mérete elrejti, mekkora adat
-utazik bennük, ezért a csomagok mérete önmagában keveset árul el: a támadó a
-vezetéken látott bájtokból legfeljebb azt tudja visszaszámolni, hány cella
-haladt át. A cellák száma, iránya és időzítése viszont továbbra is a támadó
-rendelkezésére áll; ebben a dolgozatban a Deep Fingerprinting a cellák irányát
-és számát használja.
+A kliens a guardot hónapokra választja ki, és minden áramkörét ezen
+keresztül építi. Ha minden áramkörhöz új guardot választana, előbb-utóbb
+szinte biztosan egy rosszindulatú guardot is kifogna; ha pedig ugyanabban az
+áramkörben a kilépő csomópont is a támadóé, a kettő a forgalom időzítése
+alapján összekapcsolhatja a klienst és a szervert. Hosszan használt guarddal a kliens csak akkor van
+veszélyben, ha már az első választás rossz volt, aminek kicsi az esélye. Ha
+viszont rossz volt, a kliens a guard teljes használata alatt ki van téve
+neki; a Tor ezt a kockázatot vállalja azért, hogy a felhasználók többségét
+soha ne figyelje meg rosszindulatú guard. A dolgozat szempontjából ebből az
+a fontos, hogy a kliens és a guard közötti szakasz hosszan ugyanaz, és ezt a
+szakaszt a guardon kívül más is láthatja, például a felhasználó
+internetszolgáltatója; a weboldal-ujjlenyomatozás támadója itt figyel
+(\ref{sec:wf}.~szakasz).
+
+A Tor az adatot rögzített, 514 bájtos cellákban továbbítja: egy cella egy
+áramkör-azonosítót, egy parancsot és 509 bájt hasznos terhet tartalmaz, a
+rövidebb adatot pedig kitöltés egészíti ki (néhány, a kapcsolat
+felépítésekor használt változó hosszúságú cellától eltekintve). A cellák
+TLS-kapcsolaton belül, TCP-n utaznak, ezért egy hálózati csomag nem egy
+cellának felel meg: egy csomagban több cella is lehet, egy cella pedig két
+csomag között is megoszolhat. A rögzített cellaméret elrejti, mekkora adat
+utazik egy cellában, így a csomagok mérete önmagában keveset árul el: a
+támadó a vezetéken látott bájtokból legfeljebb azt tudja visszaszámolni, hány
+cella haladt át. A cellák száma, iránya és időzítése viszont továbbra is
+látszik; ebben a dolgozatban a Deep Fingerprinting a cellák irányát és
+számát használja.
 
 \section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
@@ -91,9 +108,9 @@ idejét, a köztük eltelt időt és így tovább.
 Két fenyegetési modellt alkalmazok. A célzott modellben specifikus, érzékeny
 témájú oldalakat vizsgálok, például magyar weboldalakat, hírportálokat és
 adatvédelmi oldalakat, a lefedettségi modellben pedig a világ legnépszerűbb
-oldalait (\ref{sec:oldalhalmazok}.~szakasz). Azért alkalmazom mindkettőt,
-mert a konzulensem rámutatott, hogy nemcsak célzott támadó lehetséges,
-hanem általános, széles lefedettségre törekvő is.
+oldalait (\ref{sec:oldalhalmazok}.~szakasz). Mindkettőt vizsgálom, mert a valóságban nemcsak célzott támadó
+lehetséges, hanem általános, széles lefedettségre törekvő is; erre a
+konzulensem hívta fel a figyelmemet.
 
 \section{A támadások fejlődése és a Deep Fingerprinting}\label{sec:df}
 
@@ -137,8 +154,9 @@ kísérletekkel is ellenőrzi. Egy jövőbeli, védekezésre fókuszáló munka 
 
 A DF, vagyis a Deep Fingerprinting (mély ujjlenyomatozás) egy egydimenziós
 konvolúciós háló, amely a forgalom irány-sorozatán, teljesen kézi jellemzők
-nélkül tanul, és bizonyos védelmek ellen is erős~\cite{sirinam2018}. A cikk
-eredményeiből kiindulva ezért ezt a modellt választottam.
+nélkül tanul, és bizonyos védelmek ellen is erős~\cite{sirinam2018}. A cikk eredményeiből kiindulva ezért ezt a modellt választottam; a
+dolgozatban az irány-sorozat helyett cellás bemenetet kap
+(\ref{sec:cellak}.~szakasz).
 
 \section{Védekezések}\label{sec:vedekezesek}
 
@@ -159,7 +177,7 @@ a Tor-forgalmat a cenzor elől rejti el.
 
 %% önlab
 
-Az önlabban egyszerűbb eszközökkel dolgoztam, mert akkor még nem láttam,
+Az önálló laboratóriumban egyszerűbb eszközökkel dolgoztam, mert akkor még nem láttam,
 mekkora hatása van a kísérleti környezetnek a végeredményre, és a saját
 dolgomat is meg akartam könnyíteni. Ezért Tor Browser helyett Chromiumot
 használtam, és mivel a Snowflake akkor még ötletként sem merült fel, a
@@ -192,7 +210,7 @@ egy exit csomóponton gyűjtött adatokon értékelte a támadásokat. Azt talá
 hogy a támadás csak kevés megfigyelt oldalnál hatékony: 5 népszerű oldalnál
 95\% fölötti, de már 25 oldalnál 80\% alatti pontosságot mértek, ezért
 szerintük a valóságban egy kis oldalhalmaznál több megfigyelése valószínűleg
-nem kivitelezhető. Ezt a tanulmányt már az önlabomnál részletesen
+nem kivitelezhető. Ezt a tanulmányt már az önálló laboratóriumi munkámban részletesen
 feldolgoztam, és sok tekintetben a saját kutatásom alapjául vettem.
 
 Ezekre a kritikákra több módon próbáltam válaszolni: valódi Tor Browsert

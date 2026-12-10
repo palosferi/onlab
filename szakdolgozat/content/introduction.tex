@@ -5,7 +5,11 @@
 
 \section{Motiváció}
 
-A Tor-alapú weboldal-ujjlenyomatozás elsősorban azért fontos téma, mert a
+A Tor a legelterjedtebb anonimizáló hálózat: elrejti, hogy a felhasználó
+melyik weboldalt látogatja meg. A weboldal-ujjlenyomatozás (website
+fingerprinting, WF) ezt az anonimitást gyengíti: a támadó a titkosított
+forgalom csomagjainak méretéből, irányából és időzítéséből gépi tanulással
+ismeri fel a meglátogatott oldalt. A téma elsősorban azért fontos, mert a
 Torra azoknak van a legnagyobb szükségük, akik cenzúrázott hálózatból
 csatlakoznak. Az ő országukban vagy tartományukban gyakran magát a
 Tor-forgalmat is blokkolják, ezért úgynevezett pluggable transportokra (a
@@ -14,36 +18,37 @@ elől elrejtik. Ha a weboldal-ujjlenyomatozás a transzporton keresztül is
 működik, akkor a támadás éppen azokat fenyegeti a leginkább, akiknek a
 legnagyobb szükségük van az anonim és biztonságos böngészésre.
 
+A WF-támadásokat jellemzően egyetlen kapcsolódási módon gyűjtött adaton
+tanítják és tesztelik. Ebből nem derül ki, hogy a közvetlen Tor-forgalmon
+tanított modell felismeri-e az oldalakat, ha a felhasználó transzporton
+keresztül csatlakozik, és ha nem, mennyi munkába kerül a támadónak az
+alkalmazkodás. A dolgozat erre a kérdésre keresi a választ.
+
 \section{Célkitűzés}
 
-A célom egyrészt az volt, hogy megismerjem a téma szakirodalmát, vagyis a
-Tor-alapú weboldal-ujjlenyomatozás és a Deep Fingerprinting (DF) irodalmát,
-és áttekintsem a Tor transzportjaival végzett kísérleteket. Másrészt az
-önlabomhoz hasonlóan egy automatizált mérőkörnyezetet akartam kialakítani,
+Először meg akartam ismerni a Tor elleni weboldal-ujjlenyomatozás és a Deep
+Fingerprinting (DF) szakirodalmát, és át akartam tekinteni a Tor
+transzportjaival végzett kísérleteket. Ezután az önálló laboratóriumi
+munkámhoz hasonlóan automatizált mérőkörnyezetet akartam kialakítani,
 ezúttal azonban Chromium helyett valódi Tor Browserrel (igaz, továbbra is
-headless módban), amely a korábbi kettő helyett már három kapcsolódási módon,
-felváltva látogatta a weboldalakat. A keletkező hálózati forgalmat
-rögzítettem, és később ezen tanítottam a modellt.
+headless módban), amely a korábbi kettő helyett három kapcsolódási módon,
+felváltva látogatja a weboldalakat, és rögzíti a keletkező hálózati
+forgalmat. Az adathalmaz két oldalhalmazból áll: az egyikben célzottan
+kiválasztott, érzékeny témájú oldalak vannak, a másik 50 megfigyelt és 500
+további oldala pedig az internet legnépszerűbb oldalai közül került ki. A
+második halmazt a munka közben vettem fel, amikor a konzulensem rámutatott,
+hogy a célzott támadó mellett a széles lefedettségre törekvő támadó is
+valószerű.
 
-Az adathalmaz végül két részből állt. A kísérlet első felében ráébredtem,
-hogy nem feltétlenül a legérdekesebb kérdést vizsgálom, és egy másik
-oldalhalmaz gyűjtésével jobb irányba vihetem a dolgozatot. Az új halmaz 50
-megfigyelt és 500 további weboldala egyaránt az internet legnépszerűbb
-oldalai közül került ki.
-
-A munka középpontjában a DF modell implementálása és kiértékelése állt.
-Azt vizsgáltam, mennyire ismeri fel az oldalakat, ha ugyanazon, illetve ha
-egy másik kapcsolódási mód forgalmán tanítják; javít-e, ha a tanítóadat több
-módot is tartalmaz; és mi történik, ha a háromból egyet kihagyok. A támadást
-nyílt világban is megvizsgáltam, vagyis abban az esetben, amikor a
+A munka középpontjában a DF modell kiértékelése állt ezen az adaton. Azt
+vizsgáltam, mennyire ismeri fel az oldalakat, ha ugyanazon, illetve ha egy
+másik kapcsolódási mód forgalmán tanítják; javít-e, ha a tanítóadat több
+módot is tartalmaz; és mi történik, ha a háromból egyet kihagyok. A
+támadást nyílt világban is megvizsgáltam, vagyis abban az esetben, amikor a
 felhasználó a megfigyelt oldalakon túl bármely más oldalt is meglátogathat.
-Kezdettől egyértelmű célom volt, hogy a kapcsolódási módok közötti
-teljesítménycsökkenés okait a forgalom jellemzői alapján elemezzem. A
-konzulensem hívta fel a figyelmemet arra, hogy a párhuzamosan töltődő második
-oldal hatása a pontosságra szintén fontos és érdekes kérdés. Az eredmények
-értékelése, a módszer korlátainak és etikai szempontjainak bemutatása,
-valamint a továbbfejlesztési lehetőségek megfogalmazása a félév végén került
-előtérbe.
+A konzulensem javaslatára azt is megmértem, hogyan hat a pontosságra, ha a
+háttérben egy második oldal is töltődik. Végül a kapcsolódási módok közötti
+teljesítménycsökkenés okait a forgalom jellemzői alapján elemeztem.
 
 \section{Hozzájárulások}
 
@@ -55,16 +60,21 @@ A dolgozat saját hozzájárulásai a következők:
   \item annak mérése, mennyire működik a támadás a transzportok között
     (átvitel), és mekkora a célforgalom költsége, vagyis mennyi forgalmat kell
     a támadónak egy új transzporton gyűjtenie;
-  \item a pontosság esésének elemzése átskálázással, amelyre például az obfs4
-    különösen érzékeny volt.
+  \item a támadás vizsgálata valószerűbb körülmények között: nyílt világban,
+    a precizitás bázisrátától való függésével, és párhuzamosan töltődő
+    háttérfüllel;
+  \item annak elemzése, a forgalom mely jellemzői okozzák a pontosság esését
+    a transzportok között: az obfs4 eltérése szisztematikus, ezért
+    átskálázással nagyrészt eltüntethető, a Snowflake-é véletlenszerű.
 \end{itemize}
 
 \section{A dolgozat felépítése}
 
 A~\ref{chap:hatter}.~fejezet a Tor, a weboldal-ujjlenyomatozás és a DF
-hátterét, valamint az előzményeket, vagyis az önlabot mutatja be.
+hátterét, valamint az előzményeket, vagyis az önálló laboratóriumi munkámat
+mutatja be.
 A~\ref{chap:adatgyujtes}.~fejezetben az adatgyűjtésre térek rá: hogyan
-zajlott, mit javítottam az önlabhoz képest, és miért.
+zajlott, mit javítottam az önálló laboratóriumhoz képest, és miért.
 A~\ref{chap:modszer}.~fejezet a módszertanról szól: hogyan értékeltem a
 modellt, és hogyan jutottam el a végeredményekhez. Ezeket
 a~\ref{chap:eredmenyek}.~fejezetben mutatom be, az átvitel, a leave-one-out,

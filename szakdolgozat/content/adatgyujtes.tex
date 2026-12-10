@@ -15,7 +15,9 @@ weboldalt, az pedig visszaküldi a választ.
 % A novemberi első mondatod volt ez, ott félbemaradt ("mire az visszaküldi
 % a"); így fejeztem be, írd át, ha mást akartál.
 
-Három külön Tor-példányt futtatok, amelyek csak a transzportban térnek el.
+Három külön Tor-példányt futtatok, transzportonként egyet; a dolgozatban
+ezeket karoknak nevezem (baseline, obfs4 és Snowflake kar). A példányok csak a
+transzportban térnek el.
 Erre azért van szükség, mert a DF különben olyan tényezőkre is rátanulhatna,
 mint az adott Tor-verzió vagy más környezeti jellemzők, amelyek a weboldaltól
 és a transzporttól teljesen függetlenek; ezt szerettem volna a lehető
@@ -134,7 +136,7 @@ A megfigyelt oldalakon kívül 500 nem megfigyelt oldallal, 100 háttéroldallal
 nyílt világot is szimuláltam, egyes látogatásoknál egy második böngészőfül is
 töltődött, és a precizitás méréséhez nagyobb teszthalmaz kellett.
 
-A tb-main 50 oldalából 35-öt az önlabból vettem át, 15-öt pedig újonnan
+A tb-main 50 oldalából 35-öt az önálló laboratóriumi munkámból vettem át, 15-öt pedig újonnan
 választottam a szakdolgozathoz. Csak körülbelül a felüket
 választottam kifejezetten a célzott modellhez.
 
@@ -297,7 +299,7 @@ különösen fontos kiszűrni: a DF a forgalom elejét, az első 10\,000 cellát
 olvassa, a maradékot levágja, így ha a pcap-fájl elejére nagy mennyiségű, a
 környezetből származó zaj kerül, az elrontja a modellt.
 
-Az önlabban használt 18 másodperceshez hasonló fix időablak azért nem
+Az önálló laboratóriumban használt 18 másodperceshez hasonló fix időablak azért nem
 megfelelő, mert egy gyors oldalnál az oldalbetöltés utáni forgalmat is
 elkapnám, ami zajossá teszi a mintát, egy lassú, Snowflake-en keresztüli
 betöltésnél pedig nem is biztos, hogy az oldal az időablakon belül betölt.
@@ -327,8 +329,7 @@ ugyanazon az áramkörön futna, a gépi tanulási modell nem feltétlenül a
 weboldal, hanem az adott áramkör jellegzetességeire tanulna rá. A
 \texttt{NEWNYM} lecseréli a köztes (middle) és a kilépő (exit) csomópontot, a
 guard viszont ugyanaz marad. Ez azért lényeges, mert így a támadó nézőpontja
-sem változik: a támadómodellemben a támadó a forrás és a guard között
-helyezkedik el.
+sem változik: a támadómodellemben a támadó a kliens és a guard között helyezkedik el.
 
 Egy látogatást akkor tekintek sikeresnek, ha van elkapott csomag, a böngésző
 azon az oldalon van, amelyet lekértem, és nem telt el a maximális 120

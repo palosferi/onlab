@@ -91,8 +91,8 @@ forgalmat is látott, könnyen rátanul, és az obfs4 elfedése hatástalanná v
 Volt néhány további forgalmi megfigyelésem is, amelyekre nem feltétlenül
 számítottam. Az obfs4-látogatások időben körülbelül 30\%-kal rövidebbek
 voltak, mint a baseline-látogatások. Ez valószínűleg abból adódik, hogy a
-saját hidam gyors első ugrás volt; a DF-et azonban nem érinti, mert a modell
-nem csomagokat, hanem cellás bemenetet kap, amelyben nincs időzítés. Meglepett
+saját hidam gyors első ugrás volt; a DF-et azonban nem érinti, mert a cellás bemenet csak a cellák irányát
+tartalmazza, időzítést nem. Meglepett
 az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esése is.
 Az, hogy a Snowflake kimenő datagramjainak 84\%-a kicsi, 100--256 bájtos, a
 Snowflake működéséből adódóan megmagyarázható. Arra viszont tényleg nem
