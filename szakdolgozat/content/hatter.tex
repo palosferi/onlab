@@ -43,14 +43,14 @@ számát használja.
 \section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
 %% önlab
-A Tor mellett a forgalom elfedésére is születtek eszközök, ilyen például az
-obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok hidakon
-(bridge) keresztül csatlakoznak a Tor-hálózathoz: a híd olyan belépő
-csomópont, amelynek címe nem szerepel a Tor nyilvános csomópontlistáján, így a
-cenzor nem tudja előre letiltani. A transzportok a Tor alapvető
-célját, az anonim böngészést segítik: cenzúrázott országokban a Tor-forgalom
-könnyen felismerhető és blokkolható, ezért a transzportok elrejtik,
-obfuszkálják. Az obfs4 ezt véletlennek látszó bájtfolyammal éri el: kitölti a
+Cenzúrázott országokban a Tor-forgalom könnyen felismerhető és blokkolható.
+A Tor cenzúrázásának elkerülésére születtek a pluggable transportok, amelyek a
+Tor-forgalmat elfedik (obfuszkálják), és így a Tor alapvető célját, az anonim
+böngészést segítik; ilyen például az obfs4~\cite{wiley2013obfs4}. A
+transzportok hidakon (bridge) keresztül csatlakoznak a Tor-hálózathoz: a híd
+olyan belépő csomópont, amelynek címe nem szerepel a Tor nyilvános
+csomópontlistáján, így a cenzor nem tudja előre letiltani. Az obfs4 az
+elfedést véletlennek látszó bájtfolyammal éri el: kitölti a
 csomagokat, az obfs4-hidak címei pedig nem nyilvánosak. A Snowflake-nél a
 kliens egy közvetítő szervertől (broker) kap egy önkéntes WebRTC-proxyt
 (a WebRTC a böngészők valós idejű, például videóhívásokhoz használt
