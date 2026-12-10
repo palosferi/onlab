@@ -78,41 +78,44 @@ méretét elfedte, az időzítésüket viszont nem.
 
 %% önlab
 A weboldal-ujjlenyomatozás (website fingerprinting, WF) során a támadó nem a
-hálózati forgalom tartalmát, hanem a metaadatait (csomagméret, irány,
-érkezési idők) figyeli meg, és ezekből próbálja azonosítani a meglátogatott
-weboldalt. A probléma tipikusan felügyelt osztályozási feladat: minden
-weboldal egy önálló osztály, a mintákat pedig a látogatások forgalmi
-lenyomatai alkotják. Zárt világú (closed-world) beállításban kizárólag előre
-ismert osztályok léteznek, nyílt világban (open-world) viszont megjelenik
-egy aggregált ,,egyéb'' kategória is, amely az ismeretlen webhelyeket
-foglalja magában.
+hálózati forgalom tartalmát, hanem a metaadatait (csomagméret, irány, érkezési
+idők) figyeli meg, és ezekből próbálja azonosítani a meglátogatott weboldalt.
+A probléma felügyelt osztályozási feladat: minden weboldal egy önálló osztály,
+a mintákat pedig a látogatások forgalmi lenyomatai alkotják. Zárt világú
+(closed-world) beállításban a felhasználó csak a megfigyelt oldalak
+valamelyikét látogathatja meg, nyílt világban (open-world) viszont bármely más
+oldalt is, ezeket egy közös ,,nem megfigyelt'' osztály képviseli.
 
-%% önlab
-Zero-shot beállításban a modellt olyan forgalmon értékelik ki, amely más
-környezetből származik, mint a tanítóadat (például ha baseline, vagyis
-közvetlen Tor-kapcsolaton gyűjtött adaton tanítják, majd obfs4-forgalmon
-tesztelik), így a tesztadatok jellemzői eltérnek a tanítóadatokétól. A
-tanító- és a tesztadatok eloszlásának ilyen eltérése (eloszlás-eltolódás,
-domain shift) azt jelenti, hogy ugyanazon webhelyek forgalmi statisztikái
-megváltoznak a környezetek között. Ebben a dolgozatban az ilyen, környezetek
-közötti kiértékelést nevezem átvitelnek.
+A legtöbb WF-kísérletben a tanító- és a tesztforgalom ugyanabból a
+környezetből származik. Ha a modellt más környezetből származó forgalmon
+értékelik ki, mint amelyen tanult, például közvetlen Tor-kapcsolaton (a
+továbbiakban: baseline) gyűjtött adaton tanítják, majd obfs4-forgalmon
+tesztelik, ugyanazon oldalak forgalmi jellemzői megváltoznak a két környezet
+között. Ezt az irodalom eloszlás-eltolódásnak (domain shift), az ilyen, a
+célkörnyezetből származó tanítóadat nélküli kiértékelést pedig zero-shot
+beállításnak nevezi. Ebben a dolgozatban a transzportok közötti ilyen
+kiértékelést nevezem átvitelnek.
 
-A támadó passzív megfigyelő a kliens és a guard, vagyis az első ugrás
-között; ez lehet a helyi hálózat vagy az internetszolgáltató. Mivel a Tor-forgalom titkosított, mindig csak titkosított csomagokat lát, a
-forgalom metaadataiból azonban tájékozódhat: látja a csomagok méretét,
-irányát, idejét, a köztük eltelt időt és így tovább. Ezekből a jellemzőkből a
-WF-irodalom egyik legfontosabbja a löket (burst): az egy irányba, a másik
-irány csomagjai által meg nem szakítva haladó csomagok sorozata, például egy
-nagyobb letöltés bejövő csomagjai.
 
-Két fenyegetési modellt alkalmazok. A célzott modellben olyan oldalakat vizsgálok, amelyek látogatása a
-felhasználó politikai beállítottságáról vagy adatvédelmi szokásairól
-árulkodhat: hazai és nemzetközi hírportálokat (például a telex.hu-t, a
-444.hu-t vagy a BBC-t), valamint adatvédelmi és cenzúrakerülő eszközök
-oldalait (például a torproject.org-ot, az eff.org-ot vagy a signal.org-ot). A
-lefedettségi modellben pedig a világ legnépszerűbb
-oldalait (\ref{sec:oldalhalmazok}.~szakasz). Mindkettőt vizsgálom, mert a valóságban nemcsak célzott támadó
-lehetséges, hanem általános, széles lefedettségre törekvő is.
+A támadó passzív megfigyelő a kliens és az első ugrás között, amely
+baseline-nál a guard, transzport használatakor pedig a híd vagy a
+Snowflake-proxy; ez a megfigyelő lehet például a helyi hálózat vagy az
+internetszolgáltató. Mivel a Tor-forgalom titkosított, csak titkosított
+csomagokat lát, a forgalom metaadataiból azonban tájékozódhat: látja a
+csomagok méretét, irányát és idejét. Ezekből a jellemzőkből a WF-irodalom
+egyik legfontosabbja a löket (burst): az egy irányba, a másik irány csomagjai
+által meg nem szakítva haladó csomagok sorozata, például egy nagyobb letöltés
+bejövő csomagjai.
+
+Két fenyegetési modellt alkalmazok. A célzott modellben a támadó kevés,
+kiválasztott oldalt figyel, amelyek látogatása a felhasználó politikai
+beállítottságáról vagy adatvédelmi szokásairól árulkodhat: hazai és nemzetközi
+hírportálokat (például a telex.hu-t, a 444.hu-t vagy a BBC-t), valamint
+adatvédelmi és cenzúrakerülő eszközök oldalait (például a torproject.org-ot,
+az eff.org-ot vagy a signal.org-ot). A lefedettségi modellben a támadó a világ
+legnépszerűbb oldalait figyeli, és a lehető legtöbb látogatást akarja
+felismerni (\ref{sec:oldalhalmazok}.~szakasz). Mindkettőt vizsgálom, mert a
+valóságban mindkét támadó elképzelhető.
 
 \section{A támadások fejlődése és a Deep Fingerprinting}\label{sec:df}
 
