@@ -40,29 +40,26 @@ tanított modellt.
 
 \section{obfs4: felfújt kimenő forgalom}\label{sec:obfs4}
 A számokból látszik (\ref{tab:jellemzok}.~táblázat, \ref{fig:shift}.~ábra),
-hogy a bejövő cellák száma alig változik, a kimenőké viszont majdnem
+hogy a bejövő cellák száma alig változik, a kimenőké pedig majdnem
 kétszeresére nő ($\times$1,75). Baseline-on a kimenő csomagok 77\%-a csupán
-ACK, obfs4-en viszont ez az arány a kimenő forgalomnak mindössze a felére
-(49\%) esik. Az obfs4 obfuszkációja azon alapul, hogy a kis kimenő csomagokat
-kitölti és keretezi, ezzel elrejti a csomagméreteket; emiatt viszont ezek a
-csomagok cellányi méretűek lesznek, és nem esnek ki a cellás bemenetből. A
-több kimenő cella feldarabolja a bejövő löketeket: ezek medián hossza mintegy
-30\%-kal rövidebb. Mivel a DF modell a löketmintákra tanul rá, ez erősen
-megnehezíti a dolgát.
+ACK, obfs4-en ez az arány a kimenő forgalomnak mindössze a felére (49\%) esik.
+Az obfs4 obfuszkációja azon alapul, hogy a kis kimenő csomagokat kitölti és
+keretezi, ezzel elrejti a csomagméreteket; emiatt ezek a csomagok cellányi
+méretűek lesznek, és nem esnek ki a cellás bemenetből. A több kimenő cella
+feldarabolja a bejövő löketeket: ezek medián hossza mintegy 30\%-kal rövidebb.
+Mivel a DF modell a löketmintákra tanul rá, ez erősen megnehezíti a dolgát.
 
 \section{Snowflake: zaj, nem átformálás}\label{sec:snowflake}
-A Snowflake-nél ez a kitöltés nem látható: a löketekből levonható adatok,
-például a hosszuk és a kimenő arány, az obfs4-gyel ellentétben a baseline-éhoz
-hasonlók. A Snowflake viszont a kerekítésen keresztül torzítja a cellaszámot.
-A kimenő datagramjai nagyon kicsik, ezért gyakran 0 cellára kerekednek és
-kiesnek, a bejövő oldalon viszont sok a kisebb datagram, amelyek felfelé
-kerekednek, így a bejövő cellák száma 1,3-szorosra nő, míg az obfs4-nél ez az
-érték alig változik. Emellett ugyanannak az oldalnak a látogatásai jobban
-szórnak, mint a baseline-on (\ref{sec:tovabbi}.~szakasz). Ez zajnak
-tekinthető, de korántsem átformálásnak. A Snowflake--baseline átvitel a
-löketek hasonlósága miatt működik, a baseline--Snowflake átvitel viszont
-sokkal kevésbé, mert a modell ilyenkor a tiszta környezetből kerül a
-zajosabba, amelynek szórását a tanítás során nem látta.
+A Snowflake-nél ilyen kitöltés nem látszik: a löketek hossza és a kimenő
+cellák aránya a baseline-éhoz hasonló. A cellaszámot itt a kerekítés torzítja.
+A kimenő datagramok nagyon kicsik, ezért gyakran 0 cellára kerekednek és
+kiesnek, a bejövő oldalon pedig sok a kisebb datagram, amelyek felfelé
+kerekednek; így a bejövő cellák száma 1,3-szorosára nő, míg az obfs4-nél alig
+változik. Ugyanannak az oldalnak a látogatásai is jobban szórnak, mint a
+baseline-on (\ref{sec:tovabbi}.~szakasz). Ez zaj, nem a forgalom átformálása.
+A Snowflake--baseline átvitel a löketek hasonlósága miatt működik, fordítva
+viszont sokkal kevésbé: a baseline-on tanított modell a tiszta környezetből
+kerül a zajosabba, amelynek szórását a tanítás során nem látta.
 
 \section{Durva jellemzők és átskálázás}\label{sec:atskalazas}
 
@@ -80,10 +77,9 @@ minden transzport jellemzőit a saját mediánjával és szórásával, címkék
 65\%-ra javul, a Snowflake-nél pedig ennél jóval kisebb javulás látható
 (31\%-ról 49\%-ra).
 
-Az obfs4 obfuszkációja szisztematikus, átskálázás nélkül azonban ez a
-transzport messzebb esik a baseline-tól, mint a Snowflake. A szisztematikusság
-miatt az átskálázás az obfuszkáció hatásának nagy részét eltünteti, a
-Snowflake esetén viszont nem tudja kiszűrni a transzport által behozott zajt.
+Átskálázás nélkül az obfs4 messzebb esik a baseline-tól, mint a Snowflake,
+eltérése azonban szisztematikus, ezért az átskálázás nagy részét eltünteti. A
+Snowflake véletlenszerű zaját az átskálázás nem tudja kiszűrni.
 
 Ezért volt elég az R1-ben oldalanként egyetlen obfs4-forgalom is ahhoz, hogy a
 pontosság körülbelül 40\%-ról 80\%-ra emelkedjen: a szisztematikus kitöltés

@@ -144,16 +144,16 @@ tesztoldalak különböznek, így a tesztben nem szerepelhet olyan oldal, amelye
 a modell a tanítás során már látott.
 
 A legjobb küszöböt a teszthalmazon választom, ami optimista becslést ad.
-Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így egyetlen hamis
-pozitív is már kb. 1\%-os FPR-t jelent, és ennél kisebb FPR nem mérhető; a
+Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így már egy hamis
+pozitív is kb. 1\%-os FPR-t jelent, és ennél kisebb FPR nem mérhető; a
 baseline-on ezért a tesztet az s2-extra 1182 oldalával bővítettem, az obfs4 és
 a Snowflake precizitása viszont széles tartományban marad. A három seed hamis
 pozitívjait összegzem, és 95\%-os Clopper--Pearson
-tartományt~\cite{clopper1934} adok. Így egyetlen, háromszor annyi mintán
-alapuló tartományt kapok, ami megbízhatóbb, mint három, egyenként kevés
-mintából számolt becslés átlaga és szórása. Volt olyan eset, ahol egyetlen
-hamis pozitív sem volt, ez azonban nem jelent 100\%-os precizitást, mert véges
-mintából nem mondható ki, hogy a hamis pozitívok aránya valóban 0; ehhez
-gyakorlatilag végtelen mintára lett volna szükség. 288 forgalomból 0 hamis
-pozitív csak annyit mond, hogy az FPR 95\%-os megbízhatósággal legfeljebb kb.
-1,3\%, azt nem, hogy 0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.
+tartományt~\cite{clopper1934} adok. Így egy, háromszor annyi mintán alapuló
+tartományt kapok, ami megbízhatóbb, mint három, egyenként kevés mintából
+számolt becslés átlaga és szórása. Volt olyan eset, amikor nem volt hamis
+pozitív, ez azonban nem jelent 100\%-os precizitást, mert véges mintából nem
+mondható ki, hogy a hamis pozitívok aránya valóban 0; ehhez gyakorlatilag
+végtelen mintára lett volna szükség. 288 forgalomból 0 hamis pozitív csak
+annyit mond, hogy az FPR 95\%-os megbízhatósággal legfeljebb kb. 1,3\%, azt
+nem, hogy 0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.

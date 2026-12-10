@@ -52,19 +52,17 @@ tb-main eredményei a~\ref{tab:fo-eredmenyek}.~táblázatban mellettük láthat�
 
 \section{Zárt világ transzportonként}\label{sec:zart}
 Ha ugyanazon a transzporton tanítok és tesztelek, zárt világban mindhárom
-transzport pontossága 90\% fölötti (\ref{tab:fo-eredmenyek}.~táblázat). Ha
-tehát a támadó nemcsak a baseline Tor-forgalomra, hanem az obfuszkációs
-eszközökre is felkészül egy-egy külön modell tanításával, akkor élesben is jól
-fel fogja ismerni a weboldalakat. Egy obfs4-forgalmon tanító támadó például
-nagyon sikeresen ismeri fel az áldozat obfs4-forgalmát; az obfs4 ellene nem
-nyújt érdemi védelmet.
+transzport pontossága 90\% fölötti (\ref{tab:fo-eredmenyek}.~táblázat). Egy
+támadó, aki a baseline mellett az obfuszkált transzportokra is külön modellt
+tanít, élesben is jól felismeri a weboldalakat: az obfs4-forgalmon tanított
+modell például az S2-n az áldozat obfs4-forgalmát 96,7\%-os pontossággal
+azonosítja, így ellene az obfs4 nem véd.
 
-Zárt világban az S2-n a Snowflake a leggyengébb, 92\%-kal, vagyis a három
-közül ez nyújtja a legtöbb védelmet a támadó ellen, bár ilyen pontosság
-mellett ez a védelem sem számottevő. Ennek valószínű oka, hogy a Snowflake
-forgalma zajosabb: ugyanannak az oldalnak a látogatásai is jobban szórnak,
-ezért a modellnek nehezebb egy oldal jellegzetes mintázatát megtanulnia
-(\ref{chap:elemzes}.~fejezet).
+Zárt világban az S2-n a Snowflake a leggyengébb, 92\%-kal, a három közül tehát
+ez véd a legjobban, bár ilyen pontosság mellett ez sem számottevő védelem.
+Ennek valószínű oka, hogy a Snowflake forgalma zajosabb: ugyanannak az
+oldalnak a látogatásai is jobban szórnak, ezért a modellnek nehezebb egy oldal
+jellegzetes mintázatát megtanulnia (\ref{chap:elemzes}.~fejezet).
 
 \section{Transzportok közötti átvitel}\label{sec:atvitel}
 
@@ -78,16 +76,16 @@ Az átvitelnél a tanítást és a tesztet különböző transzporton végzem
 39,2\%-os, Snowflake-en tesztelve 42,4\%-os pontosságot ér el. Az obfs4-en
 tanított modell baseline-on 47,4\%-ot, Snowflake-en 51,0\%-ot ér el, a
 Snowflake-en tanított modell pedig baseline-on 71,4\%-ot, obfs4-en 41,8\%-ot.
-A számokból tisztán látszik, hogy a Snowflake-ről a baseline-ra való átvitel
-működik messze a legjobban, a baseline-ról az obfs4-re való pedig a
-legrosszabbul. Ha a támadónak csak egy transzporton való tanításra van
-erőforrása, a számok alapján a Snowflake éri meg a legjobban, az obfs4 a
-második, a baseline-on tanított modell pedig a leggyengébb eredményt éri el.
+A Snowflake-ről a baseline-ra való átvitel működik messze a legjobban, a
+baseline-ról az obfs4-re való a legrosszabbul. Ha a támadónak csak egy
+transzporton való tanításra van erőforrása, a számok alapján a Snowflake éri
+meg a legjobban, az obfs4 a második, a baseline-on tanított modell pedig a
+leggyengébb.
 
-Az összehasonlításból egyértelműen látszik, hogy az obfs4 kilóg a többi közül:
-bármelyik másik transzporton tanított modell obfs4-en tesztelve csak kb.
-40\%-ot, legfeljebb 42\%-ot ér el, míg a többi irányban a pontosság jóval
-magasabb is lehet.
+Ha az obfs4 a teszttranszport, bármelyik másik transzporton tanított modell
+csak 39--42\%-ot ér el, a többi irányban viszont a pontosság 42 és 71\% között
+van. Az obfs4 tehát kilóg a többi közül, ennek okát a~\ref{sec:obfs4}.~szakasz
+elemzi.
 
 \section{Leave-one-out és vegyes tanítás}\label{sec:pooled}
 Leave-one-out esetben, vagyis ha két transzporton tanítok, és a kihagyott
@@ -100,10 +98,10 @@ kihagyni. A tb-mainen a baseline és a Snowflake kihagyása egyformán kb.
 
 Ha mindhárom transzporton együtt tanítok, ugyanúgy 90\% fölötti értékeket érek
 el, mint a külön tanított modellekkel (97,2 / 98,5 / 94,0\% a 97,7 / 96,7 /
-92,0\%-kal szemben), vagyis az együttes tanítás nem kerül semmibe. Egy
-felkészült támadó ellen tehát a transzport nem nyújt érdemi védelmet. Az
-együttes tanításban is a Snowflake érte el a legkisebb pontosságot, vagyis a
-három közül kissé ez a legellenállóbb.
+92,0\%-kal szemben), vagyis az együttes tanítás nem kerül semmibe. A
+felkészült támadó ellen így a transzport érdemben nem véd. Az együttes
+tanításban is a Snowflake érte el a legkisebb pontosságot, a három közül kissé
+ez a legellenállóbb.
 
 \section{Mennyi célforgalom kell? (R1)}\label{sec:r1}
 
@@ -131,29 +129,28 @@ három közül kissé ez a legellenállóbb.
   \end{tabular}
 \end{table}
 Ha a baseline-forgalom mellé oldalanként különböző számú obfs4-forgalmat is
-adok a modellnek, az drasztikusan növeli a hatékonyságát (\ref{fig:r1}.~ábra,
+adok a modellnek, a pontossága meredeken nő (\ref{fig:r1}.~ábra,
 \ref{tab:r1}.~táblázat): 0 obfs4-forgalommal 39,2\%, oldalanként 10-zel már
-93,8\% a pontosság. A Snowflake-nél ugyanez a módszer szintén nagy növekedést
-hoz, azonban oldalanként 10 Snowflake-forgalommal még mindig csak 72,1\%, és
-az összessel is csak 92,9\% a pontosság, vagyis a Snowflake-re nehezebb
-felkészülni. Ennek oka, ahogy a~\ref{chap:elemzes}.~fejezetben látható lesz,
-hogy az obfs4 eltérése szisztematikus, a Snowflake-é viszont zaj, amelyet
-néhány minta nem tud kiszűrni.
+93,8\%. A Snowflake-nél is nő a pontosság, de lassabban: oldalanként 10
+Snowflake-forgalommal még mindig csak 72,1\%, és az összessel is csak 92,9\%,
+vagyis a Snowflake-re nehezebb felkészülni. Ennek oka, ahogy
+a~\ref{chap:elemzes}.~fejezetben látható lesz, hogy az obfs4 eltérése
+szisztematikus, a Snowflake-é viszont zaj, amelyet néhány minta nem tud
+kiszűrni.
 % A 6. fejezeti diktálásod alapján (ott mondtad el így).
 
 \section{Háttérfül}\label{sec:hatterful}
 A háttérfüles teszten a tiszta modell mindössze 16,0\%-ot ér el, ami jól
 mutatja, mennyire rontja a felismerést egy másik weboldal párhuzamos
 TCP-forgalma. A háttérfület is látott modell is csak 19,8\%-ot ér el; a
-tb-mainen ugyanez 19,0, illetve 28,2\%. A háttérfüles tanítás tehát keveset
-segít: az S2-n kb. 4, a tb-mainen kb. 9 százalékpontot. A két oldal forgalma
-ugyanis szinte teljesen átfed, mert a háttéroldal csak 0,5--3 másodperccel a
-cél előtt indul.
+tb-mainen ugyanez 19,0, illetve 28,2\%. A háttérfüles tanítás keveset segít:
+az S2-n kb. 4, a tb-mainen kb. 9 százalékpontot. A két oldal forgalma ugyanis
+szinte teljesen átfed, mert a háttéroldal csak 0,5--3 másodperccel a cél előtt
+indul.
 
-A háttérfül nagyon megnehezíti a támadó dolgát, de az én kísérletemet is
-megnehezítette, mert ilyen erős átfedésnél a két oldal forgalmát nem lehet
-egyszerűen szétválasztani. A sikerhez a támadónak először jobban szét kellene
-választania a forgalmat, és csak utána osztályoznia.
+Ez a beállítás a támadóra nézve szigorú: ilyen erős átfedésnél a két oldal
+forgalma nem választható szét egyszerűen. A sikerhez a támadónak először szét
+kellene bontania a forgalmat, és csak utána osztályoznia.
 
 \section{Nyílt világ, halmazméret és precizitás (R2, R3)}\label{sec:nyilt}
 
@@ -235,13 +232,12 @@ nem biztos, hogy valódi. Az viszont látszik, hogy 50 megfigyelt oldalnál,
 1\%-os bázisrátánál a riasztásoknak csak mintegy harmada helyes, ami a valós
 életben csökkenti a támadás használhatóságát.
 % Claude kiegészítése: a "nagy szórás" félmondat (a szórás a mérési fájlból).
-Az eredmények szerint a nyílt világbeli pontosságok és precizitások tehát
-összességében alacsonyak. A támadást mégis használhatóbbá teszi, hogy a
-gyakorlatban gyakran kevesebb megfigyelt oldallal kell számolni, és 5 oldalnál
-a modell 91\%-os precizitást is elért. Ez összhangban van Cherubin és társai
-valódi forgalmon mért eredményével, amely szerint a támadás néhány megfigyelt
-oldalnál hatékony, nagyobb halmaznál viszont gyorsan romlik
-(\ref{sec:kapcsolodo}.~szakasz).
+A nyílt világban mért precizitás tehát nagyobb megfigyelt halmaznál alacsony.
+A támadást mégis használhatóbbá teszi, hogy a gyakorlatban gyakran kevesebb
+megfigyelt oldallal kell számolni, és 5 oldalnál a modell 91\%-os precizitást
+is elért. Ez összhangban van Cherubin és társai valódi forgalmon mért
+eredményével, amely szerint a támadás néhány megfigyelt oldalnál hatékony,
+nagyobb halmaznál viszont gyorsan romlik (\ref{sec:kapcsolodo}.~szakasz).
 
 \section{Tanulási görbe (R4)}\label{sec:r4}
 
@@ -276,17 +272,17 @@ teszthalmazon mért, átlagosan kb. 52\%-os TPR-nek. A guard cseréje és az
 eltelt idő tehát érdemben nem változtatta meg a modell viselkedését.
 
 \section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
-Az S2 és a tb-main közötti különbségekkel zárom a fejezetet. Az S2-n a
-transzporton belüli pontosság jobb, bár nem drasztikusan: 97,7\% a 94,6\%-hoz
-képest. Az átvitel viszont jól láthatóan rosszabb: a baseline--obfs4 átvitel
-például 39\% az 55\%-hoz képest, a Snowflake--baseline átvitel pedig 71\% a
-88,5\%-hoz képest. Egy lehetséges magyarázat, hogy az S2 népszerű oldalai
-jobban hasonlítanak egymásra, mint a tb-main specifikus, egyedi oldalai.
-Ilyenkor a modell finom részletek alapján különbözteti meg őket, ami azonos
-transzporton jól működik, a transzport okozta torzítás viszont éppen ezeket a
-részleteket mossa el. Ezt külön nem ellenőriztem, és az összevetésnél azért is
-vigyázni kell, mert a két gyűjtés között a kísérleti környezet is változott:
-más volt a szerver operációs rendszere és a Tor verziója is.
+Az S2-n a transzporton belüli pontosság jobb, mint a tb-mainen, bár nem
+drasztikusan: 97,7\% a 94,6\%-hoz képest. Az átvitel viszont rosszabb: a
+baseline--obfs4 átvitel például 39\% az 55\%-hoz képest, a Snowflake--baseline
+átvitel pedig 71\% a 88,5\%-hoz képest. Egy lehetséges magyarázat, hogy az S2
+népszerű oldalai jobban hasonlítanak egymásra, mint a tb-main specifikus,
+egyedi oldalai. Ilyenkor a modell finom részletek alapján különbözteti meg
+őket, ami azonos transzporton jól működik, a transzport okozta torzítás
+azonban éppen ezeket a részleteket mossa el. Ezt külön nem ellenőriztem, és az
+összevetésnél azért is vigyázni kell, mert a két gyűjtés között a kísérleti
+környezet is változott: más volt a szerver operációs rendszere és a Tor
+verziója is.
 
 \begin{figure}[ht]
   \centering

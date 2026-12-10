@@ -33,15 +33,15 @@ rendelkezésére áll; ebben a dolgozatban a Deep Fingerprinting a cellák irán
 \section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
 %% önlab
-A Tor ökoszisztémájában a forgalom elfedésére is születtek technikák, ilyen
-például az obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok a
-Tor alapvető célját, az anonim böngészést segítik: cenzúrázott országokban a
-Tor-forgalom könnyen felismerhető és blokkolható, ezért a transzportok
-elrejtik, obfuszkálják. Az obfs4 ezt véletlennek látszó bájtfolyammal éri el:
-kitölti a csomagokat, az obfs4-hidak címei pedig nem nyilvánosak. A
-Snowflake-nél a kliens egy broker segítségével kap egy önkéntes
-WebRTC-proxyt, és azon keresztül éri el a Snowflake-hidat~\cite{bocovich2024},
-így szintén segít elkerülni a cenzúrát.
+A Tor mellett a forgalom elfedésére is születtek eszközök, ilyen például az
+obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok a Tor alapvető
+célját, az anonim böngészést segítik: cenzúrázott országokban a Tor-forgalom
+könnyen felismerhető és blokkolható, ezért a transzportok elrejtik,
+obfuszkálják. Az obfs4 ezt véletlennek látszó bájtfolyammal éri el: kitölti a
+csomagokat, az obfs4-hidak címei pedig nem nyilvánosak. A Snowflake-nél a
+kliens egy broker segítségével kap egy önkéntes WebRTC-proxyt, és azon
+keresztül éri el a Snowflake-hidat~\cite{bocovich2024}, így szintén megkerüli
+a cenzúrát.
 
 A cenzúrázott hálózatok gyakran mélycsomag-vizsgálattal (deep packet
 inspection, DPI) szűrik ki a Tor-forgalmat, vagyis a forgalom jellemzőiből
@@ -127,13 +127,13 @@ Az elmúlt húsz év irodalma mellett kiemelem Bahramali és társai 2023-as
 NetCLR-cikkét~\cite{bahramali2023}. A módszer adat-augmentációval készíti fel
 a modellt olyan forgalmi helyzetekre, amelyekkel a tanítás során nem
 találkozott, és egy új környezetben, zárt világban, oldalanként mindössze 5
-címkézett példa alapján akár 80\%-os pontosságot ér el. Ez lényegében ugyanaz
-a kérdés, mint az én átviteli kérdésem: mennyire működik a támadás egy olyan
-környezetben, amelyet a támadó nem látott. Szintén 2023-ban mutatták be a
-USENIX Security konferencián Shen és társai Robust Fingerprinting
-cikkét~\cite{shen2023}, amely a védekezésekkel szemben is működő
-forgalom-reprezentációt javasol, és ezt kísérletekkel is ellenőrzi. Ez egy
-jövőbeli, védekezésre fókuszáló munka egyik alapja lehetne.
+címkézett példa alapján akár 80\%-os pontosságot ér el. Ez közel áll az én
+átviteli kérdésemhez: mennyire működik a támadás olyan környezetben, amelyet a
+támadó nem látott. Szintén 2023-ban mutatták be a USENIX Security konferencián
+Shen és társai Robust Fingerprinting cikkét~\cite{shen2023}, amely a
+védekezésekkel szemben is működő forgalom-reprezentációt javasol, és ezt
+kísérletekkel is ellenőrzi. Egy jövőbeli, védekezésre fókuszáló munka erre
+építhetne.
 
 A DF, vagyis a Deep Fingerprinting (mély ujjlenyomatozás) egy egydimenziós
 konvolúciós háló, amely a forgalom irány-sorozatán, teljesen kézi jellemzők
@@ -143,16 +143,15 @@ eredményeiből kiindulva ezért ezt a modellt választottam.
 \section{Védekezések}\label{sec:vedekezesek}
 
 A WF ellen többféle, olykor egészen ötletes védekezést javasoltak. A BuFLO
-állandó sebességű forgalmat használ~\cite{dyer2012}, fő hátránya azonban,
-hogy nagyon drága, vagyis erőforrásigényes, ezért nem éri meg használni. A
-WTF-PAD adaptív kitöltést alkalmaz~\cite{juarez2016}, a DF azonban
-körülbelül 90\%-os pontossággal áttöri~\cite{sirinam2018}, így érdemi
-védelmet nem nyújt. A Walkie-Talkie félduplex kommunikációval próbálja
-formázni a löketeket~\cite{wang2017}, a gyakorlatban azonban nem terjedt el.
-A FRONT a WTF-PAD-hez hasonlóan kitöltést használ, de véletlenszerűen és a
-forgalom elején~\cite{gong2020}. Az obfs4 ezzel szemben nem a
-weboldal-ujjlenyomatozás, hanem a cenzúra ellen véd: a Tor-forgalmat a
-cenzor elől próbálja elrejteni, nem a támadó modellje elől.
+állandó sebességű forgalmat használ~\cite{dyer2012}, fő hátránya azonban, hogy
+nagyon drága, vagyis erőforrásigényes, ezért nem éri meg használni. A WTF-PAD
+adaptív kitöltést alkalmaz~\cite{juarez2016}, a DF azonban körülbelül 90\%-os
+pontossággal áttöri~\cite{sirinam2018}, így érdemben nem véd. A Walkie-Talkie
+félduplex kommunikációval próbálja formázni a löketeket~\cite{wang2017}, a
+gyakorlatban azonban nem terjedt el. A FRONT a WTF-PAD-hez hasonlóan kitöltést
+használ, de véletlenszerűen és a forgalom elején~\cite{gong2020}. Az obfs4
+ezekkel szemben nem a weboldal-ujjlenyomatozás, hanem a cenzúra ellen készült:
+a Tor-forgalmat a cenzor elől rejti el.
 % Claude javítása: "a Walkie-Talkie nem jött be" helyett "a gyakorlatban nem
 % terjedt el" (a DF-cikkben a DF ellen kb. 50%-ig véd).
 

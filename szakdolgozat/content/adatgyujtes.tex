@@ -91,15 +91,13 @@ A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyeze
 
 \section{Valódi Tor Browser automatizálása}\label{sec:tbselenium}
 
-A headless Chromiumról azért váltottam Tor Browserre, mert a felhasználók
-valójában ezt használják. A Tor Browsernek saját ujjlenyomat-védelmei vannak,
-eltér a HTTP-működése, és oldalanként külön áramkört használ. Mivel valószerű
-támadót és támadott felhasználót szeretnék modellezni, az áldozat oldalán is a
-Tor Browsert kell használnom, hiszen a valódi felhasználók is ezt teszik. A
-Tor Browsert headless módban, automatizáltan kell vezérelni, ezt az
-összeállításomban a tbselenium végzi. A böngésző nem a beépített Torhoz
-csatlakozik, hanem a három saját Tor-példányom közül mindig ahhoz, amelyik az
-adott látogatás transzportjához tartozik.
+A headless Chromiumról azért váltottam Tor Browserre, mert a valódi
+Tor-felhasználók ezt használják, és a forgalma több ponton eltér a
+Chromiumétól: saját ujjlenyomat-védelmei vannak, eltér a HTTP-működése, és
+oldalanként külön áramkört épít. Valószerű áldozatot ezért csak Tor Browserrel
+modellezhetek. A böngészőt headless módban a tbselenium vezérli, és nem a
+beépített Torhoz csatlakozik, hanem a három saját Tor-példányom közül mindig
+ahhoz, amelyik az adott látogatás transzportjához tartozik.
 
 \section{Az oldalhalmazok}\label{sec:oldalhalmazok}
 
@@ -131,10 +129,10 @@ sorolja fel.
 % Claude javítása: a 2226 az első, Toron át végzett betöltés eredménye, a
 % duplikátumok és az infrastruktúra-domainek kiszűrése előtt.
 
-Emellett 500 nem megfigyelt oldallal, 100 háttéroldallal és az s2-extra 1182
-oldalával dolgoztam. Ezekre azért volt szükség, mert a nyílt világot is
-szimuláltam, egyes látogatásoknál egy második böngészőfül is töltődött, és a
-precizitás méréséhez nagyobb teszthalmaz kellett.
+A megfigyelt oldalakon kívül 500 nem megfigyelt oldallal, 100 háttéroldallal
+és az s2-extra 1182 oldalával dolgoztam. Ezekre azért volt szükség, mert a
+nyílt világot is szimuláltam, egyes látogatásoknál egy második böngészőfül is
+töltődött, és a precizitás méréséhez nagyobb teszthalmaz kellett.
 
 A tb-main 50 oldalából 35-öt az önlabból vettem át, 15-öt pedig újonnan
 választottam a szakdolgozathoz. Csak körülbelül a felüket
@@ -308,15 +306,15 @@ nem kezdett új erőforrást betölteni; erre legfeljebb 15 másodpercig várok,
 utána még egy másodpercet rögzítek. Az oldal betöltésére minden karon ugyanaz
 a 120 másodperces időkorlát vonatkozik.
 
-Az obfs4-híd rögzített, a Snowflake-nél viszont az önkéntes proxy változhat,
-akár a kapcsolat közben is. A baseline-nál azért kell utólag szűrni, mert a
-guard nincs rögzítve: ha rögzítés közben megváltozik, egy az elején megadott
-szűrő a forgalom végét már nem kapná el. Ezért az obfs4-nél már a rögzítés
-elején szűrőt használok, a baseline-nál és a Snowflake-nél viszont rugalmas a
-szűrés. A pcap levágása úgy történik, hogy a rendszer fél másodpercenként
-megnézi, milyen portokat és címeket használ a Tor-folyamat, a látogatás után
-pedig minden olyan forgalmat eldob, amely nem ezekhez tartozik. A
-próbagyűjtésekben tapasztaltam, hogy a Snowflake önkéntes proxyjához tartozó
+Az obfs4-híd címe állandó, a Snowflake-nél viszont az önkéntes proxy
+változhat, akár a kapcsolat közben is. A baseline-nál azért kell utólag
+szűrni, mert a guardot nem rögzítettem: ha felvétel közben megváltozik, egy az
+elején megadott szűrő a forgalom végét már nem kapná el. Ezért az obfs4-nél
+már a rögzítés elején szűrőt használok, a baseline-nál és a Snowflake-nél
+pedig utólag szűrök. A pcap levágása úgy történik, hogy a rendszer fél
+másodpercenként megnézi, milyen portokat és címeket használ a Tor-folyamat, a
+látogatás után pedig minden olyan forgalmat eldob, amely nem ezekhez tartozik.
+A próbagyűjtésekben tapasztaltam, hogy a Snowflake önkéntes proxyjához tartozó
 UDP-port és a baseline guardja, vagyis az első ugrás, látogatás közben
 megváltozhat. Mindkettőt élőben is láttam megváltozni, ezért volt szükség
 utólagos szűrésre, és ezért egyiket sem adhattam meg előre a szűrőben.
@@ -341,17 +339,17 @@ időtúllépéses és az átirányított látogatások.
 Hibakezelésnél azt a szabályt alkalmaztam, hogy hálózati hiba esetén a
 rendszer újrapróbálkozik, a blokkolt, átirányított vagy hibás oldalaknál és az
 ellenőrző oldalaknál viszont nem, mert ezek akárhány újrapróbálkozás után is
-jellemzően ugyanazt adják. Ezek az oldal szándékos viselkedései, nem hibák, a
-hálózati hiba viszont csak anomália.
+jellemzően ugyanazt adják. Ezek az oldal szándékos viselkedései, a hálózati
+hiba viszont átmeneti.
 
 \section{A pcap-fájlok feldolgozása}\label{sec:feldolgozas}
 
 Gyűjtés után, még mielőtt a DF megkapná őket, feldolgozom a pcap-fájlokat
 (packet capture). Az \texttt{extract\_tb\_features.py} programom minden
 pcap-fájlból csomagonként kinyeri a jellemzőket, és CSV-fájlt készít belőlük,
-amelyben csak az adott csomag ideje, iránya és mérete szerepel. Ez alapvetően
-ugyanaz a kód, amelyet a tavaszi adaton, az önálló laboratóriumi kísérletem
-során használtam. A CSV-fájlokból készülnek a cellák
+amelyben csak az adott csomag ideje, iránya és mérete szerepel. A kód
+nagyrészt ugyanaz, amelyet a tavaszi adaton, az önálló laboratóriumi
+kísérletem során használtam. A CSV-fájlokból készülnek a cellák
 (\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a laptopomon
 és a Kaggle-ön, ahol a számításokat végzem, már csak a CSV-fájlok vannak meg.
 
