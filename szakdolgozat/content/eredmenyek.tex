@@ -6,15 +6,13 @@
 % figures/thesis/*.pdf). A szöveg a te diktálásodból lesz: a TODO-k helyére.
 % Minden szám három seed (42, 43, 44) átlaga ± szórása.
 
-Ez a fejezet a kísérletek eredményeit mutatja be: a zárt és a nyílt világot, a
-transzportok közötti átvitelt, vagyis azt, mely irányok működnek jól és melyek
-rosszul, valamint a leave-one-out és az együttes (pooled) tanítást. Szót ejtek
-a célforgalomról, vagyis arról, mennyibe kerül a támadónak egy új transzport,
-és a háttérfüles kísérletről, amely egyfajta valóságpróbaként azt vizsgálja,
-mi történik, ha a vizsgált oldal forgalmához más forgalom is keveredik. Végül
-a tanulási görbét, az eredmények ellenőrzését és a két oldalhalmaz közötti
-különbségeket ismertetem. A fő eredmények az S2 adathalmazon születtek; a
-tb-main eredményei a~\ref{tab:fo-eredmenyek}.~táblázatban mellettük láthatók.
+Ez a fejezet a kísérletek eredményeit mutatja be: először a zárt világot transzportonként, a
+transzportok közötti átvitelt, a leave-one-out és az együttes (pooled)
+tanítást, majd azt, mennyi célforgalom kell a támadónak egy új transzporthoz
+(R1). Ezután a háttérfüles kísérletet, a nyílt világot (R2, R3) és a tanulási
+görbét (R4) mutatom be, végül az eredmények ellenőrzését és a két oldalhalmaz
+összevetését. A szöveg az S2 eredményeire épül; a tb-main eredményei
+a~\ref{tab:fo-eredmenyek}.~táblázatban mellettük láthatók.
 
 \begin{table}[ht]
   \centering
@@ -54,9 +52,9 @@ tb-main eredményei a~\ref{tab:fo-eredmenyek}.~táblázatban mellettük láthat�
 Ha ugyanazon a transzporton tanítok és tesztelek, zárt világban mindhárom
 transzport pontossága 90\% fölötti (\ref{tab:fo-eredmenyek}.~táblázat). Egy
 támadó, aki a baseline mellett az obfuszkált transzportokra is külön modellt
-tanít, élesben is jól felismeri a weboldalakat: az obfs4-forgalmon tanított
-modell például az S2-n az áldozat obfs4-forgalmát 96,7\%-os pontossággal
-azonosítja, így ellene az obfs4 nem véd.
+tanít, mindegyiken jól felismeri a weboldalakat: az obfs4-forgalmon tanított
+modell például az S2-n az obfs4-forgalmat 96,7\%-os pontossággal azonosítja,
+így ellene az obfs4 nem véd.
 
 Zárt világban az S2-n a Snowflake a leggyengébb, 92\%-kal, a három közül tehát
 ez véd a legjobban, bár ilyen pontosság mellett ez sem számottevő védelem.
@@ -78,9 +76,9 @@ tanított modell baseline-on 47,4\%-ot, Snowflake-en 51,0\%-ot ér el, a
 Snowflake-en tanított modell pedig baseline-on 71,4\%-ot, obfs4-en 41,8\%-ot.
 A Snowflake-ről a baseline-ra való átvitel működik messze a legjobban, a
 baseline-ról az obfs4-re való a legrosszabbul. Ha a támadónak csak egy
-transzporton való tanításra van erőforrása, a számok alapján a Snowflake éri
-meg a legjobban, az obfs4 a második, a baseline-on tanított modell pedig a
-leggyengébb.
+transzporton való tanításra van erőforrása, a Snowflake éri meg a legjobban (a
+másik két transzporton átlagosan 56,6\%), az obfs4 a második (49,2\%), a
+baseline pedig a leggyengébb (40,8\%).
 
 Ha az obfs4 a teszttranszport, bármelyik másik transzporton tanított modell
 csak 39--42\%-ot ér el, a többi irányban viszont a pontosság 42 és 71\% között
@@ -98,10 +96,10 @@ kihagyni. A tb-mainen a baseline és a Snowflake kihagyása egyformán kb.
 
 Ha mindhárom transzporton együtt tanítok, ugyanúgy 90\% fölötti értékeket érek
 el, mint a külön tanított modellekkel (97,2 / 98,5 / 94,0\% a 97,7 / 96,7 /
-92,0\%-kal szemben), vagyis az együttes tanítás nem kerül semmibe. A
-felkészült támadó ellen így a transzport érdemben nem véd. Az együttes
-tanításban is a Snowflake érte el a legkisebb pontosságot, a három közül kissé
-ez a legellenállóbb.
+92,0\%-kal szemben), vagyis a közös modell semmit sem veszít a külön
+modellekhez képest. A felkészült támadó ellen így a transzport érdemben nem
+véd. Az együttes tanításban is a Snowflake érte el a legkisebb pontosságot, a
+három közül kissé ez a legellenállóbb.
 
 \section{Mennyi célforgalom kell? (R1)}\label{sec:r1}
 
@@ -128,25 +126,25 @@ ez a legellenállóbb.
     \bottomrule
   \end{tabular}
 \end{table}
-Ha a baseline-forgalom mellé oldalanként különböző számú obfs4-forgalmat is
-adok a modellnek, a pontossága meredeken nő (\ref{fig:r1}.~ábra,
-\ref{tab:r1}.~táblázat): 0 obfs4-forgalommal 39,2\%, oldalanként 10-zel már
-93,8\%. A Snowflake-nél is nő a pontosság, de lassabban: oldalanként 10
-Snowflake-forgalommal még mindig csak 72,1\%, és az összessel is csak 92,9\%,
-vagyis a Snowflake-re nehezebb felkészülni. Ennek oka, ahogy
-a~\ref{chap:elemzes}.~fejezetben látható lesz, hogy az obfs4 eltérése
-szisztematikus, a Snowflake-é viszont zaj, amelyet néhány minta nem tud
-kiszűrni.
+Ha a baseline-forgalom mellé oldalanként néhány obfs4-forgalmat is adok a
+tanításhoz, a pontosság meredeken nő (\ref{fig:r1}.~ábra,
+\ref{tab:r1}.~táblázat): célforgalom nélkül 39,2\%, oldalanként egyetlen
+obfs4-forgalommal már 79,7\%, 10-zel pedig 93,8\%. A Snowflake-nél is nő a
+pontosság, de lassabban: egy Snowflake-forgalommal 47,7\%, tízzel 72,1\%, és
+az összessel is csak 92,9\%, vagyis a Snowflake-re nehezebb felkészülni. Ennek
+oka, ahogy a~\ref{chap:elemzes}.~fejezetben látható lesz, hogy az obfs4
+eltérése szisztematikus, a Snowflake-é viszont zaj, amelyet néhány minta nem
+tud kiszűrni.
 % A 6. fejezeti diktálásod alapján (ott mondtad el így).
 
 \section{Háttérfül}\label{sec:hatterful}
-A háttérfüles teszten a tiszta modell mindössze 16,0\%-ot ér el, ami jól
-mutatja, mennyire rontja a felismerést egy másik weboldal párhuzamos
-TCP-forgalma. A háttérfület is látott modell is csak 19,8\%-ot ér el; a
-tb-mainen ugyanez 19,0, illetve 28,2\%. A háttérfüles tanítás keveset segít:
-az S2-n kb. 4, a tb-mainen kb. 9 százalékpontot. A két oldal forgalma ugyanis
-szinte teljesen átfed, mert a háttéroldal csak 0,5--3 másodperccel a cél előtt
-indul.
+A háttérfüles látogatásokat csak a baseline karon gyűjtöttem. Ezeken a tiszta
+forgalmon tanított modell mindössze 16,0\%-ot ér el, ami jól mutatja, mennyire
+rontja a felismerést egy másik weboldal párhuzamos forgalma. A háttérfüles
+forgalmat is látott modell is csak 19,8\%-ot ér el; a tb-mainen ugyanez 19,0,
+illetve 28,2\%. A háttérfüles tanítás tehát keveset segít: az S2-n kb. 4, a
+tb-mainen kb. 9 százalékpontot. A két oldal forgalma ugyanis szinte teljesen
+átfed, mert a háttéroldal csak 0,5--3 másodperccel a cél előtt indul.
 
 Ez a beállítás a támadóra nézve szigorú: ilyen erős átfedésnél a két oldal
 forgalma nem választható szét egyszerűen. A sikerhez a támadónak először szét
@@ -193,18 +191,21 @@ kellene bontania a forgalmat, és csak utána osztályoznia.
 
 % R2: k megfigyelt oldal, baseline, S2: TPR 90,0/87,8/94,5/94,3 %; precizitás
 % 1 %-nál 90,8 ± 9,7 / 53,6 ± 23,0 / 66,0 ± 25,5 / 32,6 ± 11,2 % (k = 5/10/20/50).
-Küszöb nélkül a nyílt világban az S2-n a TPR 89 és 94\%, az FPR 34 és 49\%
-között mozgott (\ref{tab:nyilt}.~táblázat). 1\%-os bázisrátánál az S2 baseline
-legjobb precizitása mindössze kb. 30\% volt (\ref{tab:precizitas}.~táblázat,
-\ref{fig:precizitas}.~ábra). Az obfs4-nél 288 nem megfigyelt forgalomból egy
-sem lett hamis pozitív, ez az alacsony nem megfigyelt forgalomszám azonban a
-tartományt nagyra, 33 és 100\% közöttire növeli.
+Küszöb nélkül a modell minden forgalmat a legvalószínűbb osztályba sorol. Így
+a nyílt világban az S2-n a TPR 89 és 94\%, az FPR viszont 34 és 49\% között
+mozgott (\ref{tab:nyilt}.~táblázat), ami mellett a támadás a gyakorlatban
+használhatatlan lenne; ezt csak a kutatás felénél vettem észre. A küszöb a
+TPR-t cseréli FPR-re, így olyan működési pontot kereshettem, amely a
+valóságban is értelmes; a legjobb pontot legalább 50\%-os TPR mellett
+kerestem.
 
-A küszöb szükségességére csak a kutatás felénél jöttem rá: küszöb nélkül
-minden forgalom a legvalószínűbb osztályba kerül, és a 34\%-os hamis pozitív
-arány mellett a támadás a gyakorlatban használhatatlan lenne. A küszöb a TPR-t
-cseréli FPR-re, így olyan működési pontot kereshettem, amely a valóságban is
-értelmes; a legjobb pontot legalább 50\%-os TPR mellett kerestem.
+1\%-os bázisrátánál az S2 baseline legjobb precizitása így is mindössze kb.
+30\% volt (\ref{tab:precizitas}.~táblázat, \ref{fig:precizitas}.~ábra). Az
+obfs4-nél 288 nem megfigyelt forgalomból egy sem lett hamis pozitív, a kevés
+nem megfigyelt forgalom miatt azonban a tartomány így is széles, 33 és 100\%
+közötti.
+
+
 
 \begin{table}[ht]
   \centering
@@ -226,11 +227,17 @@ cseréli FPR-re, így olyan működési pontot kereshettem, amely a valóságban
 66\%, 50-nél 33\% volt a precizitás. Ez a seedenkénti precizitások átlaga; az
 50 oldalas eset ugyanaz a mérés, mint a fenti, összegzett hamis pozitívokból
 számolt 30\%. A 10 és a 20 oldalas eset sorrendje fordított: a megfigyelt
-oldalak számának megduplázásakor a várt csökkenés helyett nőtt a precizitás.
-Ez az eltérés azonban a nagy szórás ($\pm$23 és $\pm$26 százalékpont) miatt
-nem biztos, hogy valódi. Az viszont látszik, hogy 50 megfigyelt oldalnál,
-1\%-os bázisrátánál a riasztásoknak csak mintegy harmada helyes, ami a valós
-életben csökkenti a támadás használhatóságát.
+oldalak számának megduplázásakor a várt csökkenés helyett nőtt a precizitás,
+ez az eltérés azonban a nagy szórás ($\pm$23 és $\pm$26 százalékpont) miatt
+nem biztos, hogy valódi.
+
+Az viszont látszik, hogy 50 megfigyelt oldalnál, 1\%-os bázisrátánál a
+riasztásoknak csak mintegy harmada helyes, ami a valós életben csökkenti a
+támadás használhatóságát. A gyakorlatban viszont a támadónak gyakran kevesebb
+oldalt kell figyelnie, és 5 oldalnál a modell 91\%-os precizitást is elért. Ez
+összhangban van Cherubin és társai valódi forgalmon mért eredményével, amely
+szerint a támadás néhány megfigyelt oldalnál hatékony, nagyobb halmaznál
+viszont gyorsan romlik (\ref{sec:kapcsolodo}.~szakasz).
 % Claude kiegészítése: a "nagy szórás" félmondat (a szórás a mérési fájlból).
 A nyílt világban mért precizitás tehát nagyobb megfigyelt halmaznál alacsony.
 A támadást mégis használhatóbbá teszi, hogy a gyakorlatban gyakran kevesebb
@@ -250,19 +257,20 @@ Azt is vizsgáltam, mennyi adatot kell a támadónak gyűjtenie ahhoz, hogy a
 modellje pontos legyen (\ref{fig:r4}.~ábra). Oldalanként 5 tanítóforgalommal
 kb. 80\%, 10-zel 91\%, 15-tel 94\%, 20-szal 95,6\%, az összessel pedig 97,7\%
 volt a pontosság. Az eredmény megfelel annak, amire számítottam: a legnagyobb
-javulást az első lépések hozzák, az 5 és 10 forgalom közötti különbség jóval
-nagyobb, mint a 10 és 20 közötti, és így tovább.
+javulást az első forgalmak hozzák, az 5 és 10 forgalom közötti különbség jóval
+nagyobb, mint a 10 és 20 közötti, vagyis kb. 15--20 forgalom után a további
+gyűjtés már keveset javít.
 % Claude javítása: a diktálásban 1, 2, 5, 10, 20, 50 állt; a mért értékek
 % 5, 10, 15, 20 és az összes.
 
 \section{Az eredmények ellenőrzése}\label{sec:ellenorzes}
 
-A kutatás során kisebb kódváltoztatásokra volt szükség. Ezekkel általában
-azért kell óvatosan bánni, mert egy kódváltoztatás is megváltoztathatja a
-modell futásának eredményeit. Az átírt nyílt világú kiértékelést ezért
-újrafuttattam, és ellenőriztem, hogy a régi futások pontosan megismétlődnek-e:
-ugyanazok az eredmények születtek, ugyanazzal a legjobb epochhal, TPR-rel és
-FPR-rel. Az s2-extra kiértékelésénél is minden futás egyezett a korábbiakkal.
+A kutatás során a kiértékelő kódon kisebb változtatásokra volt szükség, és egy
+ilyen változtatás észrevétlenül is megváltoztathatja az eredményeket. Az átírt
+nyílt világú kiértékelést ezért újrafuttattam, és ellenőriztem, hogy a régi
+futások pontosan megismétlődnek-e: ugyanazok az eredmények születtek,
+ugyanazzal a legjobb epochhal, TPR-rel és FPR-rel. Az s2-extra kiértékelésénél
+is minden futás egyezett a korábbiakkal.
 
 Az S2 október közepi gyűjtése után egy-két héttel egy 145
 kontroll-látogatásból álló csoportot is felvettem a megfigyelt oldalakon, egy
