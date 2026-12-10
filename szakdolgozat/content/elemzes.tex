@@ -53,12 +53,16 @@ megnehezíti a dolgát.
 \section{Snowflake: zaj, nem átformálás}\label{sec:snowflake}
 A Snowflake-nél ez a kitöltés nem látható: a löketekből levonható adatok,
 például a hosszuk és a kimenő arány, az obfs4-gyel ellentétben a baseline-éhoz
-hasonlók. A Snowflake datagramjai viszont nagyon kicsik, ezért gyakran 0
-cellára kerekednek, a bejövő cellák száma pedig 1,3-szorosra nő, míg az
-obfs4-nél ez az érték jóval kisebb. Ez zajnak tekinthető, de korántsem
-átformálásnak. A Snowflake--baseline átvitel a löketek hasonlósága miatt
-működik, a baseline--Snowflake átvitel viszont sokkal kevésbé, mert a modell
-ilyenkor a tiszta környezetből kerül a zajosabba, ahol jóval nagyobb a szórás.
+hasonlók. A Snowflake viszont a kerekítésen keresztül torzítja a cellaszámot.
+A kimenő datagramjai nagyon kicsik, ezért gyakran 0 cellára kerekednek és
+kiesnek, a bejövő oldalon viszont sok a kisebb datagram, amelyek felfelé
+kerekednek, így a bejövő cellák száma 1,3-szorosra nő, míg az obfs4-nél ez az
+érték alig változik. Emellett ugyanannak az oldalnak a látogatásai jobban
+szórnak, mint a baseline-on (\ref{sec:tovabbi}.~szakasz). Ez zajnak
+tekinthető, de korántsem átformálásnak. A Snowflake--baseline átvitel a
+löketek hasonlósága miatt működik, a baseline--Snowflake átvitel viszont
+sokkal kevésbé, mert a modell ilyenkor a tiszta környezetből kerül a
+zajosabba, amelynek szórását a tanítás során nem látta.
 
 \section{Durva jellemzők és átskálázás}\label{sec:atskalazas}
 
@@ -67,10 +71,12 @@ ilyenkor a tiszta környezetből kerül a zajosabba, ahol jóval nagyobb a szór
   \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_transfer.pdf}
   \caption{Átviteli pontosság: random forest 8 durva jellemzőn, nyersen és transzportonként átskálázva, a DF-fel összevetve (S2)}\label{fig:transfer-rf}
 \end{figure}
-A kísérlet során azt láttam, hogy a DF és egy 8 durva jellemzőn alapuló random
-forest~\cite{breiman2001} ugyanolyan mintát ad (\ref{fig:transfer-rf}.~ábra).
-Ha viszont minden transzport jellemzőit a saját mediánjával és szórásával,
-címkék nélkül átskálázom, a baseline--obfs4 átvitel körülbelül 15\%-ról
+A kísérlet során azt láttam, hogy egy 8 durva jellemzőn (például a be- és
+kimenő cellák száma, a löketek száma és hossza) alapuló random
+forest~\cite{breiman2001} az átvitelben ugyanolyan mintát ad, mint a DF
+(\ref{fig:transfer-rf}.~ábra): a durva jellemzők is ugyanott esnek. Ha viszont
+minden transzport jellemzőit a saját mediánjával és szórásával, címkék nélkül
+átskálázom, a random forest baseline--obfs4 átvitele körülbelül 15\%-ról
 65\%-ra javul, a Snowflake-nél pedig ennél jóval kisebb javulás látható
 (31\%-ról 49\%-ra).
 
@@ -87,15 +93,15 @@ forgalmat is látott, könnyen rátanul, és az obfs4 elfedése hatástalanná v
 \section{További megfigyelések}\label{sec:tovabbi}
 
 Volt néhány további forgalmi megfigyelésem is, amelyekre nem feltétlenül
-számítottam. Az obfs4-látogatások általában körülbelül 30\%-kal rövidebbek
-voltak, mint a baseline-látogatások, és meglepett az ACK-csomagok arányának
-a~\ref{sec:obfs4}.~szakaszban bemutatott esése is. Az, hogy a Snowflake kimenő
-datagramjainak 84\%-a kicsi, 100--256 bájtos, a Snowflake működéséből adódóan
-megmagyarázható. Arra viszont tényleg nem számítottam, hogy az oldalon belüli
-szórás 0,17 lesz a 0,10-dal szemben. A 30\%-os különbség valószínűleg abból
-adódik, hogy a saját hidam gyors első ugrás volt. Ez azonban a DF-et nem
-érinti, mert a modell nem csomagokat, hanem cellás bemenetet kap, amelyben
-nincs időzítés.
+számítottam. Az obfs4-látogatások időben körülbelül 30\%-kal rövidebbek
+voltak, mint a baseline-látogatások. Ez valószínűleg abból adódik, hogy a
+saját hidam gyors első ugrás volt; a DF-et azonban nem érinti, mert a modell
+nem csomagokat, hanem cellás bemenetet kap, amelyben nincs időzítés. Meglepett
+az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esése is.
+Az, hogy a Snowflake kimenő datagramjainak 84\%-a kicsi, 100--256 bájtos, a
+Snowflake működéséből adódóan megmagyarázható. Arra viszont tényleg nem
+számítottam, hogy az S2-n a Snowflake-látogatások hosszának oldalon belüli
+relatív szórása 0,17 lesz a baseline 0,10-ével szemben.
 
 \section{Tanulságok támadónak és védekezőnek}\label{sec:tanulsagok}
 
@@ -103,17 +109,19 @@ A kísérlet tanulsága egy támadó számára az lehet, hogy jobban megéri
 transzportonként néhány forgalommal felkészülnie, mint egyetlen transzporton
 sok forgalommal: minél változatosabb a tanító adathalmaz, annál sikeresebb
 lesz a támadás. A védekező szerepét a jövőben szeretném alaposabban
-megvizsgálni, esetleg egy további kísérlet keretében. Az eredményekből azonban
-egyértelműen levonható, hogy a védekezőnek az segít a legjobban, ha a kitöltés
-kiszámíthatatlan, és nem szisztematikus, mint az obfs4-nél, mert a
-szisztematikus kitöltést egy felkészült támadó nagyon könnyen kivédi.
+megvizsgálni, esetleg egy további kísérlet keretében. Az eredmények azonban
+arra utalnak, hogy a védekezőnek az segítene a legjobban, ha a kitöltés
+kiszámíthatatlan volna, és nem szisztematikus, mint az obfs4-nél, mert a
+szisztematikus kitöltést egy felkészült támadó nagyon könnyen kivédi. Valódi
+védekezést, például a FRONT-ot, nem mértem, így ez következtetés, nem mérési
+eredmény.
 
 \section{Az elemzés korlátja}\label{sec:elemzes-korlat}
-A kísérletnek van egy lényeges korlátja: a \texttt{tcpdump} segítségével
+Az elemzésnek van egy lényeges korlátja: a \texttt{tcpdump} segítségével
 valójában nem a Tor-cellákat látom, hanem a ténylegesen be- és kimenő
 bájtokat. Ez érvényes megközelítés, mert a támadó is ezt látja, ebben a
 visszaszámolásban azonban például az obfs4 kitöltése és a Snowflake kerekítése
-felerősödik, így valódi Tor-cellákkal kisebb lenne a különbség.
+felerősödik, így valódi Tor-cellákkal valószínűleg kisebb lenne a különbség.
 
 \section{Ugyanez a tb-main halmazon}\label{sec:elemzes-tbmain}
 
@@ -129,6 +137,6 @@ felerősödik, így valódi Tor-cellákkal kisebb lenne a különbség.
   \caption{Átviteli pontosság: random forest durva jellemzőkön, nyersen és átskálázva, a DF-fel összevetve (tb-main)}\label{fig:transfer-rf-tbmain}
 \end{figure}
 A tb-mainen is ugyanez a kép látszik. Az obfs4 itt is érzékenyen reagált az
-átskálázásra: a baseline--obfs4 átvitel 18\%-ról 66\%-ra nőtt. Megfigyelhető
-az is, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros, a bejövő löketek
-hossza viszont $\times$0,67-szeres a baseline-hoz képest.
+átskálázásra: a random forest baseline--obfs4 átvitele 18\%-ról 66\%-ra nőtt.
+Megfigyelhető az is, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros, a
+bejövő löketek hossza viszont $\times$0,67-szeres a baseline-hoz képest.

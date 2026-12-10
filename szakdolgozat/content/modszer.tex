@@ -13,11 +13,12 @@ ezért cellákkal dolgoztam. Minden csomag bájtszámát elosztottam 514-gyel
 (ennyi egy Tor-cella), kerekítettem, és ahány cella jött ki, annyiszor írtam
 be a csomag irányát: $+1$-et kifelé, $-1$-et befelé. Így a tiszta ACK-csomagok
 0 cellára kerekednek, és kiesnek. A cellákban mért hossz a három transzportnál
-15\%-on belül egyezett, ami a módszer hatékonyságát mutatta, a tavaszi adaton
-pedig ez a módszer jobb eredményt is adott, mint a sima irányokkal való munka.
-Ráadásul a gép a TCP-szegmenseket is összevonja (GRO), így nemcsak a Snowflake
-és az obfs4, hanem a baseline csomagjai sem állandó méretűek: a több
-TCP-szegmensből összevont keretek akár kb. 6 kilobájtosak is lehetnek.
+15\%-on belül egyezett, vagyis a cella valóban összehasonlítható egység, a
+tavaszi adaton pedig ez a bemenet jobb eredményt is adott, mint a sima
+irány-sorozat. A csomagszámot az is torzítaná, hogy a gép a TCP-szegmenseket
+is összevonja (GRO), így nemcsak a Snowflake és az obfs4, hanem a baseline
+csomagjai sem állandó méretűek: a több TCP-szegmensből összevont keretek akár
+kb. 6 kilobájtosak is lehetnek.
 
 \section{Szekvenciahossz}\label{sec:hossz}
 
@@ -29,8 +30,9 @@ ugyanaz; az eredeti DF 5000 hosszú bemenetet használ~\cite{sirinam2018}.
 A cellás bemenetet azért választottam, mert a tavaszi adaton végzett
 összehasonlításban jobb eredményt adott a sima iránynál: baseline-on 87,7\%,
 obfs4-en 79,5\%, átvitelnél 17,6\% volt a pontossága, szemben az irány 84,5,
-73,0 és 15,2\%-ával. Ha egy támadó erre rájön, ő is a cellás bemenetet
-használná, így ennek a modellezése volt valószerűbb.
+73,0 és 15,2\%-ával. Az átviteli esés tehát a bemenet cseréjével is megmaradt,
+vagyis nem a csomagokra bontás mellékterméke. Ha egy támadó erre rájön, ő is a
+cellás bemenetet használná, így ennek a modellezése volt valószerűbb.
 
 \section{A modell és a tanítás}\label{sec:modell}
 
@@ -77,8 +79,10 @@ GPU-ján készültek, mert a DF futtatását a szerver és a laptop már nem bí
 volna: az otthoni szerverem ehhez túl lassú, a laptopon a CPU-s futások nagyon
 sokáig tartottak, és a laptopra a mindennapi tanulmányaimhoz és munkámhoz is
 szükségem volt. A Kaggle T4-en ugyanaz a kód futott, a szervernél gyorsabban,
-a laptopnál szabadabban. A tb-main CPU-n és GPU-n egyébként egy százalékponton
-belül ugyanazt az eredményt adta.
+a laptopnál szabadabban. A tb-maint korábban a laptop CPU-ján is lefuttattam:
+zárt világban és együttes tanításnál egy százalékponton belül ugyanazt kaptam,
+a többi forgatókönyvben legfeljebb kb. 4 százalékpont volt az eltérés, ami a
+seedek közötti szórással összemérhető.
 
 A zárt világban pontosságot közlök, nem macro-F1-et vagy precizitást. Ezt az
 teszi lehetővé, hogy az osztályok kiegyensúlyozottak: oldalanként mindenhol
@@ -98,11 +102,13 @@ Az R1-ben azt vizsgálom, hány célforgalom kell: a baseline mellé oldalankén
 $k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben azt, hogyan
 függ az eredmény a megfigyelt halmaz méretétől, amely 5, 10, 20 vagy 50 oldal.
 
-Az R4, vagyis a tanulási görbe azt vizsgálja, mennyi adatot kell a támadónak
-egy adott oldalról gyűjtenie, és mi az ideális erőforrás--pontosság arány,
-amellyel még hatékonyan támad, de nem pazarolja az erőforrásait. Ehhez
-oldalanként 5, 10, 15 és 20 látogatással, valamint az összes látogatással
-külön-külön mértem a pontosságot, amely egyre nőtt, de eltérő lépésekben.
+Az R3 a nyílt világú precizitást vizsgálja: a riasztások hányad része igazi
+különböző bázisráták mellett (\ref{sec:nyiltvilag}.~szakasz). Az R4, vagyis a
+tanulási görbe azt vizsgálja, mennyi adatot kell a támadónak egy adott
+oldalról gyűjtenie, és mi az ideális erőforrás--pontosság arány, amellyel még
+hatékonyan támad, de nem pazarolja az erőforrásait. Ehhez oldalanként 5, 10,
+15 és 20 látogatással, valamint az összes látogatással külön-külön mértem a
+pontosságot, amely egyre nőtt, de eltérő lépésekben.
 
 \section{Nyílt világ és precizitás}\label{sec:nyiltvilag}
 
@@ -138,14 +144,16 @@ tesztoldalak különböznek, így a tesztben nem szerepelhet olyan oldal, amelye
 a modell a tanítás során már látott.
 
 A legjobb küszöböt a teszthalmazon választom, ami optimista becslést ad.
-Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem
-látszik; a baseline-on ezt az s2-extra 1182 oldalával bővítettem, az obfs4 és
-a Snowflake precizitása ezért széles tartományban marad. A három seed hamis
+Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így egyetlen hamis
+pozitív is már kb. 1\%-os FPR-t jelent, és ennél kisebb FPR nem mérhető; a
+baseline-on ezért a tesztet az s2-extra 1182 oldalával bővítettem, az obfs4 és
+a Snowflake precizitása viszont széles tartományban marad. A három seed hamis
 pozitívjait összegzem, és 95\%-os Clopper--Pearson
-tartományt~\cite{clopper1934} adok; ez eltér attól, mintha a seedeket
-külön-külön vettem volna. Volt olyan eset, ahol egyetlen hamis pozitív sem
-volt, ez azonban nem jelent 100\%-os precizitást, mert nem volt elég minta
-annak kimondásához, hogy a hamis pozitívok aránya valóban 0; ehhez
+tartományt~\cite{clopper1934} adok. Így egyetlen, háromszor annyi mintán
+alapuló tartományt kapok, ami megbízhatóbb, mint három, egyenként kevés
+mintából számolt becslés átlaga és szórása. Volt olyan eset, ahol egyetlen
+hamis pozitív sem volt, ez azonban nem jelent 100\%-os precizitást, mert véges
+mintából nem mondható ki, hogy a hamis pozitívok aránya valóban 0; ehhez
 gyakorlatilag végtelen mintára lett volna szükség. 288 forgalomból 0 hamis
-pozitív csak annyit mond, hogy az FPR valószínűleg 1\% alatti, azt nem, hogy
-0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.
+pozitív csak annyit mond, hogy az FPR 95\%-os megbízhatósággal legfeljebb kb.
+1,3\%, azt nem, hogy 0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.

@@ -7,44 +7,51 @@
 Szakdolgozatomban a mélytanulás-alapú weboldal-ujjlenyomatozás általánosítását
 vizsgáltam a Tor-hálózaton. A három legfontosabb eredményem a következő.
 Transzporton belül mindhárom kapcsolódási módon egyaránt 92--98\%-os
-pontosságot értem el. Transzportok között ez 39--71\%-ra csökkent, és
-egyértelműen az obfs4 lógott ki: szisztematikus kitöltése feldarabolja azokat
-a baseline-forgalomra jellemző löketeket, amelyekre a modell tanult. Mivel ez
-a kitöltés viszonylag egységes, a modell pontossága már egyetlen
-obfs4-forgalom látása után 39\%-ról 80\%-ra emelkedett, az együttes tanítás
-pedig semmibe sem kerül. Az obfs4 tehát nem nyújt érdemi védelmet egy olyan
-támadóval szemben, aki felkészült a használatára.
+pontosságot értem el. Transzportok között ez a népszerű oldalak halmazán (S2)
+39--71\%-ra csökkent, és egyértelműen az obfs4 lógott ki: szisztematikus
+kitöltése feldarabolja azokat a baseline-forgalomra jellemző löketeket,
+amelyekre a modell tanult. Mivel ez a kitöltés viszonylag egységes, a modell
+pontossága már oldalanként egyetlen obfs4-forgalom látása után 39\%-ról
+80\%-ra emelkedett, az együttes tanítás pedig semmibe sem kerül. Az obfs4
+tehát nem nyújt érdemi védelmet egy olyan támadóval szemben, aki felkészült a
+használatára; erre nem is tervezték, hiszen a cenzúra ellen véd.
 
 Nyílt világban, 1\%-os bázisrátánál a riasztásoknak csak kb. harmada igazi,
-vagyis a modell nyílt világ esetén elég gyenge. A háttérfüles kísérletekben,
+vagyis a modell nyílt világ esetén 50 megfigyelt oldallal elég gyenge; 5
+oldallal viszont 91\%-os precizitást is elért. A háttérfüles kísérletekben,
 ahol a fő böngészőfül mellett a háttérben egy másik, 0,5--3 másodperccel
-korábban induló oldal is töltődött, a pontosság 16--20\%-ra romlik. Ez is azt
-mutatja, hogy amikor kilépek a kísérleti környezetből, a sterilitás hiánya a
-pontosság drasztikus csökkenésével jár.
+korábban induló oldal is töltődött, a pontosság az S2-n 16--20\%-ra, a
+tb-mainen 19--28\%-ra romlik. Ez is azt mutatja, hogy amikor kilépek a
+kísérleti környezetből, a sterilitás hiánya a pontosság drasztikus
+csökkenésével jár.
 
 Rájöttem, hogy bár a félév eleji koncepcióhoz és különösen az önlabhoz képest
 sokat javítottam a kísérleten, még mindig lenne hova fejlődnie; ezeket a
 fejlesztéseket azonban a számomra elérhető erőforrások, vagyis az idő és a
 számítási kapacitás szűkössége miatt nem tudtam véghez vinni. Összegzésképpen
 a pluggable transportok, amelyek főleg a cenzúrázott országokból, régiókból és
-hálózatokból csatlakozó felhasználókat segítik, nem jelentenek teljes
-megoldást a Tor-forgalom jellemzőinek felismerése és kiszűrése ellen.
+hálózatokból csatlakozó felhasználókat segítik, a Tor-forgalmat elrejthetik a
+cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek: egy
+felkészült támadó a transzporton keresztül is felismeri a meglátogatott
+oldalt.
 
 Végső soron az eredmények egy cenzúrázott hálózatról csatlakozó valódi
-Tor-felhasználó számára azt jelentik, hogy egy támadó sajnos jól fel tud
-készülni a transzportokból és a weboldalakból egyaránt. Ha viszont a
-felhasználó egyszerre több fület futtat, az könnyen megzavarhatja a támadó
-modelljét.
+Tor-felhasználó számára azt jelentik, hogy egy támadó sajnos a transzportokra
+is jól fel tud készülni, ha mindegyikből gyűjt néhány tanítóforgalmat. Ha
+viszont a felhasználó egyszerre több fület futtat, az könnyen megzavarhatja a
+támadó modelljét.
 
 \section{Korlátok}
 
 A munkának több korlátja is van. Három seeddel és rögzített időrendi vágással
 dolgoztam. Egyetlen obfs4-hidat használtam, ami azért lényeges, mert az obfs4
 obfuszkációja a hídtól függ: a kitöltés méretét és módját a híd határozza meg.
-Az S2 és a tb-main oldalhalmaz gyűjtése között a környezet is változott, így a
-kettő közvetlen összehasonlítása nem teljesen korrekt. Az R3 küszöbét a
+Az S2 és a tb-main gyűjtése között a környezet is változott, így a kettő
+közvetlen összehasonlítása nem teljesen korrekt. Az R3 küszöbét a
 teszthalmazon választottam, nem egy külön validációs halmazon, ezért az
-eredmény optimista.
+eredmény optimista. Az obfs4 és a Snowflake nyílt világához csak kb. 96 nem
+megfigyelt tesztforgalom tartozott, így ezek precizitása csak széles
+tartománnyal adható meg.
 
 A gyűjtés rövid volt: 4--5 nap alatt elkészült az egész, bár ezt egy hosszabb
 előkészítő, ötletelő és próbálkozó időszak előzte meg. Headless böngészővel
@@ -55,13 +62,15 @@ a vizsgálatuk nem fért volna bele egy szakdolgozat keretei közé. Végül a
 cellákat bájtokból számolom vissza, a valódi Tor-cellákat nem látom; ez
 azonban a támadó szemszöge, így valószerű megoldás.
 
-Ami az eredmények általánosíthatóságát illeti: az oldalakat nem kézzel
-választottam, hanem egy meglévő lista alapján, ezért úgy gondolom, hogy az
-eredmények más népszerű oldalakra is érvényesek. A híd és az időszak esetében
-óvatosabb vagyok, hiszen az obfs4 kitöltése hídonként más, és csak egyetlen
-híddal, négy nap alatt mértem. Annyi biztos, hogy egy-két hét elteltével, egy
-másik guardon keresztül a modell ugyanúgy viselkedett
-(\ref{sec:ellenorzes}.~szakasz).
+Ami az eredmények általánosíthatóságát illeti: az S2 oldalait egy meglévő
+listából, a Tranco-listából, előre rögzített szűrési szabályokkal
+választottam, ezért úgy gondolom, hogy az ott kapott eredmények más népszerű
+oldalakra is érvényesek. A tb-main oldalait viszont kézzel válogattam, így az
+ottani számok inkább az adott oldalakra jellemzők. A híd és az időszak
+esetében óvatosabb vagyok, hiszen az obfs4 kitöltése hídonként más, és csak
+egyetlen híddal, néhány nap alatt mértem. Annyit tudok, hogy egy-két hét
+elteltével, egy másik guardon keresztül a modell a kontroll-látogatásokon
+ugyanúgy viselkedett (\ref{sec:ellenorzes}.~szakasz).
 % Claude javítása: a diktálásban az állt, hogy az eredmények más hidakra és
 % időszakokra is általánosíthatók, mert a hídban nem volt semmi specifikus;
 % ez ellentmond a fenti korlátnak (a kitöltés hídfüggő), ezért óvatosabban.
@@ -78,9 +87,10 @@ okozták, amelyek nem állították le és nem is hátráltatták a kísérletet
 logikai bukfencként a kutatás minőségét rontották.
 
 Ha most kezdeném, az adathalmaz csak az S2-ből állna, és az s2-extrára sem
-lenne szükség, mert az S2 összeállítására a transzportokon jobban
-odafigyelnék, és külön időt szánnék rá. Az így megtakarított időben a félév
-tanulságai alapján egy védekező stratégiát próbálnék kialakítani.
+lenne szükség, mert az S2 tervezésekor eleve annyi nem megfigyelt oldalt
+vennék fel mindhárom transzporton, amennyi a precizitás méréséhez kell. Az így
+megtakarított időben a félév tanulságai alapján egy védekező stratégiát
+próbálnék kialakítani.
 
 Szakmailag főleg azt tanultam meg, mennyire nehéz olyan kutatást vagy
 kísérletet véghez vinni, amely a valós környezetet modellezi, és a lehető

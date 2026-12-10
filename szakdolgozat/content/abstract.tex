@@ -24,18 +24,18 @@ kevésbé ismert, mennyire működnek, ha a forgalom álcázott kapcsolaton,
 pluggable transporton (obfs4 híd vagy Snowflake) keresztül jut be a Tor-hálózatba. A dolgozatban a közvetlen Tor-forgalom mellett ezt a két módot
 vizsgáltam, valódi Tor Browserrel gyűjtött saját adathalmazokon.
 
-Transzporton belül mindhárom kapcsolódási módon konzisztensen 92--98\%-os
-pontosságot értem el. Transzportok között ez 39--71\%-ra csökkent, és
-egyértelműen az obfs4 lógott ki, amelynek szisztematikus kitöltése
+Transzporton belül mindhárom kapcsolódási módon 92--98\%-os pontosságot értem
+el. Transzportok között ez a népszerű oldalak halmazán 39--71\%-ra csökkent,
+és egyértelműen az obfs4 lógott ki, amelynek szisztematikus kitöltése
 feldarabolja a baseline-forgalomra jellemző löketeket, amelyekre a modell
-tanult. Mivel ez a kitöltés viszonylag egységes, már egyetlen obfs4-forgalom
-látása után 39\%-ról 80\%-ra emelkedett a modell pontossága, az együttes
-tanítás pedig semmibe sem kerül. Nyílt világban 1\%-os bázisrátánál a
-riasztásoknak csak kb. harmada igazi, a háttérfüles kísérletekben pedig a
-pontosság 16--20\%-ra esik. Összegzésképpen a pluggable transportok, amelyek
-főleg a cenzúrázott országokból és hálózatokból csatlakozó felhasználók
-segítségére vannak, nem jelentenek teljes megoldást a Tor-forgalom
-jellemzőinek felismerése ellen.
+tanult. Mivel ez a kitöltés viszonylag egységes, oldalanként már egyetlen
+obfs4-forgalom látása után 39\%-ról 80\%-ra emelkedett a modell pontossága, az
+együttes tanítás pedig semmibe sem kerül. Nyílt világban 1\%-os bázisrátánál
+50 megfigyelt oldallal a riasztásoknak csak kb. harmada igazi, a háttérfüles
+kísérletekben pedig a pontosság 16--20\%-ra esik. Összegzésképpen a pluggable
+transportok, amelyek főleg a cenzúrázott országokból és hálózatokból
+csatlakozó felhasználók segítségére vannak, a Tor-forgalmat elrejthetik a
+cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek.
 
 
 \vfill
@@ -63,17 +63,17 @@ connection, a pluggable transport (an obfs4 bridge or Snowflake). In this
 thesis I examined these two modes alongside direct Tor traffic, on my own
 datasets collected with the real Tor Browser.
 
-Within a transport I consistently reached 92--98\% accuracy on all three
-connection modes. Across transports this dropped to 39--71\%, and obfs4
-clearly stood out: its systematic padding breaks up the bursts of baseline
-traffic that the model learned. Because this padding is fairly uniform, a
-single obfs4 trace per site raised the model's accuracy from 39\% to 80\%, and
-training on all transports together costs nothing. In the open world, at a
-1\% base rate, only about a third of the alarms are real, and in the
-background-tab experiments accuracy falls to 16--20\%. In conclusion,
-pluggable transports, which mainly help users connecting from censored
-countries and networks, are not a complete solution against recognising the
-characteristics of Tor traffic.
+Within a transport I reached 92--98\% accuracy on all three connection modes.
+Across transports this dropped to 39--71\% on the set of popular sites, and
+obfs4 clearly stood out: its systematic padding breaks up the bursts of
+baseline traffic that the model learned. Because this padding is fairly
+uniform, a single obfs4 trace per site raised the model's accuracy from 39\%
+to 80\%, and training on all transports together costs nothing. In the open
+world, at a 1\% base rate and with 50 monitored sites, only about a third of
+the alarms are real, and in the background-tab experiments accuracy falls to
+16--20\%. In conclusion, pluggable transports, which mainly help users
+connecting from censored countries and networks, may hide Tor traffic from the
+censor, but they do not protect against website fingerprinting.
 
 
 \vfill

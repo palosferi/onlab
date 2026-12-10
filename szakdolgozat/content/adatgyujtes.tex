@@ -146,13 +146,14 @@ választottam kifejezetten a célzott modellhez.
 % előfordulásnál zárójelben az angol).
 
 Ha a három transzportot egymás után, transzportonként külön gyűjtöttem volna,
-akkor a weboldalak időbeli változása zajként került volna az adatba. Ez
-azonban nem csupán zaj, hanem keveredés. Ha például az A napon vettem volna
-fel az összes obfs4-látogatást, a B napon pedig az összes baseline-t, és
-véletlenül úgy alakult volna, hogy az obfs4-en általában jóval rosszabb a
-pontosság, akkor nem tudnám eldönteni, hogy ez az adott napnak vagy magának a
-transzportnak köszönhető. Az összefésüléssel a weboldalak, a környezet és a
-Tor Browser időbeli változásának hatását akartam a lehető legjobban kizárni.
+akkor a weboldalak időbeli változása is bekerült volna az adatba. Ez azonban
+nem véletlen zaj lenne, hanem torzítás, mert az időbeli változás hatása
+összemosódna a transzport hatásával. Ha például az A napon vettem volna fel az
+összes obfs4-látogatást, a B napon pedig az összes baseline-t, és úgy alakult
+volna, hogy az obfs4-en általában jóval rosszabb a pontosság, akkor nem tudnám
+eldönteni, hogy ez az adott napnak vagy magának a transzportnak köszönhető. Az
+összefésüléssel a weboldalak, a környezet és a Tor Browser időbeli
+változásának hatását akartam a lehető legjobban kizárni.
 
 Ezért a gyűjtést 40 batchre osztottam (\ref{fig:osszefesules}.~ábra). Egy slot
 egy megfigyelt oldal három látogatásából áll, amelyeket a három kar
@@ -363,10 +364,13 @@ módon megszűrtem, és próbagyűjtést is végeztem. A darabszámokat
 a~\ref{tab:adathalmaz}.~táblázat mutatja.
 
 Egy oldal csak akkor marad az oldalhalmazban, ha minden karon legalább 30
-sikeres látogatása van. Ha ezek a számok jóval kisebbek és oldalanként
-eltérőek lennének, például egy weboldalnak 40, egy másiknak csak 10 sikeres
-látogatása lenne, akkor a szórás olyan nagy lenne, hogy elvenné a kísérlet
-érvényességét.
+sikeres látogatása van. Erre két okból van szükség. Ha a látogatások száma
+oldalanként nagyon eltérne, például egy weboldalnak 40, egy másiknak csak 10
+sikeres látogatása lenne, akkor az osztályok kiegyensúlyozatlanok lennének, és
+a modell a gyakoribb oldalak felé húzna. Emellett a teszthalmazba minden oldal
+látogatásainak csak az utolsó 20\%-a kerül, így 30 látogatásnál is csak 6 jut
+a tesztre; ennél kevesebből az oldalankénti eredmény már nagyon bizonytalan
+lenne.
 
 \begin{table}[ht]
   \centering
@@ -419,10 +423,10 @@ gyűjtést, különben az obfs4-látogatások elhasználták volna a próbálkoz
 Csak a saját forgalmamat rögzítettem és elemeztem, és csak nyilvános oldalakat
 látogattam meg. Saját hidat használtam, így az nem vett el kapacitást a valódi
 felhasználóktól; a hidat a diákoknak szóló, ingyenes Microsoft
-Azure-keretemből futtattam. A pcap-fájlok és a híd címe nem nyilvánosak.
-Összesen körülbelül 8700 látogatás történt, ezeket október 13. és 17. között,
-négy nap alatt gyűjtöttem. Mindezek alapján a mérésemet etikailag
-elfogadhatónak tartom.
+Azure-keretemből futtattam. A pcap-fájlok és a híd címe nem nyilvánosak. A
+terhelés is kicsi volt: az S2 körülbelül 8700 látogatását október 13. és 17.
+között, négy nap alatt gyűjtöttem, a tb-main hasonló méretű gyűjtése pedig öt
+napig tartott. Mindezek alapján a mérésemet etikailag elfogadhatónak tartom.
 % A diktálásban "publikálok" és "PKP-ek" állt; így értettem. Opcionális: kb.
 % 8700 látogatás négy nap alatt kis terhelés a Tor-hálózatnak, a saját híd
 % pedig nem vett el kapacitást valódi felhasználóktól.
