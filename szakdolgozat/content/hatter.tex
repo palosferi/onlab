@@ -188,44 +188,40 @@ készült; kitöltése csak mellékhatásként változtatja meg a forgalom alakj
 
 %% önlab
 
-Az önálló laboratóriumban egyszerűbb eszközökkel dolgoztam, mert akkor még nem láttam,
-mekkora hatása van a kísérleti környezetnek a végeredményre, és a saját
-dolgomat is meg akartam könnyíteni. Ezért Tor Browser helyett Chromiumot
-használtam, és mivel a Snowflake akkor még ötletként sem merült fel, a
-baseline-nal és az obfs4-gyel kísérleteztem. Egy Random
-Forest~\cite{breiman2001} és egy Triplet MLP + KNN modellt hasonlítottam
-össze. A szakdolgozat elején a DF-et az eredeti, irányalapú bemenetével
-ugyanezen a tavaszi adaton futtattam: a pontosság baseline-on 84,5\%, obfs4-en
-73,0\%, átvitelnél pedig 15,2\% volt (\ref{sec:hossz}.~szakasz). A Random
-Forestet a szakdolgozatban támadóként nem használom, mert a DF erősebb és a
-mai támadókat jobban képviseli, így a kísérlet életszerűségéhez nem tenne
-hozzá; a \ref{chap:elemzes}.~fejezetben csak elemzőeszközként szerepel.
+A WF-kísérleteket sok kritika érte amiatt, hogy a laboratóriumi körülmények
+eltérnek a valós használattól, a valós környezetben való mérés viszont nehéz és
+költséges, így nem világos, mennyire torzítja ez az eredményeket. Juarez és
+társai 2014-es kritikai tanulmánya~\cite{juarez2014} több ilyen eltérést is
+megvizsgált, köztük az egyszerre nyitott több fület, amellyel én is
+foglalkoztam (a dolgozatban háttérfül néven), és az időbeli romlást, vagyis a
+driftet. Cherubin és társai 2022-ben, a USENIX Security Symposiumon bemutatott
+tanulmánya~\cite{cherubin2022} valódi Tor-forgalmon, egy exit csomóponton
+gyűjtött adatokon értékelte a támadásokat. Azt találták, hogy a támadás csak
+kevés megfigyelt oldalnál hatékony: 5 népszerű oldalnál 95\% fölötti, de már
+25 oldalnál 80\% alatti pontosságot mértek, ezért szerintük a valóságban egy
+kis oldalhalmaznál több megfigyelése valószínűleg nem kivitelezhető. Ezt a
+tanulmányt már az önálló laboratóriumi munkámban részletesen feldolgoztam, és
+sok tekintetben a saját kutatásom alapjául vettem.
 
-A szakdolgozatban a Tor Browseren és a Snowflake-en túl több újítást is
-bevezettem: az időbeli zaj kiszűrésére összefésült gyűjtést, a valódi
-támadási helyzet jobb közelítésére a nyílt világot és a háttérfület,
-valamint két oldalhalmazt.
+Az önálló laboratóriumban egyszerűbb mérőkörnyezettel dolgoztam, mert akkor
+még nem láttam, mekkora hatása van a környezetnek az eredményekre: Tor Browser
+helyett headless Chromiumot használtam, és csak a baseline-nal és az
+obfs4-gyel kísérleteztem, a Snowflake akkor még nem merült fel. Egy random
+forestet~\cite{breiman2001} és egy Triplet MLP + KNN modellt hasonlítottam
+össze. A szakdolgozat elején ugyanezen a tavaszi adaton a DF-et is
+lefuttattam az eredeti, irányalapú bemenetével: a pontosság baseline-on
+84,5\%, obfs4-en 73,0\%, átvitelnél pedig 15,2\% volt
+(\ref{sec:hossz}.~szakasz). A random forestet a szakdolgozatban támadóként nem
+használom, mert a DF erősebb, és a mai támadókat jobban képviseli;
+a~\ref{chap:elemzes}.~fejezetben csak elemzőeszközként szerepel.
+
+A szakdolgozatban a fenti kritikákra több változtatással válaszoltam.
+Chromium helyett valódi Tor Browsert használtam, és a két transzport mellé a
+Snowflake-et is bevontam. A transzportokat összefésülve gyűjtöttem, és az
+adatot időrendben vágtam, hogy az időbeli változás ne torzítsa az
+összehasonlítást. Két oldalhalmazzal két különböző támadót modelleztem,
+megvizsgáltam a háttérfület, a nyílt világot pedig, amennyire lehetett,
+szimuláltam, és benne a precizitást is mértem.
 % Claude javítása: a diktálásban a DF az önlab része volt; az önlab-beszámoló
 % szerint ott Random Forest és Triplet MLP + KNN volt, a DF-et szeptemberben
 % futtattad a tavaszi adaton. Ellenőrizd, így emlékszel-e.
-
-A WF-kísérleteket sok kritika érte amiatt, hogy a laboratóriumi, steril
-körülmények mennyire eltérnek a valós világ körülményeitől, amelyeket
-viszonylag nehéz és költséges tesztelni, és hogy ez mennyire torzítja az
-eredményeket. Juarez és társai 2014-es kutatásában~\cite{juarez2014} jelent
-meg például az egyszerre nyitott több fül problémája, amellyel én is
-foglalkoztam (a dolgozatban háttérfül néven); ugyanők az időbeli romlást,
-vagyis a driftet is vizsgálták. Cherubin és társai 2022-ben, a USENIX Security
-Symposiumon bemutatott tanulmánya~\cite{cherubin2022} valódi Tor-forgalmon,
-egy exit csomóponton gyűjtött adatokon értékelte a támadásokat. Azt találták,
-hogy a támadás csak kevés megfigyelt oldalnál hatékony: 5 népszerű oldalnál
-95\% fölötti, de már 25 oldalnál 80\% alatti pontosságot mértek, ezért
-szerintük a valóságban egy kis oldalhalmaznál több megfigyelése valószínűleg
-nem kivitelezhető. Ezt a tanulmányt már az önálló laboratóriumi munkámban részletesen
-feldolgoztam, és sok tekintetben a saját kutatásom alapjául vettem.
-
-Ezekre a kritikákra több módon próbáltam válaszolni: valódi Tor Browsert
-használtam, összefésült gyűjtést és időrendi vágást alkalmaztam, hogy az
-időbeli romlás ne torzítsa az eredményeket, megvizsgáltam a háttérfület, a
-nyílt világot pedig, amennyire csak tudtam, szimuláltam, és benne a
-precizitást is mértem.
