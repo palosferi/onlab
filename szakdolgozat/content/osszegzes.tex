@@ -83,13 +83,20 @@ figyelmetlenségem miatt történt, mert nem jöttem rá, hogy a híd a lejárt
 előfizetés miatt állt le. A betelt \texttt{/tmp} okát is sokáig kerestem, ami
 szintén időt vett el; miután azonban megtaláltam, nem okozott több hibát. A
 guard rögzítésével hasonló volt a helyzet: nagy bajom nem volt vele, de miatta
-is állnom kellett egy ideig. A legnagyobb problémát talán azok a hibák
-okozták, amelyek nem állították le és nem is hátráltatták a kísérletet, hanem
-logikai bukfencként a kutatás minőségét rontották.
+is állnom kellett egy ideig. A legnagyobb problémát talán azok a hibák okozták, amelyek nem állították le
+és nem is hátráltatták a kísérletet, hanem logikai bukfencként a kutatás
+minőségét rontották. Ilyen volt, hogy a nyílt világot eleinte küszöb nélkül
+értékeltem (\ref{sec:nyilt}.~szakasz), vagy hogy egy nem megfigyeltnek szánt
+oldal (a github.io) valójában egy megfigyelt oldalra irányított át, így
+majdnem hamis ,,nem megfigyelt'' mintaként került a nyílt világba. Ezért a
+nem megfigyelt oldalakat végül aszerint szűrtem, hova érkezik meg a böngésző,
+nem a domainjük szerint.
 
-Ha most kezdeném, az adathalmaz csak az S2-ből állna, és az s2-extrára sem
-lenne szükség, mert az S2 tervezésekor eleve annyi nem megfigyelt oldalt
-vennék fel mindhárom transzporton, amennyi a precizitás méréséhez kell. Az így
+Ha most kezdeném, a célzott halmazt eleve csak célzott szempontok szerint,
+hírportálokból, magyar és adatvédelmi oldalakból állítanám össze, és
+mindkét halmazhoz már a tervezéskor annyi nem megfigyelt oldalt vennék fel
+mindhárom transzporton, amennyi a precizitás méréséhez kell; így az
+s2-extrára sem lenne szükség. Az így
 megtakarított időben a félév tanulságai alapján egy védekező stratégiát
 próbálnék kialakítani.
 
