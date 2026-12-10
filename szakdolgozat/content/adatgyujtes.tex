@@ -109,9 +109,10 @@ ahhoz, amelyik az adott látogatás transzportjához tartozik.
 
 Két oldalhalmazzal dolgoztam, az S2-vel és a tb-mainnel. Az S2 lefedettségi
 támadót képvisel: az internet legnépszerűbb oldalait vizsgálom, és az a cél,
-hogy minél több látogatást felismerjek. A tb-main célzott támadót modellez;
-érzékeny, részben magyar oldalakból áll, például hírportálokból és adatvédelmi
-oldalakból.
+hogy minél több látogatást felismerjek. A tb-main célzott támadót modellez; főleg olyan oldalakból áll, amelyek
+látogatása a felhasználó politikai beállítottságáról vagy adatvédelmi
+szokásairól árulkodhat, például hazai és nemzetközi hírportálokból és
+adatvédelmi oldalakból.
 
 Az S2 összeállításához a Tranco-lista~\cite{lepochat2019} első 6000
 domainjéből indultam ki. Az oldalszűrés első lépéseként minden oldalt egyszer
@@ -147,8 +148,8 @@ sosem tölt be olyan oldalt, amely a nyílt világban tesztmintaként is
 szerepel.
 
 A tb-main 50 oldalából 35-öt az önálló laboratóriumi munkámból vettem át, 15-öt pedig újonnan
-választottam a szakdolgozathoz. A tb-main tehát kézzel válogatott, vegyes halmaz. Körülbelül a fele, a
-hírportálok, a magyar és az adatvédelmi oldalak, olyan, amelynek látogatását
+választottam a szakdolgozathoz. A tb-main tehát kézzel válogatott, vegyes halmaz. Körülbelül a fele, a hazai és nemzetközi hírportálok és az adatvédelmi
+oldalak, olyan, amelynek látogatását
 egy célzott támadó valószínűleg figyelné; a többi (például webáruházak,
 videó- és fejlesztői oldalak) azért maradt benne, hogy a halmaz a tavaszi
 adattal összevethető maradjon. A célzott jelleg ezért főleg abban áll, hogy
