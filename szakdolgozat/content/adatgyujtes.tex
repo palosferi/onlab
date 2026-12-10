@@ -7,41 +7,39 @@
 % Összerakva a 12-06-i diktálásodból (docs/writing/ch3_interview.md). Olvasd
 % fel, írd át, ami nem úgy hangzik, ahogy te mondanád.
 
-A szerveren lévő Tor Browser a három transzportlehetőség közül az egyiken
-indítja el a kérést, amely a transzporttól függően UDP-n vagy TCP-n keresztül
-megy ki a hálózatra. A szerverről kilépő, az első Tor-csomópont felé tartó
-csomagokat a szerveren futó \texttt{tcpdump} rögzíti. A kérés átmegy a
-Tor-hálózaton, eléri a weboldalt, és az visszaküldi a választ.
+A szerveren lévő Tor Browser a három transzport egyikén indítja el a kérést,
+amely a transzporttól függően UDP-n vagy TCP-n megy ki a hálózatra. A
+szerverről kilépő, az első Tor-csomópont felé tartó csomagokat a szerveren
+futó \texttt{tcpdump} rögzíti. A kérés ezután áthalad a Tor-hálózaton, eléri a
+weboldalt, az pedig visszaküldi a választ.
 % A novemberi első mondatod volt ez, ott félbemaradt ("mire az visszaküldi
 % a"); így fejeztem be, írd át, ha mást akartál.
 
-Három külön Tor-példányt futtatok, és fontos, hogy ezek csak a transzportban
-térjenek el, mert a DF
-különben olyan dolgokra is rátanulna, mint például az adott Tor-verzió vagy
-más környezeti tényezők, amelyek a weboldaltól és a transzporttól teljesen
-függetlenek; ezt minél jobban el szerettem volna kerülni. A saját vezérlőport
-(control port) ahhoz kell, hogy minden látogatás után NEWNYM jelet
-küldhessek az adott példánynak.
+Három külön Tor-példányt futtatok, amelyek csak a transzportban térnek el.
+Erre azért van szükség, mert a DF különben olyan tényezőkre is rátanulhatna,
+mint az adott Tor-verzió vagy más környezeti jellemzők, amelyek a weboldaltól
+és a transzporttól teljesen függetlenek; ezt szerettem volna a lehető
+legjobban elkerülni. Mindegyik példánynak saját vezérlőportja (control port)
+van, ezen keresztül küldök neki minden látogatás után NEWNYM jelet.
 % Claude javítása: a diktálásban a vezérlőport "a három közötti váltogatásra"
 % szolgált; a karok között a SOCKS-portok váltanak, a vezérlőport a NEWNYM-hez kell.
 
-Azért kellett privát obfs4-híd az önkéntes híd helyett, mert tavasszal a
-kísérlet során problémák voltak vele: volt, amikor leállt, és volt, amikor a
-Tor Project által kiosztott önkéntes hidak egyike sem működött. Ezért egy
-saját magam által futtatott, nem publikus hidat használtam, így a kísérlet
+Az önkéntes híd helyett azért használtam privát obfs4-hidat, mert tavasszal a
+kísérlet során gondok voltak vele: előfordult, hogy leállt, és az is, hogy a
+Tor Project által kiosztott önkéntes hidak közül egyik sem működött. Ezért egy
+saját magam által futtatott, nem publikus hidat állítottam be, így a kísérlet
 ezen része nem függött önkéntes hidaktól.
 
-A Snowflake-nél a hidat a Tor Project üzemelteti, ez fix, emellett van egy
-önkéntes WebRTC-proxy, amely gyakran változik, akár egy forgalomrögzítés
-közben is.
+A Snowflake-nél a hidat a Tor Project üzemelteti, ez rögzített; az önkéntes
+WebRTC-proxy viszont gyakran változik, akár egy forgalomrögzítés közben is.
 
-A baseline guard azért nincs rögzítve, mert az változhat, és ha az elején
-kiválasztott guard lenne rögzítve, az közben elveszhetne, és ezzel adat
-veszne el a forgalomrögzítésből. A gyakorlatban végül ritkán változott: az S2
-3553 baseline-látogatásából 3551-nek ugyanaz volt a guardja.
-Szeptember végén ez meg is történt: a gyűjtés során rögzített guard leírója
-megváltozott, a StrictNodes beállítás mellett a Tor ezután nem tudott
-áramkört építeni, és egy oldalszűrés adatai sajnos elvesztek.
+A baseline guardját azért nem rögzítettem, mert a guard változhat: ha az
+elején kiválasztott guardot rögzíteném, az a gyűjtés közben kieshetne, és
+ezzel adat veszne el. Szeptember végén ez meg is történt: a gyűjtés során
+rögzített guard leírója megváltozott, a StrictNodes beállítás mellett a Tor
+ezután nem tudott áramkört építeni, és egy oldalszűrés adatai sajnos
+elvesztek. A gyakorlatban a guard végül ritkán változott: az S2 3553
+baseline-látogatásából 3551-nek ugyanaz volt a guardja.
 % Claude javítása: a diktálásban fordított volt az ok-okozat.
 
 A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
@@ -93,46 +91,50 @@ A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyeze
 
 \section{Valódi Tor Browser automatizálása}\label{sec:tbselenium}
 
-A headless Chromium böngészőről azért váltottam Tor Browserre, mert valójában
-ezt használják a felhasználók. Vannak saját ujjlenyomat-védelmei, más a
-HTTP-működése, és oldalanként külön áramkört használ. Mivel valószerű támadót és támadott felhasználót akarok modellezni, fontos, hogy amikor az áldozatot modellezem, a Tor Browsert használjam, mert ők is ezt teszik.
-A Tor Browsert headless módban automatizáltan kell vezérelni; ezt az én
+A headless Chromiumról azért váltottam Tor Browserre, mert a felhasználók
+valójában ezt használják. A Tor Browsernek saját ujjlenyomat-védelmei vannak,
+eltér a HTTP-működése, és oldalanként külön áramkört használ. Mivel valószerű
+támadót és támadott felhasználót szeretnék modellezni, az áldozat oldalán is a
+Tor Browsert kell használnom, hiszen a valódi felhasználók is ezt teszik. A
+Tor Browsert headless módban, automatizáltan kell vezérelni, ezt az
 összeállításomban a tbselenium végzi. A böngésző nem a beépített Torhoz
-csatlakozik, hanem a saját Tor-példányaimhoz, amelyekből három különböző van,
-és mindig csak az adott látogatás transzportjához tartozót éri el.
+csatlakozik, hanem a három saját Tor-példányom közül mindig ahhoz, amelyik az
+adott látogatás transzportjához tartozik.
 
 \section{Az oldalhalmazok}\label{sec:oldalhalmazok}
 
-Kétféle oldalhalmazzal dolgoztam, az S2-vel és a tb-mainnel. Az S2 egy
-lefedettségi támadót képvisel: az internet legnépszerűbb oldalait vizsgálom,
-és az a cél, hogy minél több látogatást felismerjek. A tb-main egy célzott támadót modellez; érzékeny, részben magyar oldalakból áll, például
-hírportálokból, adatvédelmi oldalakból és hasonlókból.
+Két oldalhalmazzal dolgoztam, az S2-vel és a tb-mainnel. Az S2 lefedettségi
+támadót képvisel: az internet legnépszerűbb oldalait vizsgálom, és az a cél,
+hogy minél több látogatást felismerjek. A tb-main célzott támadót modellez;
+érzékeny, részben magyar oldalakból áll, például hírportálokból és adatvédelmi
+oldalakból.
 
-A Tranco-lista~\cite{lepochat2019} első 6000 domainjéből indultam ki. Az
-oldalszűrés első lépéseként minden oldalt egyszer betöltöttem a baseline
-karon: a felnőtt tartalmú és ismétlődő domainek nélkül maradt 5647 oldalból
-csak 2226 működött Toron keresztül. Ez nagyon hasznos volt, hogy kiküszöböljem
-az ilyen nagy hibaarányt a tényleges automatizált kísérlet során.
+Az S2 összeállításához a Tranco-lista~\cite{lepochat2019} első 6000
+domainjéből indultam ki. Az oldalszűrés első lépéseként minden oldalt egyszer
+betöltöttem a baseline karon: a felnőtt tartalmú és ismétlődő domainek
+kiszűrése után maradt 5647 oldalból csak 2226 működött Toron keresztül. Ez a
+lépés sokat segített abban, hogy a tényleges automatizált kísérletben ne
+legyen ilyen magas a hibaarány.
 
-A szűkítés végén 50 oldal maradt. Kivettem a duplikátumokat, megnéztem, hogy az egyes oldalak hova irányítanak át, és az
+A szűkítés végén 50 oldal maradt. Kivettem a duplikátumokat, megnéztem, hogy
+az egyes oldalak hova irányítanak át, és kihagytam az
 infrastruktúra-domaineket, például a CDN-eket, a DNS-szolgáltatásokat, a
-hirdetési és az API-oldalakat kihagytam. Voltak olyan oldalak is, amelyek a
-próbagyűjtés során csődöt mondtak; ezeket a tartalék oldalak közül cseréltem.
+hirdetési és az API-oldalakat. Néhány oldal a próbagyűjtés során csődöt
+mondott; ezeket tartalék oldalakra cseréltem.
 
 Az 50 megfigyelt oldalt azért nem egyszerűen a Tranco első 50 helyéről
-választottam, mert a lista élén számos olyan domain van, amely átirányít,
-hibát vagy ellenőrző oldalt (captchát) ad, CDN, például a Cloudflare, és
-további olyan oldalak, amelyeket senki nem nyit meg böngészőben, csak más
-oldalak töltik be őket.
-A megfigyelt halmazból kihagyott domaineket okkal
-együtt a~\ref{app:dropped}.~függelék sorolja fel.
+választottam, mert a lista élén sok olyan domain van, amely átirányít, hibát
+vagy ellenőrző oldalt (captchát) ad, CDN (például a Cloudflare), vagy amelyet
+senki nem nyit meg böngészőben, hanem csak más oldalak töltik be. A megfigyelt
+halmazból kihagyott domaineket az okokkal együtt a~\ref{app:dropped}.~függelék
+sorolja fel.
 % Claude javítása: a 2226 az első, Toron át végzett betöltés eredménye, a
 % duplikátumok és az infrastruktúra-domainek kiszűrése előtt.
 
 Emellett 500 nem megfigyelt oldallal, 100 háttéroldallal és az s2-extra 1182
 oldalával dolgoztam. Ezekre azért volt szükség, mert a nyílt világot is
-szimuláltam, volt, hogy egy második böngészőfül is töltődött, és a precizitás
-méréséhez nagyobb teszthalmazra volt szükségem.
+szimuláltam, egyes látogatásoknál egy második böngészőfül is töltődött, és a
+precizitás méréséhez nagyobb teszthalmaz kellett.
 
 A tb-main 50 oldalából 35-öt az önlabból vettem át, 15-öt pedig újonnan
 választottam a szakdolgozathoz. Csak körülbelül a felüket
@@ -144,19 +146,19 @@ választottam kifejezetten a célzott modellhez.
 % előfordulásnál zárójelben az angol).
 
 Ha a három transzportot egymás után, transzportonként külön gyűjtöttem volna,
-akkor az adatba zaj került volna a weboldalak időbeli változásának formájában.
-Ez azonban nem csupán zaj, hanem keveredés. Az összefésüléssel a weboldalak,
-a környezet és a Tor Browser időbeli változását akartam minél jobban kizárni.
-Ha például az A napon vettem volna fel az összes obfs4-látogatást, a B napon
-pedig az összes baseline-t, és teljesen véletlenül úgy alakult volna, hogy az
-obfs4-en általánosságban jóval rosszabb a pontosság, akkor nem tudnám
-eldönteni, hogy ez az adott napnak köszönhető, vagy magának a transzportnak.
+akkor a weboldalak időbeli változása zajként került volna az adatba. Ez
+azonban nem csupán zaj, hanem keveredés. Ha például az A napon vettem volna
+fel az összes obfs4-látogatást, a B napon pedig az összes baseline-t, és
+véletlenül úgy alakult volna, hogy az obfs4-en általában jóval rosszabb a
+pontosság, akkor nem tudnám eldönteni, hogy ez az adott napnak vagy magának a
+transzportnak köszönhető. Az összefésüléssel a weboldalak, a környezet és a
+Tor Browser időbeli változásának hatását akartam a lehető legjobban kizárni.
 
-Ezért a gyűjtést 40 batchre osztottam (\ref{fig:osszefesules}.~ábra). Egy slot egy adott megfigyelt oldal
-három látogatásából áll, amelyeket a három kar közvetlenül egymás után,
-véletlen sorrendben végez. Egy batch az összes megfigyelt oldal egy slotjának
-összessége, kiegészítve a nem megfigyelt és a háttérfüles látogatások egy
-részével, véletlenszerűen összekeverve.
+Ezért a gyűjtést 40 batchre osztottam (\ref{fig:osszefesules}.~ábra). Egy slot
+egy megfigyelt oldal három látogatásából áll, amelyeket a három kar
+közvetlenül egymás után, véletlen sorrendben végez. Egy batch minden
+megfigyelt oldalból egy slotot tartalmaz, kiegészítve a nem megfigyelt és a
+háttérfüles látogatások egy részével, mindezt véletlenszerűen összekeverve.
 
 \begin{figure}[ht]
   \centering
@@ -251,29 +253,28 @@ részével, véletlenszerűen összekeverve.
 
 
 Az időrendi felosztásnál minden oldal utolsó 20\%-nyi látogatása kerül a
-teszthalmazba. Ha a karok teszthalmazai más időpontokból, más napokból
-gyűjtenének forgalmat, akkor az adatban benne lenne az a hiba, hogy a
-Tor-hálózat és az adott weboldalak is változtak. Az összefésült ütemezés miatt
-a vágás mindhárom karnál ugyanabban az időpontban történik.
+teszthalmazba. Ha a karok teszthalmazai különböző időpontokból, más napokról
+származnának, akkor az adatba a Tor-hálózat és a weboldalak időközbeni
+változása is belekeveredne. Az összefésült ütemezés miatt azonban a vágás
+mindhárom karon ugyanabban az időpontban történik.
 
-Az időrendi felosztás azért fontos, mert ha véletlenszerűen osztanám fel az
-oldalak látogatásait, akkor potenciálisan lenne olyan oldal, amelynél a
-tanító- és a teszthalmaz egy-egy látogatása majdnem egyszerre készült. Ezzel a
-szabállyal a támadómodellhez igazodom: a támadó is előbb tanít, vagyis előbb
-felkészíti a modelljét, és csak utána támadja meg az áldozatot, vagyis
-tesztel.
+Azért osztom fel időrendben az adatot, mert véletlenszerű felosztásnál
+előfordulhatna, hogy egy oldal valamelyik tanító- és tesztlátogatása majdnem
+egyszerre készült. Ezzel a szabállyal a támadómodellhez is igazodom: a támadó
+is előbb tanít, vagyis felkészíti a modelljét, és csak utána támadja meg az
+áldozatot, vagyis tesztel.
 
 \section{Egy látogatás menete}\label{sec:latogatas}
 % Összerakva a saját válaszaidból (docs/writing/ch3_interview.md): csak sorrend,
 % helyesírás, ékezetek és tárgyi javítások. Olvasd fel, és írd át, ami nem úgy
 % hangzik, ahogy te mondanád. A TODO-k a hiányzó részek: ezeket te mondod el.
 
-Elindítom a Tor Browsert, amely az ütemezés által kijelölt Tor-példánynak
-(baseline, obfs4 vagy Snowflake) adja át az adatokat, és a forgalom a
-Tor-áramkörön, a Tor-hálózaton keresztül éri el a weboldalt. A forgalmat a
-szerveren futó \texttt{tcpdump} rögzíti. A sorrend kötött: először a böngésző
-indul el, csak utána a \texttt{tcpdump}, és egy másodperc múlva kezdődik az
-oldal betöltése (\ref{fig:latogatas}.~ábra).
+Először elindítom a Tor Browsert, amely az ütemezés által kijelölt
+Tor-példánynak (baseline, obfs4 vagy Snowflake) adja át a forgalmat, és a
+forgalom a Tor-áramkörön keresztül, a Tor-hálózaton át éri el a weboldalt. A
+forgalmat a szerveren futó \texttt{tcpdump} rögzíti. A sorrend kötött: előbb a
+böngésző indul el, csak utána a \texttt{tcpdump}, és egy másodperccel később
+kezdődik az oldal betöltése (\ref{fig:latogatas}.~ábra).
 
 \begin{figure}[ht]
   \centering
@@ -289,84 +290,83 @@ oldal betöltése (\ref{fig:latogatas}.~ábra).
 \end{figure}
 
 
-Ha a \texttt{tcpdump}ot előbb indítanám el, mint a Tor Browsert, akkor minden
-egyes pcap-fájl zajos lenne, mert a Tor Browser is lekér dolgokat az
-internetről, és ez összevegyülne az igazi forgalommal. Ugyanezért a rögzítés a
-böngésző bezárása előtt áll le.
-A böngészőindítás zaját azért is mindenképp ki kell szűrni, mert ha a
-pcap-fájl elejére kerül, az a DF működése miatt különösen rossz: a DF a
-forgalom elejét, az első 10\,000 cellát olvassa, a maradékot levágja. Ha ebbe
-nagy mennyiségű, a környezetből származó zaj kerül, az elrontja a modellt.
+Ha a \texttt{tcpdump}ot a Tor Browser előtt indítanám el, minden pcap-fájl
+zajos lenne, mert a Tor Browser maga is lekér dolgokat az internetről, és ez
+összekeveredne a látogatás valódi forgalmával. Ugyanezért a rögzítés a
+böngésző bezárása előtt leáll. A böngészőindítás zaját a DF működése miatt
+különösen fontos kiszűrni: a DF a forgalom elejét, az első 10\,000 cellát
+olvassa, a maradékot levágja, így ha a pcap-fájl elejére nagy mennyiségű, a
+környezetből származó zaj kerül, az elrontja a modellt.
 
-Egy fix időablak, mint például az önlabban használt 18 másodperc, azért nem
+Az önlabban használt 18 másodperceshez hasonló fix időablak azért nem
 megfelelő, mert egy gyors oldalnál az oldalbetöltés utáni forgalmat is
-elkapnám, ami zajossá teszi a mintát. Egy lassú, Snowflake-alapú betöltésnél
-pedig nem is biztos, hogy az oldal be tud tölteni az adott időablakon belül.
+elkapnám, ami zajossá teszi a mintát, egy lassú, Snowflake-en keresztüli
+betöltésnél pedig nem is biztos, hogy az oldal az időablakon belül betölt.
 Ezért csak akkor állítom le a rögzítést, amikor a böngésző már két másodperce
 nem kezdett új erőforrást betölteni; erre legfeljebb 15 másodpercig várok,
-utána még egy másodpercet rögzítek. Az oldal betöltésére minden karon
-ugyanaz, 120 másodperces időkorlát vonatkozik.
+utána még egy másodpercet rögzítek. Az oldal betöltésére minden karon ugyanaz
+a 120 másodperces időkorlát vonatkozik.
 
-Az obfs4-híd fix, míg a Snowflake-nél az önkéntes proxy változhat, akár a
-kapcsolat közben is. A baseline-nál pedig azért kell utólag szűrni, mert a
-guard nincs rögzítve, így ha a rögzítés közben változik, egy az elején megadott
-szűrő a forgalom végét már nem kapta volna el. Így fontos, hogy az obfs4-nél
-már az elején legyen szűrő, míg a baseline-nál és a Snowflake-nél rugalmas legyen a
-szűrés. A pcap levágásának módja az, hogy a rendszer fél másodpercenként
-megnézi, milyen portokat és milyen címeket használ a Tor-folyamat, és a
-látogatás után minden más forgalom, amely nem ezeket használja, eldobódik.
-A próbagyűjtésekben tapasztaltam, hogy a Snowflake önkéntes proxyjához tartozó
+Az obfs4-híd rögzített, a Snowflake-nél viszont az önkéntes proxy változhat,
+akár a kapcsolat közben is. A baseline-nál azért kell utólag szűrni, mert a
+guard nincs rögzítve: ha rögzítés közben megváltozik, egy az elején megadott
+szűrő a forgalom végét már nem kapná el. Ezért az obfs4-nél már a rögzítés
+elején szűrőt használok, a baseline-nál és a Snowflake-nél viszont rugalmas a
+szűrés. A pcap levágása úgy történik, hogy a rendszer fél másodpercenként
+megnézi, milyen portokat és címeket használ a Tor-folyamat, a látogatás után
+pedig minden olyan forgalmat eldob, amely nem ezekhez tartozik. A
+próbagyűjtésekben tapasztaltam, hogy a Snowflake önkéntes proxyjához tartozó
 UDP-port és a baseline guardja, vagyis az első ugrás, látogatás közben
-megváltozhat. Mindkettőt élőben láttam változni, ezért volt szükséges utólag
-szűrni, és ezért nem rögzíthettem egyiket sem a rögzítés előtt.
+megváltozhat. Mindkettőt élőben is láttam megváltozni, ezért volt szükség
+utólagos szűrésre, és ezért egyiket sem adhattam meg előre a szűrőben.
 % Claude javítása: a port az önkéntes proxyhoz tartozik, nem egy privát
 % Snowflake-hídhoz.
 
-Minden látogatás után \texttt{NEWNYM} jelet küldök a Tornak, mert fontos, hogy
-minden látogatás különböző áramkört használjon. Ha két egymás utáni látogatás
-ugyanazt az áramkört használná, akkor a gépi tanulási modell nem feltétlenül
-arra tanulna rá, hogyan néz ki a weboldal, hanem arra, hogyan néz ki az adott
-áramkör. A \texttt{NEWNYM} ezt úgy valósítja meg, hogy lecseréli a köztes
-(middle) és a kilépő (exit) csomópontot, a guard viszont ugyanaz marad. Ez
-fontos, mert így a támadó nézőpontja ugyanaz marad: a támadómodellemben a
-támadó a forrás és a guard között helyezkedik el.
+Minden látogatás után \texttt{NEWNYM} jelet küldök a Tornak, hogy minden
+látogatás különböző áramkört használjon. Ha két egymás utáni látogatás
+ugyanazon az áramkörön futna, a gépi tanulási modell nem feltétlenül a
+weboldal, hanem az adott áramkör jellegzetességeire tanulna rá. A
+\texttt{NEWNYM} lecseréli a köztes (middle) és a kilépő (exit) csomópontot, a
+guard viszont ugyanaz marad. Ez azért lényeges, mert így a támadó nézőpontja
+sem változik: a támadómodellemben a támadó a forrás és a guard között
+helyezkedik el.
 
-Onnan tudom, hogy egy látogatás sikerült-e, hogy van elkapott csomag, a
-böngésző ugyanazon az oldalon van, amelyet lekértem, és nem telt el a
-maximális 120 másodperc, így időtúllépés sem történt. Egy sikertelen
-látogatást ugyanúgy elmentem, de egy másik mappába. A sikertelenek közé
-tartozik a blokkolt, az időtúllépéses és az átirányított látogatás, és így
-tovább.
+Egy látogatást akkor tekintek sikeresnek, ha van elkapott csomag, a böngésző
+azon az oldalon van, amelyet lekértem, és nem telt el a maximális 120
+másodperc, vagyis nem történt időtúllépés. A sikertelen látogatásokat is
+elmentem, de külön mappába; ide tartoznak többek között a blokkolt, az
+időtúllépéses és az átirányított látogatások.
 
-A hibáknál azt a szabályt hoztam, hogy hálózati hiba esetén a rendszer
-újrapróbálkozik, a blokkolt, átirányított vagy hibás oldalaknál, illetve az
-ellenőrző oldalaknál viszont nem, mert ezek jellemzően akárhányszor próbálkozik újra a rendszer, mindig ugyanazt fogják adni. Ezek az oldal szándékos
-viselkedései, nem hibák, míg a hálózati hiba csak egy anomália.
+Hibakezelésnél azt a szabályt alkalmaztam, hogy hálózati hiba esetén a
+rendszer újrapróbálkozik, a blokkolt, átirányított vagy hibás oldalaknál és az
+ellenőrző oldalaknál viszont nem, mert ezek akárhány újrapróbálkozás után is
+jellemzően ugyanazt adják. Ezek az oldal szándékos viselkedései, nem hibák, a
+hálózati hiba viszont csak anomália.
 
 \section{A pcap-fájlok feldolgozása}\label{sec:feldolgozas}
 
-Gyűjtés után, de még mielőtt a DF megkapná, a pcap-fájlokat feldolgozom. Az
-\texttt{extract\_tb\_features.py} programom minden pcap-fájlból (packet
-capture) csomagonként kinyeri a jellemzőket, és CSV-fájlt készít belőlük,
-amelyben csak az adott csomag ideje, iránya és mérete szerepel. Ez alapvetően ugyanaz a kód, mint amelyet a tavaszi adatnál, az önálló
-laboratóriumi kísérletem során használtam. Ebből lesznek a cellák
-(\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a
-laptopomon és a Kaggle-ön, ahol a számításokat végzem, már csak a
-CSV-fájlok vannak.
+Gyűjtés után, még mielőtt a DF megkapná őket, feldolgozom a pcap-fájlokat
+(packet capture). Az \texttt{extract\_tb\_features.py} programom minden
+pcap-fájlból csomagonként kinyeri a jellemzőket, és CSV-fájlt készít belőlük,
+amelyben csak az adott csomag ideje, iránya és mérete szerepel. Ez alapvetően
+ugyanaz a kód, amelyet a tavaszi adaton, az önálló laboratóriumi kísérletem
+során használtam. A CSV-fájlokból készülnek a cellák
+(\ref{sec:cellak}.~szakasz). A pcap-fájlok a szerveren maradnak; a laptopomon
+és a Kaggle-ön, ahol a számításokat végzem, már csak a CSV-fájlok vannak meg.
 
 \section{Az összegyűjtött adathalmaz}\label{sec:adathalmaz}
 
-Az S2-t október 13. és 17. között gyűjtöttem; a végére 8385 sikeres látogatás
-jött ki, és mind az 50 megfigyelt oldal megmaradt, míg a tb-main halmazból 7
-oldal kiesett. Ez az aránybeli különbség azért van, mert az S2-nél előtte
-leszűrtem az oldalakat a fent említett módokon, és volt próbagyűjtés is. A
-darabszámokat a~\ref{tab:adathalmaz}.~táblázat mutatja.
+Az S2-t október 13. és 17. között gyűjtöttem. A végén 8385 sikeres látogatás
+lett, és mind az 50 megfigyelt oldal megmaradt, míg a tb-main halmazból 7
+oldal kiesett. A különbség oka, hogy az S2 oldalait előzetesen a fent leírt
+módon megszűrtem, és próbagyűjtést is végeztem. A darabszámokat
+a~\ref{tab:adathalmaz}.~táblázat mutatja.
 
-Egy oldal csak akkor marad bent az oldalhalmazban, ha minden karon legalább
-30 sikeres látogatása van. Ez azért fontos, mert ha ezek a számok jóval
-kisebbek és eltérőek lennének, például lenne olyan weboldal, ahol 40, és
-olyan, ahol csak 10 sikeres látogatás van, akkor olyan nagy lenne a szórás,
-hogy az elvenné a kísérlet érvényességét.
+Egy oldal csak akkor marad az oldalhalmazban, ha minden karon legalább 30
+sikeres látogatása van. Ha ezek a számok jóval kisebbek és oldalanként
+eltérőek lennének, például egy weboldalnak 40, egy másiknak csak 10 sikeres
+látogatása lenne, akkor a szórás olyan nagy lenne, hogy elvenné a kísérlet
+érvényességét.
 
 \begin{table}[ht]
   \centering
@@ -388,11 +388,11 @@ hogy az elvenné a kísérlet érvényességét.
 \section{Kiegészítő gyűjtés: s2-extra}\label{sec:s2extra}
 
 Az s2-extra gyűjtésre azért volt szükség, mert karonként csak körülbelül 100
-nem megfigyelt tesztforgalom volt, és ezt a precizitás méréséhez meg kellett
-növelni. A gyűjtés 1263 további oldalt tartalmazott (a Tranco-lista
+nem megfigyelt tesztforgalom volt, és a precizitás méréséhez ezt növelni
+kellett. A gyűjtés 1263 további oldalt tartalmazott (a Tranco-lista
 2106--5995. helyéről), csak a baseline karon; ebből 1182 látogatás volt
-sikeres. Ezeket az oldalakat kizárólag tesztre használtam, tanításra soha. Az
-obfs4 és a Snowflake nyílt világát nem bővítettem, ezért azok precizitása
+sikeres. Ezeket az oldalakat kizárólag tesztelésre használtam, tanításra soha.
+Az obfs4 és a Snowflake nyílt világát nem bővítettem, ezért azok precizitása
 széles tartományban marad. Ugyanebben a gyűjtésben készültek
 a~\ref{sec:ellenorzes}.~szakaszban bemutatott kontroll-látogatások is.
 % Claude javítása: a tipp hibásan csak az obfs4-re és a Snowflake-re mondta a
@@ -401,16 +401,15 @@ a~\ref{sec:ellenorzes}.~szakaszban bemutatott kontroll-látogatások is.
 
 \section{Üzemeltetési problémák}\label{sec:problemak}
 
-Október 14-én kétszer is nagyobb hibába futott a gyűjtés. Az egyiket egy
-általam, AI segítségével írt kód hibája okozta: betelt a \texttt{/tmp}, mivel
-a Selenium minden indításnál profilmásolatot hagyott ott, és utána nem
-törölte, amikor már nem volt rá szükség. Ezért 206 látogatást újra kellett
-rögzítenem. 
+Október 14-én kétszer is komolyabb hibába futott a gyűjtés. Az egyiket egy
+általam, AI segítségével írt kód hibája okozta: betelt a \texttt{/tmp}, mert a
+Selenium minden indításnál profilmásolatot hagyott ott, és azt később sem
+törölte. Emiatt 206 látogatást újra kellett rögzítenem.
 
-Emellett, amikor a hidam leállt, mert lejárt az egyéves Azure for Students
-előfizetésem, szüneteltetnem kellett a gyűjtést, amíg megújítottam, mert
-különben az obfs4-látogatások elhasználták volna a próbálkozásaikat, és a
-karok összefésülése is felborult volna.
+A másik hiba akkor történt, amikor a hidam leállt, mert lejárt az egyéves
+Azure for Students előfizetésem. Amíg megújítottam, szüneteltetnem kellett a
+gyűjtést, különben az obfs4-látogatások elhasználták volna a próbálkozásaikat,
+és a karok összefésülése is felborult volna.
 % Claude javítása: a diktálásban az okként az szerepelt, hogy a Tor által
 % adott többi híd is halott volt; a valódi ok a próbálkozások és az
 % összefésülés. Döntsd el azt is, benne hagyod-e az "AI segítségével" részt.
@@ -418,11 +417,12 @@ karok összefésülése is felborult volna.
 \section{Etikai szempontok}\label{sec:etika}
 
 Csak a saját forgalmamat rögzítettem és elemeztem, és csak nyilvános oldalakat
-látogattam meg. Saját hidat használtam, így az nem vett el kapacitást a valódi felhasználóktól; a
-hidat az ingyenes, diákoknak szóló Microsoft Azure-keretemből futtattam. A
-pcap-fájlok és a híd címe nem nyilvánosak. Összesen körülbelül 8700 látogatás történt, amelyet
-október 13. és 17. között, négy nap alatt gyűjtöttem. Mindezek miatt a mérésem
-elfogadható.
+látogattam meg. Saját hidat használtam, így az nem vett el kapacitást a valódi
+felhasználóktól; a hidat a diákoknak szóló, ingyenes Microsoft
+Azure-keretemből futtattam. A pcap-fájlok és a híd címe nem nyilvánosak.
+Összesen körülbelül 8700 látogatás történt, ezeket október 13. és 17. között,
+négy nap alatt gyűjtöttem. Mindezek alapján a mérésemet etikailag
+elfogadhatónak tartom.
 % A diktálásban "publikálok" és "PKP-ek" állt; így értettem. Opcionális: kb.
 % 8700 látogatás négy nap alatt kis terhelés a Tor-hálózatnak, a saját híd
 % pedig nem vett el kapacitást valódi felhasználóktól.

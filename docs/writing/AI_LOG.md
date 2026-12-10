@@ -18,6 +18,6 @@ table's rows.
 | 2026-12-07 | Literature | Claude (Claude Code) | ch. 2 (2.2, 2.4-2.6) | Interview questions on attack history, defences, censorship and realism critiques carried literature facts as tips (authors, years, results); my dictated answers followed them; BibTeX for 13 more papers |
 | 2026-12-07 | Other: code map | Claude (Claude Code) | appendix (Forráskód) | Listed the repository's key files and their roles for the source-code appendix |
 | 2026-12-07 | Other: style pass | Claude (Claude Code) | ch. 1-7 | Flagged repetitions, casual words, leftover plural forms and terminology (docs/writing/style_pass.md); applied all on my instruction |
-| 2026-12-09 – | Creating Text Blocks: style rewrite | Claude (Claude Code) | ch. 1–2 (more to follow, one commit per chapter) | Rewrote sentences for flow and readability (structure, word order, connectives, repetitions); facts, numbers and claims unchanged. Re-check the 30% estimate in the table when done |
+| 2026-12-09 – | Creating Text Blocks: style rewrite | Claude (Claude Code) | ch. 1–3 (more to follow, one commit per chapter) | Rewrote sentences for flow and readability (structure, word order, connectives, repetitions); facts, numbers and claims unchanged. Re-check the 30% estimate in the table when done |
 | | Program Code Generation | Claude (Claude Code) | whole project | Collection and evaluation code was written with Claude Code's help throughout (fill in a fair estimate) |
 | | Data Visualization | Claude (Claude Code) | figures | `src/thesis_figures.py` and the figures (check and fill in) |
