@@ -24,12 +24,12 @@ Order and state, one commit per chapter, files in `szakdolgozat/content/`:
 | # | File | State |
 |---|---|---|
 | 1 | `introduction.tex` | done, `16998ca`; **student has not yet confirmed the style**: ask first |
-| 2 | `hatter.tex` | next |
-| 3 | `adatgyujtes.tex` | |
-| 4 | `modszer.tex` | |
-| 5 | `eredmenyek.tex` | |
-| 6 | `elemzes.tex` | |
-| 7 | `osszegzes.tex` | |
+| 2 | `hatter.tex` | done, `dec8914` |
+| 3 | `adatgyujtes.tex` | done, `228fb0c` |
+| 4 | `modszer.tex` | done, `ebd7d29` |
+| 5 | `eredmenyek.tex` | done, `b5c52f6` |
+| 6 | `elemzes.tex` | done, `70202f3` |
+| 7 | `osszegzes.tex` | done (2026-12-10); running text 50 223 |
 | – | `abstract.tex` (HU) | only if the student asks; the EN abstract is its translation and must follow |
 
 If the konzulens's comments on v1 arrive, they come before this pass.
