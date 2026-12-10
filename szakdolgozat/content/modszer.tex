@@ -6,33 +6,34 @@
 
 \section{Jellemzőkinyerés: cellák}\label{sec:cellak}
 
-Azért nem csomagokat adok a DF-nek, mert a transzportok eltérően darabolják a
-forgalmat: a Snowflake például ugyanarra az oldalra körülbelül négyszer annyi
-csomagot küld, mint a baseline. A csomag tehát nem összehasonlítható egység,
-ezért cellákkal dolgoztam. Minden csomag bájtszámát elosztottam 514-gyel
-(ennyi egy Tor-cella), kerekítettem, és ahány cella jött ki, annyiszor írtam
-be a csomag irányát: $+1$-et kifelé, $-1$-et befelé. Így a tiszta ACK-csomagok
-0 cellára kerekednek, és kiesnek. A cellákban mért hossz a három transzportnál
-15\%-on belül egyezett, vagyis a cella valóban összehasonlítható egység, a
-tavaszi adaton pedig ez a bemenet jobb eredményt is adott, mint a sima
-irány-sorozat. A csomagszámot az is torzítaná, hogy a gép a TCP-szegmenseket
-is összevonja (generic receive offload, GRO), így nemcsak a Snowflake és az obfs4, hanem a baseline
-csomagjai sem állandó méretűek: a több TCP-szegmensből összevont keretek akár
-kb. 6 kilobájtosak is lehetnek.
+Azért nem csomagokat adok a DF-nek, mert a csomag a transzportok között nem
+összehasonlítható egység. A Snowflake ugyanarra az oldalra körülbelül négyszer
+annyi csomagot küld, mint a baseline, és a csomagok mérete sem állandó: a gép
+a TCP-szegmenseket összevonja (generic receive offload, GRO), így a
+baseline-on is akár kb. 6 kilobájtos keretek keletkeznek. Ezért a forgalmat
+Tor-cellákra számolom át: minden csomag bájtszámát elosztom 514-gyel (ennyi
+egy Tor-cella), kerekítem, és ahány cella jön ki, annyiszor írom be a csomag
+irányát: $+1$-et kifelé, $-1$-et befelé. A tiszta ACK-csomagok így 0 cellára
+kerekednek, és kiesnek. A cellákban mért hossz a három transzportnál 15\%-on
+belül egyezik, vagyis a cella valóban összehasonlítható egység.
+
+A cellás bemenet a tavaszi adaton végzett összehasonlításban jobb eredményt is
+adott az eredeti DF irány-sorozatánál: baseline-on 87,7\%, obfs4-en 79,5\%,
+átvitelnél 17,6\% volt a pontossága, szemben az irány 84,5, 73,0 és
+15,2\%-ával. Az átviteli esés tehát a bemenet cseréjével is megmaradt, vagyis
+nem a cellákra bontás mellékterméke. Mivel a cellás bemenet jobb, egy gondos
+támadó is ezt használná, így ennek a modellezése valószerűbb.
 
 \section{Szekvenciahossz}\label{sec:hossz}
 
-A medián forgalom körülbelül 8000 cella hosszú, és a forgalmak kb. 60\%-a
-teljesen belefér a 10\,000 cella hosszú bemenetbe. A rövidebb forgalmakat
-nullákkal töltöm fel, a hosszabbakat levágom. A hossz mindhárom transzportra
-ugyanaz; az eredeti DF 5000 hosszú bemenetet használ~\cite{sirinam2018}.
+Az eredeti DF 5000 elemű bemenetet használ~\cite{sirinam2018}. Cellákban mérve
+a medián forgalom körülbelül 8000 cella hosszú, így az 5000-es bemenet a
+forgalmak többségét jóval a vége előtt levágná. Ezért 10\,000 cella hosszú
+bemenetet használok, amelybe a forgalmak kb. 60\%-a teljesen belefér. A
+rövidebb forgalmakat nullákkal töltöm fel, a hosszabbakat levágom. A hossz mindhárom transzportra ugyanaz, hogy az eredmények összehasonlíthatók
+legyenek.
 
-A cellás bemenetet azért választottam, mert a tavaszi adaton végzett
-összehasonlításban jobb eredményt adott a sima iránynál: baseline-on 87,7\%,
-obfs4-en 79,5\%, átvitelnél 17,6\% volt a pontossága, szemben az irány 84,5,
-73,0 és 15,2\%-ával. Az átviteli esés tehát a bemenet cseréjével is megmaradt,
-vagyis nem a csomagokra bontás mellékterméke. Ha egy támadó erre rájön, ő is a
-cellás bemenetet használná, így ennek a modellezése volt valószerűbb.
+
 
 \section{A modell és a tanítás}\label{sec:modell}
 
@@ -65,51 +66,52 @@ beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
 
 Az eredeti cikk fix 30 epochot használ, oldalanként több mint 800
 forgalommal~\cite{sirinam2018}. Nekem oldalanként általában csak 30--40
-forgalom van, ezért legfeljebb 150 epochig tanítok, a validációs veszteség
-alapján korai leállítással; a türelem 30 epoch, a minimum pedig 50 epoch.
+forgalom van, így egy epoch jóval kevesebb tanítási lépésből áll, ezért
+legfeljebb 150 epochig tanítok, a validációs veszteség alapján korai
+leállítással; a türelem 30 epoch, a minimum pedig 50 epoch.
 
 \section{Adatfelosztás és ismételt futtatás}\label{sec:felosztas}
 
-Az adatot időrendben osztom fel: minden oldal utolsó 20\%-a a teszthalmazba, a
-tanítórész legkésőbbi 2--3 forgalma pedig a validációs halmazba kerül. Egy
-futás nem mérés: ugyanaz a kód két gépen egyszer 73\%-ot, egyszer 28\%-ot
-adott. Ezért mindent három különböző véletlenmaggal (seed: 42, 43 és 44)
-futtattam, és az
-eredményeket átlag~$\pm$~szórás formában közlöm. A futások a Kaggle T4-es
-GPU-ján készültek, mert a DF futtatását a szerver és a laptop már nem bírta
-volna: az otthoni szerverem ehhez túl lassú, a laptopon a CPU-s futások nagyon
-sokáig tartottak, és a laptopra a mindennapi tanulmányaimhoz és munkámhoz is
-szükségem volt. A Kaggle T4-en ugyanaz a kód futott, a szervernél gyorsabban,
-a laptopnál szabadabban. A tb-maint korábban a laptop CPU-ján is lefuttattam:
-zárt világban és együttes tanításnál egy százalékponton belül ugyanazt kaptam,
-a többi forgatókönyvben legfeljebb kb. 4 százalékpont volt az eltérés, ami a
-seedek közötti szórással összemérhető.
+A felosztás időrendi (\ref{sec:utemezes}.~szakasz): minden oldal utolsó 20\%-a
+a teszthalmazba, a tanítórész legkésőbbi 2--3 forgalma pedig a validációs
+halmazba kerül. Egy futás nem mérés: ugyanaz a kód ugyanazzal a seeddel két
+gépen egyszer 73\%-ot, egyszer 28\%-ot adott. Ezért mindent három különböző
+véletlenmaggal (seed: 42, 43 és 44) futtattam, és az eredményeket
+átlag~$\pm$~szórás formában közlöm. A futások a Kaggle T4-es GPU-ján
+készültek, mert az otthoni szerver ehhez túl lassú, a laptopon pedig a CPU-s
+futások nagyon sokáig tartottak. Azt, hogy a hardver érdemben nem befolyásolja
+az eredményt, a tb-main laptopos CPU-futásával ellenőriztem: zárt világban és
+együttes tanításnál egy százalékponton belül ugyanazt kaptam, a többi
+forgatókönyvben legfeljebb kb. 4 százalékpont volt az eltérés, ami a seedek
+közötti szórással összemérhető.
 
 A zárt világban pontosságot közlök, nem macro-F1-et vagy precizitást. Ezt az
 teszi lehetővé, hogy az osztályok kiegyensúlyozottak: oldalanként mindenhol
 körülbelül 40 látogatás van, így a macro-F1 szinte ugyanannyi lenne, például
-97,7\% és 97,6\%, vagyis a kettő tizedesre is majdnem megegyezik.
+97,7\% helyett 97,6\%.
 
 \section{Kiértékelési forgatókönyvek}\label{sec:forgatokonyvek}
 
-Karonként zárt világú kísérletet futtatok. A transzportok közötti átvitelt egy
-$3\times3$-as mátrixszal vizsgálom: a tanítás az egyik, a teszt a másik
-transzporton történik. A leave-one-out két transzporton tanít, és a harmadikon
-tesztel, az együttes (pooled) tanításban pedig mindhárom transzport szerepel.
-A háttérfülnél a tiszta modellt vetem össze azzal, amelyik háttérfüles
-forgalmat is látott. Végül a nyílt világot vizsgálom.
+A kísérletek a következő forgatókönyvekből állnak. Karonként zárt világú
+kísérletet futtatok, vagyis ugyanazon a transzporton tanítok és tesztelek. A
+transzportok közötti átvitelt egy $3\times3$-as mátrixszal vizsgálom: a
+tanítás az egyik, a teszt a másik transzporton történik. A leave-one-out két
+transzporton tanít, és a harmadikon tesztel, az együttes (pooled) tanításban
+pedig mindhárom transzport szerepel. A háttérfülnél a tiszta forgalmon
+tanított modellt vetem össze azzal, amelyik háttérfüles forgalmat is látott.
+Végül a nyílt világot vizsgálom.
 
-Az R1-ben azt vizsgálom, hány célforgalom kell: a baseline mellé oldalanként
-$k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben azt, hogyan
-függ az eredmény a megfigyelt halmaz méretétől, amely 5, 10, 20 vagy 50 oldal.
+Négy további kísérletre R1--R4 jelöléssel hivatkozom. Az R1-ben azt vizsgálom,
+hány célforgalom kell: a baseline mellé oldalanként $k$ obfs4- vagy
+Snowflake-forgalmat adok a tanításhoz. Az R2-ben azt, hogyan függ a nyílt
+világú eredmény a megfigyelt halmaz méretétől, amely 5, 10, 20 vagy 50 oldal.
 
 Az R3 a nyílt világú precizitást vizsgálja: a riasztások hányad része igazi
 különböző bázisráták mellett (\ref{sec:nyiltvilag}.~szakasz). Az R4, vagyis a
 tanulási görbe azt vizsgálja, mennyi adatot kell a támadónak egy adott
-oldalról gyűjtenie, és mi az ideális erőforrás--pontosság arány, amellyel még
-hatékonyan támad, de nem pazarolja az erőforrásait. Ehhez oldalanként 5, 10,
-15 és 20 látogatással, valamint az összes látogatással külön-külön mértem a
-pontosságot, amely egyre nőtt, de eltérő lépésekben.
+oldalról gyűjtenie, és honnan nem éri meg már több forgalmat gyűjtenie. Ehhez
+oldalanként 5, 10, 15 és 20 látogatással, valamint az összes látogatással
+külön-külön tanítok, és mindegyik esetben mérem a pontosságot.
 
 \section{Nyílt világ és precizitás}\label{sec:nyiltvilag}
 
