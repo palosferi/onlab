@@ -134,7 +134,12 @@ sorolja fel.
 A megfigyelt oldalakon kívül 500 nem megfigyelt oldallal, 100 háttéroldallal
 és az s2-extra 1182 oldalával dolgoztam. Ezekre azért volt szükség, mert a
 nyílt világot is szimuláltam, egyes látogatásoknál egy második böngészőfül is
-töltődött, és a precizitás méréséhez nagyobb teszthalmaz kellett.
+töltődött, és a precizitás méréséhez nagyobb teszthalmaz kellett. Ezeket az oldalakat
+nem egyenként választottam: a Tranco-lista sorrendjében, a megfigyelt oldalak
+után következő, Toron át működő oldalakból kerültek ki, ugyanazokkal a
+szűrési szabályokkal. A háttéroldalak külön halmazt alkotnak, így a háttérfül
+sosem tölt be olyan oldalt, amely a nyílt világban tesztmintaként is
+szerepel.
 
 A tb-main 50 oldalából 35-öt az önálló laboratóriumi munkámból vettem át, 15-öt pedig újonnan
 választottam a szakdolgozathoz. A tb-main tehát kézzel válogatott, vegyes halmaz. Körülbelül a fele, a

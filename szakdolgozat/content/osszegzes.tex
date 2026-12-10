@@ -50,9 +50,11 @@ obfuszkációja a hídtól függ: a kitöltés méretét és módját a híd hat
 Az S2 és a tb-main gyűjtése között a környezet is változott, így a kettő
 közvetlen összehasonlítása nem teljesen korrekt. Az R3 küszöbét a
 teszthalmazon választottam, nem egy külön validációs halmazon, ezért az
-eredmény optimista. Az obfs4 és a Snowflake nyílt világához csak kb. 96 nem
-megfigyelt tesztforgalom tartozott, így ezek precizitása csak széles
-tartománnyal adható meg.
+eredmény optimista. Az obfs4 és a Snowflake nyílt világához csak kb. 96 nem megfigyelt
+tesztforgalom tartozott, így ezek precizitása csak széles tartománnyal adható
+meg. A nem megfigyelt oldalak mind népszerű, Toron át működő oldalak voltak;
+egy valódi felhasználó ritkább oldalakat is látogat, amelyek forgalma
+eltérhet, így a mért hamis pozitív arány erre a halmazra érvényes.
 
 A gyűjtés rövid volt: 4--5 nap alatt elkészült az egész, bár ezt egy hosszabb
 előkészítő, ötletelő és próbálkozó időszak előzte meg. Headless böngészővel
