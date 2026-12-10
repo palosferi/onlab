@@ -8,35 +8,49 @@
 %----------------------------------------------------------------------------
 \chapter*{Kivonat}\addcontentsline{toc}{chapter}{Kivonat}
 
-% A 12-07-i diktálásodból rövidítve (a saját mondataid, kb. 230 szó).
-A Tor-hálózat elrejti, hogy az interneten böngésző felhasználó melyik
-weboldalt látogatja meg, a forgalom metaadatai (csomagméret, irány, időzítés)
-azonban sok információt hordoznak egy támadónak. Erre épül a
-weboldal-ujjlenyomatozás (website fingerprinting, WF), amikor a támadó a
-felhasználó és a Tor-hálózat belépési pontja, a guard között hallgatja le a
+% A 12-07-i diktálásodból; 12-10: a hallgató kérdései alapján érthetőbbre
+% írva (Claude, AI_LOG.md).
+A Tor anonimizáló hálózat három önkéntes csomóponton át, rétegesen
+titkosítva továbbítja a forgalmat, így elrejti, hogy a
+felhasználó melyik weboldalt látogatja meg. A titkosított forgalom metaadatai
+(csomagméret, irány, időzítés) azonban sok információt hordoznak egy
+támadónak. Erre épül a weboldal-ujjlenyomatozás (website fingerprinting, WF):
+a támadó a felhasználó és a Tor-hálózat belépési pontja között hallgatja le a
 forgalmat, például internetszolgáltatóként vagy az otthoni router
 segítségével, és gépi tanulással felismeri a meglátogatott oldalt. A
-legismertebb mélytanulás-alapú változat a Deep Fingerprinting (DF), egy
-egydimenziós konvolúciós neurális háló, amely kísérleti környezetben
-95--98\%-os pontossággal azonosítja az oldalakat. Az ilyen támadásokat
-jellemzően egyetlen, egységes körülmények között gyűjtött adathalmazon mérik;
-kevésbé ismert, mennyire működnek, ha a forgalom álcázott kapcsolaton,
-pluggable transporton (obfs4 híd vagy Snowflake) keresztül jut be a Tor-hálózatba. A dolgozatban a közvetlen Tor-forgalom mellett ezt a két módot
-vizsgáltam, valódi Tor Browserrel gyűjtött saját adathalmazokon.
+legismertebb mélytanulás-alapú támadás, a Deep Fingerprinting (DF)
+konvolúciós neurális háló kísérleti környezetben 95--98\%-os pontosságot
+ér el.
 
-Transzporton belül mindhárom kapcsolódási módon 92--98\%-os pontosságot értem
-el. Transzportok között ez a népszerű oldalak halmazán 39--71\%-ra csökkent,
-és egyértelműen az obfs4 lógott ki, amelynek szisztematikus kitöltése
-feldarabolja a baseline-forgalomra jellemző löketeket, amelyekre a modell
-tanult. Mivel ez a kitöltés viszonylag egységes, oldalanként már egyetlen
-obfs4-forgalom látása után 39\%-ról 80\%-ra emelkedett a modell pontossága, az
-együttes tanítás pedig semmibe sem kerül. Nyílt világban 1\%-os bázisrátánál
-50 megfigyelt oldallal a riasztásoknak csak kb. harmada igazi, a háttérfüles
-kísérletekben pedig a pontosság 16--20\%-ra esik. Összegzésképpen a pluggable
-transportok, amelyek főleg a cenzúrázott országokból és hálózatokból
-csatlakozó felhasználók segítségére vannak, a Tor-forgalmat elrejthetik a
-cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek.
+Ahol a Tort blokkolják, a felhasználók álcázott kapcsolaton, úgynevezett
+pluggable transporton keresztül csatlakoznak: az obfs4 véletlen
+bájtfolyamnak álcázza a forgalmat, a Snowflake pedig önkéntesek böngészőjében
+futó proxykon vezeti át. A WF-támadásokat jellemzően egyetlen kapcsolódási
+módon gyűjtött adaton tanítják és tesztelik; kevésbé vizsgált, mennyire
+működik a támadás, ha a felhasználó más módon csatlakozik, mint amilyen
+forgalmon a modell tanult. Ezt vizsgáltam közvetlen Tor-kapcsolaton,
+obfs4-en és Snowflake-en, valódi Tor Browserrel gyűjtött saját
+adathalmazokon.
 
+Ugyanazon a kapcsolódási módon tanítva és tesztelve mindhárom esetben 92--98\%-os pontosságot értem el. Ha a tesztforgalom más
+módon érkezett, mint a tanítóforgalom, a pontosság a népszerű oldalak
+halmazán 39--71\%-ra csökkent. A legnagyobb esést az obfs4 okozta: a kis
+kimenő csomagokat cellányi méretűre tölti ki, ezért a kimenő forgalom
+majdnem kétszeresére nő, és feldarabolja a letöltés egy irányba haladó
+csomagsorozatait (löketeit), amelyekre a modell a közvetlen Tor-forgalmon
+tanult. Mivel ez a változás minden oldalon hasonlóan jelentkezik,
+weboldalanként egyetlen obfs4-en rögzített látogatás is elég volt ahhoz,
+hogy a pontosság 39\%-ról 80\%-ra emelkedjen, a mindhárom mód forgalmán
+együtt tanított modell pedig ugyanolyan pontos, mint a külön tanítottak.
+A valós böngészéshez közelebb álló helyzetekben maga a támadás gyengül.
+Ha a felhasználó az 50 megfigyelt oldalon kívül sok más oldalt is meglátogat,
+és látogatásainak csak 1\%-a esik megfigyelt oldalra, a támadó riasztásainak
+csak kb. harmada helyes. Ha pedig egy másik böngészőfülön közben egy második
+oldal is töltődik, a pontosság a népszerű oldalakon 16--20\%-ra esik.
+Összegzésképpen a pluggable transportok a Tor-forgalmat elrejthetik a
+cenzor elől, a weboldal-ujjlenyomatozás ellen
+azonban nem védenek, mert a felkészült támadónak elég néhány látogatást
+rögzítenie az adott kapcsolódási módon.
 
 \vfill
 \selectenglish
@@ -48,33 +62,42 @@ cenzor elől, a weboldal-ujjlenyomatozás ellen azonban nem védenek.
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
 
 % Translation of the Hungarian abstract (Claude, logged in AI_LOG.md).
-The Tor network hides which website an internet user visits, yet the
-metadata of the traffic (packet size, direction, timing) carries a great deal
-of information for an attacker. Website fingerprinting (WF) builds on this:
-the attacker eavesdrops between the user and the entry point of the Tor
-network, the guard, for example as an internet service provider or through
-the home router, and recognises the visited page with machine learning. The
-best-known deep-learning variant is Deep Fingerprinting (DF), a
-one-dimensional convolutional neural network that identifies pages with
-95--98\% accuracy in experimental settings. Such attacks are usually measured
-on a single dataset collected under uniform conditions; less is known about
-how well they work when the traffic enters the Tor network over a disguised
-connection, a pluggable transport (an obfs4 bridge or Snowflake). In this
-thesis I examined these two modes alongside direct Tor traffic, on my own
-datasets collected with the real Tor Browser.
+The Tor anonymity network relays traffic through three volunteer-run nodes in
+layers of encryption, and so hides which website a user visits. The metadata
+of the encrypted traffic (packet size, direction, timing), however, carries a
+great deal of information for an attacker. Website fingerprinting (WF) builds
+on this: the attacker eavesdrops between the user and the entry point of the
+Tor network, for example as an internet service provider or through the home
+router, and recognises the visited page with machine learning. The
+best-known deep-learning attack, the Deep Fingerprinting (DF) convolutional
+network, reaches 95--98\% accuracy in the lab.
 
-Within a transport I reached 92--98\% accuracy on all three connection modes.
-Across transports this dropped to 39--71\% on the set of popular sites, and
-obfs4 clearly stood out: its systematic padding breaks up the bursts of
-baseline traffic that the model learned. Because this padding is fairly
-uniform, a single obfs4 trace per site raised the model's accuracy from 39\%
-to 80\%, and training on all transports together costs nothing. In the open
-world, at a 1\% base rate and with 50 monitored sites, only about a third of
-the alarms are real, and in the background-tab experiments accuracy falls to
-16--20\%. In conclusion, pluggable transports, which mainly help users
-connecting from censored countries and networks, may hide Tor traffic from the
-censor, but they do not protect against website fingerprinting.
+Where Tor is blocked, users connect over a disguised connection, a so-called
+pluggable transport: obfs4 disguises the traffic as a random byte stream, and
+Snowflake routes it through proxies running in volunteers' browsers. WF
+attacks are usually trained and tested on data collected over a single
+connection mode; less is known about how well the attack works when the user
+connects differently from the traffic the model learned on. I examined this
+on direct Tor, obfs4 and Snowflake, on my own Tor Browser datasets.
 
+Trained and tested on the same connection mode, the model reached 92--98\%
+accuracy on all three. When the test traffic arrived over a
+different mode than the training traffic, accuracy on the set of popular sites
+dropped to 39--71\%. obfs4 caused the largest drop: it pads small outgoing
+packets to cell size, so outgoing traffic nearly doubles and breaks up the
+one-directional packet runs (bursts) of the download that the model learned on
+direct Tor traffic. Because this change looks similar on every site, a single
+visit recorded over obfs4 per website was enough to raise accuracy from 39\%
+to 80\%, and a model trained on all three modes together is as accurate as the
+separately trained ones.
+In situations closer to real browsing, the attack itself weakens. If the user
+also visits many sites besides the 50 monitored ones, and only 1\% of the
+visits go to a monitored site, only about a third of the attacker's alarms are
+correct. If a second page loads in another browser tab at the same time,
+accuracy on the popular sites falls to 16--20\%. In conclusion, pluggable
+transports may hide Tor traffic from the censor, but they do not protect
+against website fingerprinting, because a prepared attacker only needs to
+record a few visits over the given connection mode.
 
 \vfill
 \selectthesislanguage
