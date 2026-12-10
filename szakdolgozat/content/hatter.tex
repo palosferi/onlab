@@ -8,150 +8,149 @@
 \section{A Tor működése}\label{sec:tor}
 
 %% önlab
-A Tor célja a felhasználók anonimitásának megőrzése, ugyanakkor a Tor-hálózatba való belépési ponton látható forgalmi mintázatok alapján egy külső
-megfigyelő következtethet a meglátogatott weboldalakra~\cite{dingledine2004}.
-A Tor rétegzett titkosítással működik: a kliens és a szerver között három
-csomópont ül, amelyeken a forgalom átmegy: a guard, a middle és az exit
-csomópont. Ez a három együtt alkot egy áramkört. Erre azért van szükség, hogy
-az adatátvitel bármely résztvevője csak önmagáról és a két szomszédjáról
-tudjon, így egyik sem ismeri egyszerre a klienst és a szervert. A guard az
-első ugrás: tudja, ki a kliens, de nem tudja, hova megy, vagyis ki a szerver.
-Az exit fordítva: tudja, ki a szerver, hiszen tőle kapja a választ, de nem
-tudja, kinek válaszol, vagyis ki a kliens. A forgalom 514 bájtos cellákban
-halad.
+A Tor célja a felhasználók anonimitásának megőrzése, a Tor-hálózat belépési
+pontján látható forgalmi mintázatok alapján azonban egy külső megfigyelő
+mégis következtethet a meglátogatott weboldalakra~\cite{dingledine2004}.
+A Tor rétegzett titkosítással működik: a kliens és a szerver között a
+forgalom három csomóponton, a guardon, a middle-ön és az exiten halad át,
+amelyek együtt egy áramkört alkotnak. Így az adatátvitel minden résztvevője
+csak önmagáról és a két szomszédjáról tud, és egyik sem ismeri egyszerre a
+klienst és a szervert. A guard az első ugrás: tudja, ki a kliens, azt viszont
+nem, hogy hova megy a forgalom, vagyis ki a szerver. Az exit éppen fordítva:
+ismeri a szervert, hiszen tőle kapja a választ, de nem tudja, kinek
+továbbítja, vagyis ki a kliens. A forgalom 514 bájtos cellákban halad.
 
-A guard minél tovább ugyanaz, annál jobb, mert így kisebb az esélye, hogy a
-kliens rosszindulatú guardot választ. Ez az esély sosem nulla, de minél
-tovább ugyanazt és minél kevesebb különböző guardot használ a kliens, annál jobban
-kiküszöbölhető. Minden Tor-cella fix, 514 bájtos méretű. Ez elrejti a valódi
+Minél tovább használja a kliens ugyanazt a guardot, annál jobb, mert így
+kisebb az esélye, hogy rosszindulatú guardot választ. Ez az esély sosem
+nulla, de minél hosszabb ideig és minél kevesebb különböző guardot használ a
+kliens, annál inkább csökkenthető. A cellák rögzített mérete elrejti a valódi
 adatméretet, így a modell nem tud a csomagok méretére rátanulni: a támadó a
-vezetéken látott bájtokból számol vissza. A támadó tanulásához viszont még
-mindig ott van a cellák száma, iránya és időzítése; a Deep Fingerprinting
-ebben a dolgozatban a cellák irányát és számát használja.
+vezetéken látott bájtokból számol vissza. A cellák száma, iránya és
+időzítése viszont továbbra is a támadó rendelkezésére áll; ebben a
+dolgozatban a Deep Fingerprinting a cellák irányát és számát használja.
 
 \section{Pluggable transportok: obfs4 és Snowflake}\label{sec:pt}
 
 %% önlab
-A Tor ökoszisztémában emellett megjelentek a forgalom elfedését célzó
-technikák, például az obfs4 pluggable transport~\cite{wiley2013obfs4}.
-A pluggable transportok azért vannak, hogy segítsék a Tor alapvető célját, az
-anonim böngészést. A Tor-forgalom cenzúrázott országokban könnyen
-felismerhető és blokkolható; ebben segítenek a pluggable transportok, amelyek
-a Tor-forgalmat elrejtik, obfuszkálják. Az obfs4 ezt véletlennek látszó
-bájtfolyammal éri el: kitölti a csomagokat, és az obfs4-hidak címei nem
-nyilvánosak. A Snowflake-nél a kliens egy broker segítségével kap egy
-önkéntes WebRTC-proxyt, és azon keresztül éri el a
-Snowflake-hidat~\cite{bocovich2024}. Ezzel segít elkerülni az ilyen
-cenzúrát.
+A Tor ökoszisztémájában a forgalom elfedésére is születtek technikák, ilyen
+például az obfs4 pluggable transport~\cite{wiley2013obfs4}. A transzportok a
+Tor alapvető célját, az anonim böngészést segítik: cenzúrázott országokban a
+Tor-forgalom könnyen felismerhető és blokkolható, ezért a transzportok
+elrejtik, obfuszkálják. Az obfs4 ezt véletlennek látszó bájtfolyammal éri el:
+kitölti a csomagokat, az obfs4-hidak címei pedig nem nyilvánosak. A
+Snowflake-nél a kliens egy broker segítségével kap egy önkéntes
+WebRTC-proxyt, és azon keresztül éri el a Snowflake-hidat~\cite{bocovich2024},
+így szintén segít elkerülni a cenzúrát.
 
 A cenzúrázott hálózatok gyakran mélycsomag-vizsgálattal (deep packet
 inspection, DPI) szűrik ki a Tor-forgalmat, vagyis a forgalom jellemzőiből
-felismerik, hogy egy adott kapcsolat Tor-kapcsolat-e. A DPI-n kívül aktív
+ismerik fel, hogy egy kapcsolat Tor-kapcsolat-e. A DPI mellett aktív
 próbálgatást is alkalmaznak: a kínai Great Firewall például rácsatlakozik a
 gyanús címekre, és ha azok Tor-hídként válaszolnak, blokkolja
 őket~\cite{ensafi2015}. A transzportok ez ellen a cenzúra ellen dolgoznak.
-Az obfs4 a nevében lévő négyest a generációszámról kapta, korábban volt
-obfs2 és obfs3 is. Az előző generációkkal ellentétben az obfs4
-próbálgatásálló: a híd tanúsítványa nélkül nem válaszol, például a Great
-Firewallnak sem. Emellett létezik a meek, amely domain frontingot
-használ~\cite{fifield2015}, és a Snowflake, amelyet én is vizsgáltam: egy
-önkéntes WebRTC-proxyn keresztül a metaadatok alapján videóhívásnak álcázza
-magát, a brokert pedig egy álcázott csatornán éri el. Az általam használt
-saját obfs4-híd iat-mode=0 beállítással futott, így az obfs4 a csomagok
-méretét elfedte, az időzítésüket viszont nem.
+Az obfs4 nevében a négyes a generációszám, elődei az obfs2 és az obfs3
+voltak. Velük ellentétben az obfs4 próbálgatásálló: a híd tanúsítványa
+nélkül senkinek, így a Great Firewallnak sem válaszol. A transzportok közé
+tartozik még a domain frontingot használó meek~\cite{fifield2015} és az
+általam is vizsgált Snowflake, amely egy önkéntes WebRTC-proxyn keresztül, a
+metaadatok alapján videóhívásnak álcázza magát, a brokert pedig egy álcázott
+csatornán éri el. Az általam használt saját obfs4-híd iat-mode=0
+beállítással futott, ezért az obfs4 a csomagok méretét elfedte, az
+időzítésüket viszont nem.
 
 \section{Weboldal-ujjlenyomatozás}\label{sec:wf}
 
 %% önlab
 A weboldal-ujjlenyomatozás (website fingerprinting, WF) során a támadó nem a
-hálózati forgalom tartalmát, hanem annak metaadatait (csomagméret, irány,
+hálózati forgalom tartalmát, hanem a metaadatait (csomagméret, irány,
 érkezési idők) figyeli meg, és ezekből próbálja azonosítani a meglátogatott
-weboldalt. A probléma tipikusan egy felügyelt osztályozási feladat, ahol
-minden weboldal egy önálló osztályt képvisel, a mintákat pedig a
-weboldal-látogatások forgalmi lenyomatai alkotják. Zárt világú (closed-world)
-beállításban kizárólag előre ismert osztályok léteznek, nyílt világban
-(open-world) viszont megjelenik egy aggregált ,,egyéb'' kategória is, amely az
-ismeretlen webhelyeket foglalja magában.
+weboldalt. A probléma tipikusan felügyelt osztályozási feladat: minden
+weboldal egy önálló osztály, a mintákat pedig a látogatások forgalmi
+lenyomatai alkotják. Zárt világú (closed-world) beállításban kizárólag előre
+ismert osztályok léteznek, nyílt világban (open-world) viszont megjelenik
+egy aggregált ,,egyéb'' kategória is, amely az ismeretlen webhelyeket
+foglalja magában.
 
 %% önlab
-A zero-shot beállítás esetén a modell kiértékelése olyan forgalmon történik,
-amely eltérő környezetből származik (pl. baseline, vagyis közvetlen Tor-kapcsolaton gyűjtött adaton történő betanítás
-után obfs4 forgalmon), így a tesztadatok jellemzői eltérnek a tanító
-adatokétól. A tanítási és tesztelési adatok eloszlásának eltérése
-(eloszlás-eltolódás, domain shift) azt jelenti, hogy ugyanazon webhelyek
-forgalmi statisztikái megváltoznak a különböző környezetek között. Ebben a
-dolgozatban ezt nevezem átvitelnek.
-A támadó egy passzív megfigyelő a kliens és a guard, vagyis az első ugrás
-között. Ez lehet a helyi hálózat vagy az internetszolgáltató. Mindig
-titkosított csomagokat lát, hiszen a Tor-forgalom titkosított, de a forgalom
-metaadataiból tájékozódhat: látja a csomagok méretét, irányát, idejét, a
-köztük eltelt időt és így tovább.
+Zero-shot beállításban a modellt olyan forgalmon értékelik ki, amely más
+környezetből származik, mint a tanítóadat (például ha baseline, vagyis
+közvetlen Tor-kapcsolaton gyűjtött adaton tanítják, majd obfs4-forgalmon
+tesztelik), így a tesztadatok jellemzői eltérnek a tanítóadatokétól. A
+tanító- és a tesztadatok eloszlásának ilyen eltérése (eloszlás-eltolódás,
+domain shift) azt jelenti, hogy ugyanazon webhelyek forgalmi statisztikái
+megváltoznak a környezetek között. Ebben a dolgozatban az ilyen, környezetek
+közötti kiértékelést nevezem átvitelnek.
 
-Két fenyegetési modellt alkalmazok. A célzott modell nálam abból áll, hogy
-specifikus, érzékeny témájú oldalakat vizsgálok, például magyar weboldalakat,
-hírportálokat és adatvédelmi oldalakat, míg a lefedettségi modellben a világ
-legnépszerűbb oldalait vizsgálom (\ref{sec:oldalhalmazok}.~szakasz). Mindkettőt
-azért alkalmazom, mert a konzulensem ébresztett rá, hogy nem csak célzott
-támadó lehetséges, hanem általános, lefedő is.
+A támadó passzív megfigyelő a kliens és a guard, vagyis az első ugrás
+között; ez lehet a helyi hálózat vagy az internetszolgáltató. Mivel a
+Tor-forgalom titkosított, mindig csak titkosított csomagokat lát, a forgalom
+metaadataiból azonban tájékozódhat: látja a csomagok méretét, irányát,
+idejét, a köztük eltelt időt és így tovább.
+
+Két fenyegetési modellt alkalmazok. A célzott modellben specifikus, érzékeny
+témájú oldalakat vizsgálok, például magyar weboldalakat, hírportálokat és
+adatvédelmi oldalakat, a lefedettségi modellben pedig a világ legnépszerűbb
+oldalait (\ref{sec:oldalhalmazok}.~szakasz). Azért alkalmazom mindkettőt,
+mert a konzulensem rámutatott, hogy nemcsak célzott támadó lehetséges,
+hanem általános, széles lefedettségre törekvő is.
 
 \section{A támadások fejlődése és a Deep Fingerprinting}\label{sec:df}
 
 %% önlab
-A WF támadások vizsgálata alapvetően két fő irányra bontható. Az egyik a
-kézzel tervezett, aggregált jellemzők használata, ahol egy-egy kapcsolatot
-leíró statisztikák (pl. csomagszámok, bájtstatisztikák, időtartam,
-irányváltások) kerülnek a modell bemenetére. A másik a mélytanulási
-megközelítés, amely a reprezentációt közvetlenül az adatokból tanulja
-meg~\cite{sirinam2018}.
+A WF-támadások két fő irányba sorolhatók. Az egyik kézzel tervezett,
+aggregált jellemzőket használ: a modell bemenetére egy-egy kapcsolatot leíró
+statisztikák (pl. csomagszámok, bájtstatisztikák, időtartam, irányváltások)
+kerülnek. A másik a mélytanulási megközelítés, amely a reprezentációt
+közvetlenül az adatokból tanulja meg~\cite{sirinam2018}.
 
-A WF-támadások fejlődése a mai DF-ig több lépésben zajlott. Eleinte egyszerű,
-naiv Bayes-osztályozókat használtak~\cite{herrmann2009}, de ezek a Toron
-nagyon gyengék voltak, a gyakorlatban nem voltak használhatók; ez a 2000-es
-évek végére, a 2010-es évek elejére volt jellemző. Ezután kézi jellemzőkkel
-dolgoztak~\cite{panchenko2011}, ami viszont sok kézi munkát igényelt. A 2010-es
-évek közepén Wang és társai végeztek áttörő kutatásokat~\cite{wang2014}:
-ekkor jött előtérbe a k legközelebbi szomszéd (k-NN) módszer, amely már akár
-90\%-os pontosságot is elért. Innen nagyjából évente, kétévente jöttek az
-újabb áttörések. 2016-ban jelent meg a CUMUL, amely a kumulált
-csomagméretekkel dolgozik~\cite{panchenko2016}, és a k-FP, amely random
-forest alapú jellemzőket használ~\cite{hayes2016}; a random forestet én is
-vizsgáltam az önálló laboratóriumi munkám során. 2018-ban jött a DF, egy
-konvolúciós neurális háló, amely kézi jellemzők nélkül, kísérleti
-környezetben már akár 98\%-os pontosságot is elért~\cite{sirinam2018}. 2020
-környékén jelent meg a Tik-Tok, amely az irányt és az időzítést együtt veszi
-alapul~\cite{rahman2020}. Végül megemlítem a Triplet
-Fingerprintinget~\cite{sirinam2019}, amely elég kevés mintából tanul; ez az
-R1 kísérletem szempontjából különösen releváns.
+A WF-támadások több lépésben fejlődtek a mai DF-ig. A 2000-es évek végén, a
+2010-es évek elején még egyszerű, naiv Bayes-osztályozókat
+használtak~\cite{herrmann2009}, ezek azonban a Toron nagyon gyengék, a
+gyakorlatban használhatatlanok voltak. Ezután kézi jellemzőkkel
+dolgoztak~\cite{panchenko2011}, ami viszont sok manuális munkával járt. A
+2010-es évek közepén Wang és társai áttörő kutatásai~\cite{wang2014} hozták
+előtérbe a k legközelebbi szomszéd (k-NN) módszert, amely már akár
+90\%-os pontosságot is elért. Innentől nagyjából egy-kétévente következett
+újabb áttörés. 2016-ban jelent meg a kumulált csomagméretekkel dolgozó
+CUMUL~\cite{panchenko2016} és a random forest alapú jellemzőket használó
+k-FP~\cite{hayes2016}; a random forestet az önálló laboratóriumi munkám
+során én is vizsgáltam. 2018-ban jött a DF, egy konvolúciós neurális háló,
+amely kézi jellemzők nélkül, kísérleti környezetben akár 98\%-os
+pontosságot is elért~\cite{sirinam2018}. 2020 környékén jelent meg a
+Tik-Tok, amely az irányt és az időzítést együtt használja~\cite{rahman2020}.
+Végül a Triplet Fingerprintinget~\cite{sirinam2019} említem meg, amely
+viszonylag kevés mintából is tanul, ezért az R1 kísérletem szempontjából
+különösen releváns.
 
-Az elmúlt húsz év irodalma mellett fontos kiemelni a 2023-as NetCLR-cikket,
-amelyet Bahramali és társai írtak~\cite{bahramali2023}. Ez szintén a WF-fel
-foglalkozik: adat-augmentációval készíti fel a modellt olyan forgalmi
-helyzetekre, amelyeket még nem látott, és csupán 5 példa alapján akár
-80\%-os pontosságot ér el egy korábban nem látott környezetben. Ez gyakorlatilag
-ugyanaz a kérdés, mint az én átviteli kérdésem. Szintén 2023-ban jelent meg a
-USENIX Security konferencián Shen és társai Robust Fingerprinting
-cikke~\cite{shen2023}, amely olyan forgalom-reprezentációt javasol, amely a
-védekezésekkel szemben is működik; ezt tesztelték is. Ez a jövőbeli,
-védekezésre fókuszáló munka egyik alapja lehetne.
+Az elmúlt húsz év irodalma mellett kiemelem Bahramali és társai 2023-as
+NetCLR-cikkét~\cite{bahramali2023}. A módszer adat-augmentációval készíti fel
+a modellt olyan forgalmi helyzetekre, amelyekkel a tanítás során nem
+találkozott, és egy új környezetben mindössze 5 példa alapján akár
+80\%-os pontosságot ér el. Ez gyakorlatilag ugyanaz a kérdés, mint az én
+átviteli kérdésem. Szintén 2023-ban mutatták be a USENIX Security
+konferencián Shen és társai Robust Fingerprinting cikkét~\cite{shen2023},
+amely a védekezésekkel szemben is működő forgalom-reprezentációt javasol, és
+ezt kísérletekkel is ellenőrzi. Ez egy jövőbeli, védekezésre fókuszáló munka
+egyik alapja lehetne.
 
-A DF, vagyis Deep Fingerprinting (mély ujjlenyomatozás) lényege, hogy egy
-egydimenziós konvolúciós háló, amely a forgalom irány-sorozatán tanul, teljesen
-kézi jellemzők nélkül, és bizonyos védelmek ellen is erős~\cite{sirinam2018}.
-Ezért választottam ezt, a cikkből inspirálódva.
+A DF, vagyis a Deep Fingerprinting (mély ujjlenyomatozás) egy egydimenziós
+konvolúciós háló, amely a forgalom irány-sorozatán, teljesen kézi jellemzők
+nélkül tanul, és bizonyos védelmek ellen is erős~\cite{sirinam2018}. A cikk
+eredményeiből kiindulva ezért ezt a modellt választottam.
 
 \section{Védekezések}\label{sec:vedekezesek}
 
 A WF ellen többféle, olykor egészen ötletes védekezést javasoltak. A BuFLO
-állandó sebességű forgalmat használ~\cite{dyer2012}, de fő hátránya, hogy
-nagyon drága, vagyis erőforrásigényes, ezért nem éri meg a
-használata. A WTF-PAD adaptív kitöltést alkalmaz~\cite{juarez2016}, de a DF
+állandó sebességű forgalmat használ~\cite{dyer2012}, fő hátránya azonban,
+hogy nagyon drága, vagyis erőforrásigényes, ezért nem éri meg használni. A
+WTF-PAD adaptív kitöltést alkalmaz~\cite{juarez2016}, a DF azonban
 körülbelül 90\%-os pontossággal áttöri~\cite{sirinam2018}, így érdemi
-védelmet nem nyújt. A Walkie-Talkie félduplex kommunikációval a löketeket
-próbálja formázni~\cite{wang2017}, a gyakorlatban azonban nem terjedt el. A
-FRONT a WTF-PAD-hez hasonlóan kitöltést használ, de véletlenszerűen, a
-forgalom elején~\cite{gong2020}. Fontos, hogy az obfs4 nem a
-weboldal-ujjlenyomatozás ellen véd, hanem a cenzúra ellen: a cenzor elől
-próbálja elrejteni a Tor-forgalmat, nem pedig a támadó modellje elől.
+védelmet nem nyújt. A Walkie-Talkie félduplex kommunikációval próbálja
+formázni a löketeket~\cite{wang2017}, a gyakorlatban azonban nem terjedt el.
+A FRONT a WTF-PAD-hez hasonlóan kitöltést használ, de véletlenszerűen és a
+forgalom elején~\cite{gong2020}. Az obfs4 ezzel szemben nem a
+weboldal-ujjlenyomatozás, hanem a cenzúra ellen véd: a Tor-forgalmat a
+cenzor elől próbálja elrejteni, nem a támadó modellje elől.
 % Claude javítása: "a Walkie-Talkie nem jött be" helyett "a gyakorlatban nem
 % terjedt el" (a DF-cikkben a DF ellen kb. 50%-ig véd).
 
@@ -159,38 +158,40 @@ próbálja elrejteni a Tor-forgalmat, nem pedig a támadó modellje elől.
 
 %% önlab
 
-Az önlab egyszerűbb eszközökkel dolgozott, mert akkor még nem láttam, mekkora
-hatása van a kísérleti környezetnek a végeredményre, és le akartam
-egyszerűsíteni a saját dolgomat. Így Tor Browser helyett Chromiummal
-dolgoztam; a Snowflake akkor még ötletként sem merült fel, ezért baseline-nal
-és obfs4-gyel kísérleteztem. Az önlabban egy Random Forest~\cite{breiman2001}
-és egy Triplet MLP + KNN modellt hasonlítottam össze. A szakdolgozat elején a
-DF-et ugyanezen a tavaszi adaton futtattam: a pontosság baseline-on 83\%,
-obfs4-en 73\%, átvitelnél pedig 17\% volt. A Random Forestet támadóként a
-szakdolgozatban nem használom, mert úgy gondoltam, hogy a kísérlet
-életszerűségéhez nem tesz hozzá; a \ref{chap:elemzes}.~fejezetben csak
-elemzőeszközként szerepel.
+Az önlabban egyszerűbb eszközökkel dolgoztam, mert akkor még nem láttam,
+mekkora hatása van a kísérleti környezetnek a végeredményre, és a saját
+dolgomat is meg akartam könnyíteni. Ezért Tor Browser helyett Chromiumot
+használtam, és mivel a Snowflake akkor még ötletként sem merült fel, a
+baseline-nal és az obfs4-gyel kísérleteztem. Egy Random
+Forest~\cite{breiman2001} és egy Triplet MLP + KNN modellt hasonlítottam
+össze. A szakdolgozat elején a DF-et ugyanezen a tavaszi adaton futtattam: a
+pontosság baseline-on 83\%, obfs4-en 73\%, átvitelnél pedig 17\% volt. A
+Random Forestet a szakdolgozatban támadóként nem használom, mert úgy ítéltem,
+hogy a kísérlet életszerűségéhez nem tesz hozzá; a
+\ref{chap:elemzes}.~fejezetben csak elemzőeszközként szerepel.
 
-A szakdolgozatban a Tor Browser és a Snowflake mellett bevezettem az
-összefésült gyűjtést az időbeli zaj kiszűrésére, a nyílt világot és a
-háttérfület a támadói valóság közelítésére, valamint két oldalhalmazt.
+A szakdolgozatban a Tor Browseren és a Snowflake-en túl több újítást is
+bevezettem: az időbeli zaj kiszűrésére összefésült gyűjtést, a valódi
+támadási helyzet jobb közelítésére a nyílt világot és a háttérfület,
+valamint két oldalhalmazt.
 % Claude javítása: a diktálásban a DF az önlab része volt; az önlab-beszámoló
 % szerint ott Random Forest és Triplet MLP + KNN volt, a DF-et szeptemberben
 % futtattad a tavaszi adaton. Ellenőrizd, így emlékszel-e.
 
-A WF-kísérleteket sok kritika érte azzal kapcsolatban, hogy a laboratóriumi, steril körülmények mennyire térnek el a valós világbeliektől,
-amelyeket viszonylag nehéz és költséges tesztelni, és hogy ez mennyire torzítja
-a kísérletek eredményeit. Juarez és társai 2014-es kutatásában~\cite{juarez2014}
-jelent meg például az egyszerre több fül problémája, amelyet én is
-vizsgáltam (a dolgozatban háttérfül néven), és ők vizsgálták az időbeli
-romlást, vagyis a driftet is. Cherubin és társai 2022-es, a USENIX Security
-Symposiumon bemutatott tanulmánya~\cite{cherubin2022}, amelyet már az
-önlabomnál részletesen tanulmányoztam, és sok mindenben a saját kutatásom
-alapjául vettem, azt mutatta, hogy valódi forgalom esetén, nem steril
-környezetben, élesben a precizitás alacsony.
+A WF-kísérleteket sok kritika érte amiatt, hogy a laboratóriumi, steril
+körülmények mennyire eltérnek a valós világ körülményeitől, amelyeket
+viszonylag nehéz és költséges tesztelni, és hogy ez mennyire torzítja az
+eredményeket. Juarez és társai 2014-es kutatásában~\cite{juarez2014} jelent
+meg például az egyszerre nyitott több fül problémája, amellyel én is
+foglalkoztam (a dolgozatban háttérfül néven); ugyanők az időbeli romlást,
+vagyis a driftet is vizsgálták. Cherubin és társai 2022-ben, a USENIX
+Security Symposiumon bemutatott tanulmánya~\cite{cherubin2022} azt mutatta,
+hogy valódi forgalmon, steril környezeten kívül, éles helyzetben a
+precizitás alacsony. Ezt a tanulmányt már az önlabomnál részletesen
+feldolgoztam, és sok tekintetben a saját kutatásom alapjául vettem.
 
-Ezekre a kritikákra azzal próbáltam válaszolni, hogy valódi Tor Browsert
+Ezekre a kritikákra több módon próbáltam válaszolni: valódi Tor Browsert
 használtam, összefésült gyűjtést és időrendi vágást alkalmaztam, hogy az
-időbeli romlás ne torzítsa az eredményeket, vizsgáltam a háttérfület, a
-nyílt világot pedig, amennyire csak tudtam, szimuláltam, és precizitással
-mértem.
+időbeli romlás ne torzítsa az eredményeket, megvizsgáltam a háttérfület, a
+nyílt világot pedig, amennyire csak tudtam, szimuláltam, és benne a
+precizitást is mértem.
