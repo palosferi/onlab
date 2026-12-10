@@ -71,10 +71,16 @@ kerül a zajosabba, amelynek szórását a tanítás során nem látta.
 A kísérlet során azt láttam, hogy egy 8 durva jellemzőn (például a be- és
 kimenő cellák száma, a löketek száma és hossza) alapuló random
 forest~\cite{breiman2001} az átvitelben ugyanolyan mintát ad, mint a DF
-(\ref{fig:transfer-rf}.~ábra): a durva jellemzők is ugyanott esnek. Ha viszont
-minden transzport jellemzőit a saját mediánjával és szórásával, címkék nélkül
-átskálázom, a random forest baseline--obfs4 átvitele körülbelül 15\%-ról
-65\%-ra javul, a Snowflake-nél pedig ennél jóval kisebb javulás látható
+(\ref{fig:transfer-rf}.~ábra): a durva jellemzők is ugyanott esnek. Ezután átskáláztam a jellemzőket: minden transzporton, minden jellemzőből
+kivontam az adott transzport összes forgalmán mért mediánt, és elosztottam a
+szórással. Ez eltünteti azt az eltérést, amely egy transzporton minden oldalt
+egyformán érint (például hogy az obfs4-en minden oldal kimenő forgalma
+nagyjából 1,75-szörös), és csak az marad meg, mennyiben tér el egy oldal az
+adott transzport tipikus oldalától. Az átskálázáshoz nem kell tudni, melyik
+forgalom melyik oldalhoz tartozik, így a támadó címkék nélkül, az új
+transzporton gyűjtött bármilyen forgalommal is elvégezhetné. Átskálázás után a
+random forest baseline--obfs4 átvitele körülbelül 15\%-ról
+65\%-ra javult, a Snowflake-nél pedig ennél jóval kisebb javulás látszott
 (31\%-ról 49\%-ra).
 
 Átskálázás nélkül az obfs4 messzebb esik a baseline-tól, mint a Snowflake,
