@@ -83,7 +83,7 @@ def cross_matrix(transport, collection):
     for i in range(3):
         for j in range(3):
             dark = vals[i, j] > 60
-            ax.text(j, i, f"{vals[i, j]:.1f}\n± {sds[i, j]:.1f}", ha="center", va="center",
+            ax.text(j, i, f"{vals[i, j]:.1f}\n± {sds[i, j]:.1f}".replace(".", ","), ha="center", va="center",
                     fontsize=8.5, color="white" if dark else INK)
     labels = [ARM_LABEL[a] for a in ARMS]
     ax.set_xticks(range(3), labels)
@@ -136,7 +136,7 @@ def curve(scen, collection):
     ax.errorbar(x, mean, yerr=sd, color=ARM_COLOR["baseline"], marker="o", markersize=5,
                 linewidth=2, capsize=3, elinewidth=1)
     for xi, m in zip(x, mean):
-        ax.annotate(f"{m:.1f}", (xi, m), textcoords="offset points", xytext=(0, 12),
+        ax.annotate(f"{m:.1f}".replace(".", ","), (xi, m), textcoords="offset points", xytext=(0, 12),
                     ha="center", fontsize=7.5, color=INK_2)
     ax.set_xticks(x, ns[:-1] + ["összes"])
     ax.set_xlabel("tanító minták oldalanként (n)")
@@ -195,10 +195,10 @@ def precision(prec, collection):
             ax.plot(x, p, marker=ARM_MARKER[arm], markersize=5.5, color=ARM_COLOR[arm],
                     markerfacecolor="white" if fp == 0 else ARM_COLOR[arm], markeredgewidth=1.4)
     ax.set_xscale("log")
-    ax.set_xticks(rates, [f"{100 * b:g}%" for b in rates])
+    ax.set_xticks(rates, [f"{100 * b:g}%".replace(".", ",") for b in rates])
     ax.minorticks_off()
     ax.invert_xaxis()
-    ax.set_xlabel("alapráta: a monitorozott oldalakra eső oldalbetöltések aránya")
+    ax.set_xlabel("bázisráta: a megfigyelt oldalakra eső látogatások aránya")
     ax.set_ylabel("legjobb precizitás, TPR ≥ 50% (%)")
     ax.set_ylim(0, 102)
     Line2D = matplotlib.lines.Line2D

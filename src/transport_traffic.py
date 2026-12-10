@@ -215,7 +215,7 @@ def shift_figure(shift, collection):
                        label=ARM_LABEL[arm] if i == 0 else None)
             med = shift[arm][k]["median_ratio"]
             ax.plot([x0 - 0.14, x0 + 0.14], [med, med], color=INK, lw=2, solid_capstyle="round")
-            ax.annotate(f"×{med:.2f}", (x0, vals.max()), xytext=(0, 4),
+            ax.annotate(f"×{med:.2f}".replace(".", ","), (x0, vals.max()), xytext=(0, 4),
                         textcoords="offset points", ha="center", fontsize=7, color=INK_2)
     ax.axhline(1, color=MUTED, lw=1, ls="--")
     ax.set_yscale("log", base=2)
@@ -254,12 +254,12 @@ def transfer_figure(transfer, collection):
     ax.set_yticks(range(len(pairs)))
     ax.set_yticklabels([" → ".join(ARM_LABEL[a] for a in p.split("->")) for p in pairs[::-1]])
     ax.set_xlim(0, 100)
-    ax.set_xlabel("pontosság a célmódon (%)")
+    ax.set_xlabel("pontosság a cél transzporton (%)")
     ax.grid(axis="y", visible=False)
     handles = [Line2D([], [], ls="", marker="o", mfc="white", mec=MUTED, mew=1.6, ms=6,
                       label="8 jellemző, RF"),
                Line2D([], [], ls="", marker="o", color=MUTED, ms=6,
-                      label="ugyanaz, módonként átskálázva")]
+                      label="ugyanaz, transzportonként átskálázva")]
     if df_run:
         handles.append(Line2D([], [], ls="", marker="D", color=INK, ms=5, label="DF"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3,
