@@ -6,11 +6,13 @@
 #                            text red and struck through. REF defaults to
 #                            2f4bf31, the v1 sent to the konzulens.
 #
-# Needs MiKTeX (xelatex, bibtex, latexdiff) and Perl (Git Bash has one).
+# Needs xelatex, bibtex and latexdiff: MiKTeX on Windows (run from Git Bash,
+# whose Perl latexdiff uses), or TeX Live on Linux (on Fedora:
+# texlive-scheme-medium, texlive-latexdiff, texlive-tex-gyre).
 # Everything temporary goes to build/, which is gitignored.
 set -euo pipefail
 cd "$(dirname "$0")"
-MIKTEX="$LOCALAPPDATA/Programs/MiKTeX/miktex/bin/x64"
+MIKTEX="${LOCALAPPDATA:-/nonexistent}/Programs/MiKTeX/miktex/bin/x64"
 [ -d "$MIKTEX" ] && PATH="$MIKTEX:$PATH"
 
 latex() { # $1 = path of the .tex to compile, from this folder
@@ -22,7 +24,9 @@ latex() { # $1 = path of the .tex to compile, from this folder
 build_thesis() {
   mkdir -p build/content build/include
   latex thesis.tex
-  (cd build && bibtex -include-directory=.. thesis > bibtex.out.txt 2>&1) \
+  # MiKTeX's bibtex ignores BIBINPUTS and needs its own flag; TeX Live's has no such flag.
+  local inc=""; bibtex --version 2>/dev/null | grep -q MiKTeX && inc="-include-directory=.."
+  (cd build && BIBINPUTS=..: BSTINPUTS=..: bibtex $inc thesis > bibtex.out.txt 2>&1) \
     || { cat build/bibtex.out.txt; exit 1; }
   latex thesis.tex
   latex thesis.tex
@@ -42,8 +46,9 @@ build_diff() {
          build/old/thesis.tex build/old/content/appendices.tex \
          build/new/thesis.tex build/new/content/appendices.tex
   # --flatten inlines the chapters, so the diff covers the whole text
-  # (latexdiff-so bundles the Perl module that plain latexdiff needs).
-  latexdiff-so --flatten --encoding=utf8 --type=UNDERLINE \
+  # (latexdiff-so bundles the Perl module that Git Bash's Perl lacks).
+  local ld=latexdiff; command -v latexdiff-so >/dev/null && ld=latexdiff-so
+  $ld --flatten --encoding=utf8 --type=UNDERLINE \
      --exclude-textcmd="section,subsection,subsubsection,chapter" \
      build/old/thesis.tex build/new/thesis.tex \
      > build/thesis-diff.tex 2> build/latexdiff.out.txt

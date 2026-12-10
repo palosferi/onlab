@@ -532,6 +532,10 @@ Rewritten 2026-10-21. Done before that: tb-main and S2 collected, DF transport
 + R1/R2/R4 on both on Kaggle, R3 and figures on both, admin (feladatkiírás,
 adatlap; the 10-19 hitelesítés needed nothing from the student).
 
+**In progress since 2026-12-09: style rewrite of the thesis text, one chapter
+per commit, declared in the AI table. State, rules and steps:
+`docs/writing/HANDOFF_style_rewrite.md`.**
+
 1. Push `szakdolgozat` after each commit. Since 2026-11-26 git on the Fedora
    laptop uses gh's login (`gh auth setup-git`), so Claude can push too.
 2. **Write the thesis** (submission 2026-12-11 12:00). The skeleton is in

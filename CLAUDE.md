@@ -48,7 +48,8 @@ training belongs on a laptop: the server has four slow cores.
 - `docs/THESIS_STATUS.md` — where the work stands: what is running, results so
   far, open tasks. Read it first and update it when that changes.
 - `szakdolgozat/` — the thesis text (BME LaTeX template, Hungarian). Build with
-  `latexmk -xelatex thesis.tex` in that directory.
+  `latexmk -xelatex thesis.tex` in that directory, or `./build.sh` (output in
+  the ignored `build/`); `./build.sh diff [REF]` marks every change since REF.
 - `onlab/` — the finished önlab's report, slides and documents. Reference only.
 - `tests/` — plain scripts, no pytest. Run a file directly; it prints `n/n
   passed` and exits non-zero on failure. Cases needing `tcpdump` skip when it is
