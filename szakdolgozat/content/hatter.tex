@@ -57,22 +57,21 @@ protokollja), és azon
 keresztül éri el a Snowflake-hidat~\cite{bocovich2024}, így szintén megkerüli
 a cenzúrát.
 
-A cenzúrázott hálózatok gyakran mélycsomag-vizsgálattal (deep packet
-inspection, DPI) szűrik ki a Tor-forgalmat, vagyis a forgalom jellemzőiből
-ismerik fel, hogy egy kapcsolat Tor-kapcsolat-e. A DPI mellett aktív
-próbálgatást is alkalmaznak: a kínai Great Firewall például rácsatlakozik a
-gyanús címekre, és ha azok Tor-hídként válaszolnak, blokkolja
-őket~\cite{ensafi2015}. A transzportok ez ellen a cenzúra ellen dolgoznak. Az
-obfs4 nevében a négyes a generációszám, elődei az obfs2 és az obfs3 voltak.
-Velük ellentétben az obfs4 próbálgatásálló: a híd tanúsítványa nélkül
-senkinek, így a Great Firewallnak sem válaszol. A transzportok közé tartozik
-még a domain frontingot használó meek~\cite{fifield2015}, amely a
-forgalmat egy nagy, ezért nehezen tiltható szolgáltató domainje mögé rejti, és az általam is
-vizsgált Snowflake, amelynek forgalma egy önkéntes WebRTC-proxyn keresztül
-halad, így a metaadatok alapján WebRTC-kapcsolatnak, például videóhívásnak
-látszik; a brokert a kliens egy álcázott csatornán éri el. Az általam használt
-saját obfs4-híd iat-mode=0 beállítással futott, vagyis az obfs4
-időzítés-elfedése ki volt kapcsolva, ezért az obfs4 a csomagok
+A cenzorok a Tor-forgalmat gyakran mélycsomag-vizsgálattal (deep packet
+inspection, DPI) szűrik ki, vagyis a forgalom jellemzőiből ismerik fel, hogy
+egy kapcsolat Tor-kapcsolat-e. Emellett aktív próbálgatást is alkalmaznak: a
+kínai Great Firewall például rácsatlakozik a gyanús címekre, és ha azok
+Tor-hídként válaszolnak, blokkolja őket~\cite{ensafi2015}. Az obfs4 mindkettő
+ellen véd: forgalma véletlen bájtfolyamnak látszik, a híd pedig a tanúsítványa
+nélkül senkinek, így a Great Firewallnak sem válaszol. A Snowflake forgalma a
+metaadatok alapján WebRTC-kapcsolatnak, például videóhívásnak látszik, a
+brokert pedig a kliens egy álcázott csatornán éri el. Más transzportok is
+léteznek, például a domain frontingot használó meek~\cite{fifield2015}, amely a
+forgalmat egy nagy, ezért nehezen tiltható szolgáltató domainje mögé rejti; a
+dolgozatban az obfs4-et és a Snowflake-et vizsgálom.
+
+Az általam használt saját obfs4-híd az alapértelmezett iat-mode=0 beállítással
+futott, vagyis az obfs4 időzítés-elfedése ki volt kapcsolva: a csomagok
 méretét elfedte, az időzítésüket viszont nem.
 
 \section{Weboldal-ujjlenyomatozás}\label{sec:wf}
