@@ -6,41 +6,40 @@
 
 \section{Jellemzőkinyerés: cellák}\label{sec:cellak}
 
-Azért nem csomagokat adok a DF-nek, mert a különböző transzportok
-különbözőképpen darabolják a forgalmat: a Snowflake például körülbelül
-négyszer annyi csomagot küld ugyanarra az oldalra, mint a baseline. Így a
-csomag nem összehasonlítható egység, ezért cellákkal dolgoztam. Minden csomag
-bájtszámát elosztottam 514-gyel (ennyi egy Tor-cella), kerekítettem, és
-annyiszor írtam be a csomag irányát: $+1$ kifelé, $-1$ befelé. Így a tiszta
-ACK-csomagok 0 cellára kerekednek és kiesnek. A cellákban mért hossz a három
-transzportnál 15\%-on belül egyezett, ez mutatta a módszer hatékonyságát. A
-tavaszi adaton ez a módszer jobb eredményt is adott, mint a sima irányokkal
-való munka.
-A gép a TCP-szegmenseket is összevonja (GRO), így nemcsak a Snowflake és az
-obfs4, hanem a baseline csomagjai sem állandó méretűek: a több TCP-szegmensből
-összevont keretek akár kb. 6 kilobájtosak is lehetnek.
+Azért nem csomagokat adok a DF-nek, mert a transzportok eltérően darabolják a
+forgalmat: a Snowflake például ugyanarra az oldalra körülbelül négyszer annyi
+csomagot küld, mint a baseline. A csomag tehát nem összehasonlítható egység,
+ezért cellákkal dolgoztam. Minden csomag bájtszámát elosztottam 514-gyel
+(ennyi egy Tor-cella), kerekítettem, és ahány cella jött ki, annyiszor írtam
+be a csomag irányát: $+1$-et kifelé, $-1$-et befelé. Így a tiszta ACK-csomagok
+0 cellára kerekednek, és kiesnek. A cellákban mért hossz a három transzportnál
+15\%-on belül egyezett, ami a módszer hatékonyságát mutatta, a tavaszi adaton
+pedig ez a módszer jobb eredményt is adott, mint a sima irányokkal való munka.
+Ráadásul a gép a TCP-szegmenseket is összevonja (GRO), így nemcsak a Snowflake
+és az obfs4, hanem a baseline csomagjai sem állandó méretűek: a több
+TCP-szegmensből összevont keretek akár kb. 6 kilobájtosak is lehetnek.
 
 \section{Szekvenciahossz}\label{sec:hossz}
 
 A medián forgalom körülbelül 8000 cella hosszú, és a forgalmak kb. 60\%-a
-teljesen belefér a 10\,000 cella hosszú bemenetbe. A rövidebbet nullákkal
-töltöm fel, a hosszabbat pedig levágom. A hossz mindhárom transzportra
-ugyanaz. Az eredeti DF 5000-et használ~\cite{sirinam2018}.
+teljesen belefér a 10\,000 cella hosszú bemenetbe. A rövidebb forgalmakat
+nullákkal töltöm fel, a hosszabbakat levágom. A hossz mindhárom transzportra
+ugyanaz; az eredeti DF 5000 hosszú bemenetet használ~\cite{sirinam2018}.
 
 A cellás bemenetet azért választottam, mert a tavaszi adaton végzett
-összehasonlításban jobb eredményt adott a sima iránynál: a baseline-on
-87,7\%, obfs4-en 79,5\%, átvitelnél 17,6\%, szemben az irány 84,5, 73,0 és
-15,2\%-ával. Ez azt jelenti, hogy egy támadó is cellát használna, ha erre
-rájön, így ezt volt valószerűbb modelleznem.
+összehasonlításban jobb eredményt adott a sima iránynál: baseline-on 87,7\%,
+obfs4-en 79,5\%, átvitelnél 17,6\% volt a pontossága, szemben az irány 84,5,
+73,0 és 15,2\%-ával. Ha egy támadó erre rájön, ő is a cellás bemenetet
+használná, így ennek a modellezése volt valószerűbb.
 
 \section{A modell és a tanítás}\label{sec:modell}
 
 A DF modell négy konvolúciós blokkból áll, rendre 32, 64, 128 és 256 szűrővel,
 8-as kernellel, batch normalizációval, max poolinggal és dropouttal. Az első
-blokkban ELU, a többiben ReLU aktivációt használok. Utána két 512-es, teljesen
-összekötött réteg és egy softmax kimenet következik. A tanítás Adamax
-optimalizálóval, 0{,}002-es tanulási rátával és 128-as batch-mérettel
-történik. A beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
+blokkban ELU, a többiben ReLU aktivációt használok. Ezeket két 512-es,
+teljesen összekötött réteg és egy softmax kimenet követi. A tanításhoz Adamax
+optimalizálót, 0{,}002-es tanulási rátát és 128-as batch-méretet használok. A
+beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
 
 \begin{table}[ht]
   \centering
@@ -62,90 +61,91 @@ történik. A beállításokat a~\ref{tab:df}.~táblázat foglalja össze.
 \end{table}
 
 
-Az eredeti cikk fix 30 epochot használ, oldalanként 800-nál több
-forgalommal~\cite{sirinam2018}. Nekem általában 30--40 forgalom van
-oldalanként, ezért legfeljebb 150 epochig tanítok, korai leállítással a
-validációs veszteség alapján; a türelem 30 epoch, és legalább 50 epoch a
-minimum.
+Az eredeti cikk fix 30 epochot használ, oldalanként több mint 800
+forgalommal~\cite{sirinam2018}. Nekem oldalanként általában csak 30--40
+forgalom van, ezért legfeljebb 150 epochig tanítok, a validációs veszteség
+alapján korai leállítással; a türelem 30 epoch, a minimum pedig 50 epoch.
 
 \section{Adatfelosztás és ismételt futtatás}\label{sec:felosztas}
 
-Az adatot időrendben osztom fel: minden oldal utolsó 20\%-a a teszthalmazba
-kerül, a tanítórész legkésőbbi 2--3 forgalma pedig a validációs halmazba. A
-seedek 42, 43 és 44, és az eredményeket átlag~$\pm$~szórás formában közlöm.
-Egy futás nem mérés: ugyanaz a kód két gépen egyszer 73\%-ot, egyszer 28\%-ot
-adott. Ezért futtattam mindent három seeddel. A futások a Kaggle T4-es
-GPU-ján készültek. A Kaggle GPU azért kellett a DF futtatásához, mert ezt a
-szerver és a laptop már nem bírta volna: az otthoni szerverem túl lassú
-ehhez, a laptopon a CPU-s futások nagyon sokáig tartottak, és a laptopra a
-mindennapi tanulmányaimhoz és munkámhoz is szükségem volt. A Kaggle T4-en
-ugyanaz a kód futott, a szervernél gyorsabban, a laptopnál szabadabban. A
-tb-main CPU-n és GPU-n mellesleg egy százalékponton belül ugyanazt adta.
+Az adatot időrendben osztom fel: minden oldal utolsó 20\%-a a teszthalmazba, a
+tanítórész legkésőbbi 2--3 forgalma pedig a validációs halmazba kerül. Egy
+futás nem mérés: ugyanaz a kód két gépen egyszer 73\%-ot, egyszer 28\%-ot
+adott. Ezért mindent három seeddel (42, 43 és 44) futtattam, és az
+eredményeket átlag~$\pm$~szórás formában közlöm. A futások a Kaggle T4-es
+GPU-ján készültek, mert a DF futtatását a szerver és a laptop már nem bírta
+volna: az otthoni szerverem ehhez túl lassú, a laptopon a CPU-s futások nagyon
+sokáig tartottak, és a laptopra a mindennapi tanulmányaimhoz és munkámhoz is
+szükségem volt. A Kaggle T4-en ugyanaz a kód futott, a szervernél gyorsabban,
+a laptopnál szabadabban. A tb-main CPU-n és GPU-n egyébként egy százalékponton
+belül ugyanazt az eredményt adta.
 
-A zárt világban pontosságot közlök, nem pedig macro-F1-et vagy precizitást.
-Ez azért lehetséges, mert az osztályok kiegyensúlyozottak, oldalanként
-mindenhol körülbelül 40 látogatás van, így a macro-F1 szinte ugyanannyi lenne:
-például 97,7\% és 97,6\%, vagyis tizedesre is majdnem megegyezik a kettő.
+A zárt világban pontosságot közlök, nem macro-F1-et vagy precizitást. Ezt az
+teszi lehetővé, hogy az osztályok kiegyensúlyozottak: oldalanként mindenhol
+körülbelül 40 látogatás van, így a macro-F1 szinte ugyanannyi lenne, például
+97,7\% és 97,6\%, vagyis a kettő tizedesre is majdnem megegyezik.
 
 \section{Kiértékelési forgatókönyvek}\label{sec:forgatokonyvek}
 
-Zárt világú kísérletet futtatok karonként. A transzportok közötti átvitelt egy
+Karonként zárt világú kísérletet futtatok. A transzportok közötti átvitelt egy
 $3\times3$-as mátrixszal vizsgálom: a tanítás az egyik, a teszt a másik
-transzporton történik. A leave-one-out két transzporton tanít, és a
-harmadikon tesztel. Az együttes (pooled) tanításban mindhárom transzport együtt szerepel
-a tanításban. A háttérfülnél a tiszta modellt vetem össze azzal, amelyik
-háttérfüles forgalmat is látott. Végül van a nyílt világ.
+transzporton történik. A leave-one-out két transzporton tanít, és a harmadikon
+tesztel, az együttes (pooled) tanításban pedig mindhárom transzport szerepel.
+A háttérfülnél a tiszta modellt vetem össze azzal, amelyik háttérfüles
+forgalmat is látott. Végül a nyílt világot vizsgálom.
 
-Továbbá az R1-ben az a kérdés, hány célforgalom kell: a baseline mellé
-oldalanként $k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben
-az a kérdés, hogy mekkora a megfigyelt halmaz: 5, 10, 20 vagy 50 oldal. 
+Az R1-ben azt vizsgálom, hány célforgalom kell: a baseline mellé oldalanként
+$k$ obfs4- vagy Snowflake-forgalmat adok a tanításhoz. Az R2-ben azt, hogyan
+függ az eredmény a megfigyelt halmaz méretétől, amely 5, 10, 20 vagy 50 oldal.
 
-Az R4, azaz a tanulási görbe kérdése azt firtatja, hogy a támadónak mennyi
-adatot kell gyűjtenie egy adott oldalról, és mi az ideális
-erőforrás--pontosság arány, amely jó támadási pontot ad neki, de nem
-pazarolja az erőforrásait. Ennek alapján oldalanként 5, 10, 15, 20 és az
-összes látogatással külön-külön mértem a pontosságot, amely egyre nőtt, de eltérő lépésekben.
+Az R4, vagyis a tanulási görbe azt vizsgálja, mennyi adatot kell a támadónak
+egy adott oldalról gyűjtenie, és mi az ideális erőforrás--pontosság arány,
+amellyel még hatékonyan támad, de nem pazarolja az erőforrásait. Ehhez
+oldalanként 5, 10, 15 és 20 látogatással, valamint az összes látogatással
+külön-külön mértem a pontosságot, amely egyre nőtt, de eltérő lépésekben.
 
 \section{Nyílt világ és precizitás}\label{sec:nyiltvilag}
 
-A modell akkor riaszt, ha egy megfigyelt oldalra adott biztonsága egy küszöb
-fölött van. Itt nem pontosságot mérek, hanem TPR-t, FPR-t és precizitást. A
-TPR azt mutatja, hogy a megfigyelt látogatások hányadát ismeri fel, az FPR
-azt, hogy a nem megfigyeltek hányadát hiszi megfigyeltnek. A valóságban a
-látogatások túlnyomó része nem megfigyelt (a bázisráta például 1\%), ezért a
-precizitás dönti el, hasznos-e a támadás: a riasztások hány százaléka igazi (\ref{eq:precizitas}.~képlet).
+A modell akkor riaszt, ha valamelyik megfigyelt oldalra adott biztonsága egy
+küszöb fölött van. Itt nem pontosságot mérek, hanem TPR-t, FPR-t és
+precizitást. A TPR azt mutatja, hogy a modell a megfigyelt látogatások
+hányadát ismeri fel, az FPR pedig azt, hogy a nem megfigyeltek hányadát hiszi
+megfigyeltnek. A valóságban a látogatások túlnyomó része nem megfigyelt
+oldalra irányul (a bázisráta például 1\%), ezért a precizitás dönti el,
+hasznos-e a támadás: azt mutatja meg, hogy a riasztások hány százaléka igazi
+(\ref{eq:precizitas}.~képlet).
 
 \begin{equation}
   \text{precizitás} = \frac{\mathrm{TPR}\cdot b}{\mathrm{TPR}\cdot b + \mathrm{FPR}\cdot (1-b)}
   \label{eq:precizitas}
 \end{equation}
-A precizitás képletében $b$ a bázisráta (base rate): az összes látogatásnak
-az a része, amely megfigyelt oldalakra irányul. Például $b = 1\%$ esetén 1000
-látogatásból 10 megy megfigyelt oldalra, 990 pedig nem. Ha a TPR 90\%, akkor
-a DF modell a 10 megfigyelt látogatásból 9-et ismer fel helyesen. Ezt
-azonban már egy 1\%-os FPR is ellensúlyozza: a 990 nem megfigyelt látogatásból
-körülbelül 10-et is megfigyeltnek hisz, így a riasztásoknak csak nagyjából a
-fele igazi. Minél ritkább egy megfigyelt oldal, vagyis minél kisebb a
-bázisráta, annál több hamis riasztás jut egy igazira.
+A képletben $b$ a bázisráta (base rate): az összes látogatásnak az a része,
+amely megfigyelt oldalakra irányul. Például $b = 1\%$ esetén 1000 látogatásból
+10 megy megfigyelt oldalra, 990 pedig nem. Ha a TPR 90\%, a DF modell a 10
+megfigyelt látogatásból 9-et helyesen ismer fel. Ezt azonban már egy 1\%-os
+FPR is ellensúlyozza: a 990 nem megfigyelt látogatásból körülbelül 10-et is
+megfigyeltnek hisz, így a riasztásoknak csak nagyjából a fele igazi. Minél
+ritkább egy megfigyelt oldal, vagyis minél kisebb a bázisráta, annál több
+hamis riasztás jut egy igazira.
 % Claude javítása: a diktálásban 990-ből 99 hamis riasztás szerepelt; 990
 % 1%-a kb. 10.
 
 
-A nyílt világban a modellt $n+1$ osztályon tanítom: a megfigyelt oldalak
-mellé egy plusz osztály kerül, a nem megfigyelt. Mivel minden nem megfigyelt
+A nyílt világban a modellt $n+1$ osztályon tanítom: a megfigyelt oldalak mellé
+egy további, ,,nem megfigyelt'' osztály kerül. Mivel minden nem megfigyelt
 oldalt csak egyszer látogattam meg, az időrendi vágás miatt a tanító- és a
-tesztoldalak különböznek, így a teszten nem lehetnek olyan oldalak, amelyeket
+tesztoldalak különböznek, így a tesztben nem szerepelhet olyan oldal, amelyet
 a modell a tanítás során már látott.
 
-A legjobb küszöböt a teszthalmazon választom, ez optimista. Karonként csak kb. 96 nem megfigyelt
-tesztforgalom van, így 1\% alatti FPR nem látszik; a baseline-on ezt az
-s2-extra 1182 oldalával bővítettem, az obfs4 és a Snowflake precizitása ezért
-széles tartományban marad. A három seed
-hamis pozitívjait összegzem, és 95\%-os Clopper--Pearson
-tartományt~\cite{clopper1934} adok. Ez eltér attól a módszertől, mintha a
-seedeket külön vettem volna. Annak ellenére, hogy volt olyan eset, ahol 0
-hamis pozitív volt, ez nem 100\%-os precizitást jelent, mert nem volt elég
-minta ahhoz, hogy kimondhassam, tényleg 0 a hamis pozitívok aránya; ehhez
+A legjobb küszöböt a teszthalmazon választom, ami optimista becslést ad.
+Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így 1\% alatti FPR nem
+látszik; a baseline-on ezt az s2-extra 1182 oldalával bővítettem, az obfs4 és
+a Snowflake precizitása ezért széles tartományban marad. A három seed hamis
+pozitívjait összegzem, és 95\%-os Clopper--Pearson
+tartományt~\cite{clopper1934} adok; ez eltér attól, mintha a seedeket
+külön-külön vettem volna. Volt olyan eset, ahol egyetlen hamis pozitív sem
+volt, ez azonban nem jelent 100\%-os precizitást, mert nem volt elég minta
+annak kimondásához, hogy a hamis pozitívok aránya valóban 0; ehhez
 gyakorlatilag végtelen mintára lett volna szükség. 288 forgalomból 0 hamis
-pozitív csak annyit mond, hogy az FPR valószínűleg 1\% alatti, nem pedig azt,
-hogy 0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.
+pozitív csak annyit mond, hogy az FPR valószínűleg 1\% alatti, azt nem, hogy
+0\%. Az ábrán ezt üres jellel, felső korlátként jelöltem.
