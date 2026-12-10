@@ -4,48 +4,52 @@
 % Tényanyag: docs/writing/ch3_adatgyujtes_facts.md
 
 \section{Mérési környezet}\label{sec:kornyezet}
-% Összerakva a 12-06-i diktálásodból (docs/writing/ch3_interview.md). Olvasd
-% fel, írd át, ami nem úgy hangzik, ahogy te mondanád.
-
-A szerveren lévő Tor Browser a három transzport egyikén indítja el a kérést,
-amely a transzporttól függően UDP-n vagy TCP-n megy ki a hálózatra. A
-szerverről kilépő, az első Tor-csomópont felé tartó csomagokat a szerveren
-futó \texttt{tcpdump} rögzíti. A kérés ezután áthalad a Tor-hálózaton, eléri a
-weboldalt, az pedig visszaküldi a választ.
-% A novemberi első mondatod volt ez, ott félbemaradt ("mire az visszaküldi
-% a"); így fejeztem be, írd át, ha mást akartál.
-
-Három külön Tor-példányt futtatok, transzportonként egyet; a dolgozatban
-ezeket karoknak nevezem (baseline, obfs4 és Snowflake kar). A példányok csak a
-transzportban térnek el.
-Erre azért van szükség, mert a DF különben olyan tényezőkre is rátanulhatna,
-mint az adott Tor-verzió vagy más környezeti jellemzők, amelyek a weboldaltól
-és a transzporttól teljesen függetlenek; ezt szerettem volna a lehető
-legjobban elkerülni. Mindegyik példánynak saját vezérlőportja (control port)
-van, ezen keresztül küldök neki minden látogatás után NEWNYM jelet, amellyel új
-áramkört kérek (\ref{sec:latogatas}.~szakasz).
+% Összerakva a 12-06-i diktálásodból; 12-10: karonként átrendezve (Claude).
 % Claude javítása: a diktálásban a vezérlőport "a három közötti váltogatásra"
 % szolgált; a karok között a SOCKS-portok váltanak, a vezérlőport a NEWNYM-hez kell.
+% Claude javítása: a guardnál a diktálásban fordított volt az ok-okozat.
 
-Az önkéntes híd helyett azért használtam privát obfs4-hidat, mert tavasszal a
-kísérlet során gondok voltak vele: előfordult, hogy leállt, és az is, hogy a
-Tor Project által kiosztott önkéntes hidak közül egyik sem működött. Ezért egy
-saját magam által futtatott, nem publikus hidat állítottam be, így a kísérlet
-ezen része nem függött önkéntes hidaktól.
+A gyűjtés egy otthoni szerveren, egy régi laptopon futott
+(\ref{tab:kornyezet}.~táblázat). Ezen fut a Tor Browser, amely minden
+látogatást a három transzport egyikén indít el. A forgalom a transzporttól
+függően TCP-n vagy UDP-n hagyja el a szervert, áthalad a Tor-hálózaton, és
+eléri a weboldalt, amely ugyanezen az úton küldi vissza a választ. A szerver
+és az első Tor-csomópont közötti forgalmat mindkét irányban a szerveren futó
+\texttt{tcpdump} rögzíti, vagyis pontosan azt a szakaszt, amelyet a támadó is
+lát (\ref{fig:setup}.~ábra).
 
-A Snowflake-nél a hidat a Tor Project üzemelteti, ez rögzített; az önkéntes
-WebRTC-proxy viszont gyakran változik, akár egy forgalomrögzítés közben is.
+Három külön Tor-példányt futtatok, transzportonként egyet; a dolgozatban
+ezeket karoknak nevezem (baseline, obfs4 és Snowflake kar). A böngésző
+látogatásonként a soron következő kar példányához csatlakozik, így a karok
+között nem kell a Tort újraindítani vagy átkonfigurálni. A példányok
+ugyanazzal a Tor-verzióval és beállításokkal futnak, és csak a transzportban
+térnek el. Erre azért van szükség, mert a DF különben olyan tényezőkre is
+rátanulhatna, amelyek a weboldaltól és a transzporttól függetlenek, például a
+Tor-verzióra. Mindegyik példánynak saját vezérlőportja (control port) van,
+ezen keresztül küldök neki minden látogatás után NEWNYM jelet, amellyel új
+áramkört kérek (\ref{sec:latogatas}.~szakasz).
 
-A baseline guardját azért nem rögzítettem, mert a guard változhat: ha az
-elején kiválasztott guardot rögzíteném, az a gyűjtés közben kieshetne, és
-ezzel adat veszne el. Szeptember végén ez meg is történt: a gyűjtés során
-rögzített guard leírója (a csomópont adatait tartalmazó, a hálózatban
-közzétett leírás) megváltozott, a StrictNodes beállítás mellett, amely
-megtiltja, hogy a Tor a rögzített guardon kívül mást használjon, a Tor
-ezután nem tudott áramkört építeni, és egy előzetes oldalszűrés (\ref{sec:oldalhalmazok}.~szakasz) adatai
-sajnos elvesztek. A gyakorlatban a guard végül ritkán változott: az S2 oldalhalmaz 3553
+A három kar más-más ponton lép be a Tor-hálózatba. A baseline a Tor által
+választott guardon keresztül csatlakozik, amelyet nem rögzítettem. Kezdetben
+rögzítettem, de szeptember végén a guard leírója (a csomópont adatait
+tartalmazó, a hálózatban közzétett leírás) megváltozott. A StrictNodes
+beállítás, amely megtiltja, hogy a Tor a rögzített guardon kívül mást
+használjon, ezután megakadályozta az áramkörök építését, és egy előzetes
+oldalszűrés (\ref{sec:oldalhalmazok}.~szakasz) adatai elvesztek. Rögzítés
+nélkül a guard a gyakorlatban ritkán változott: az S2 oldalhalmaz 3553
 baseline-látogatásából 3551-nek ugyanaz volt a guardja.
-% Claude javítása: a diktálásban fordított volt az ok-okozat.
+
+Az obfs4 kar egy saját, nem publikus hídon keresztül csatlakozik, amely egy
+Azure-beli virtuális gépen fut. Tavasszal a Tor Project által kiosztott
+önkéntes hidakkal gondok voltak: előfordult, hogy a használt híd leállt, és az
+is, hogy egyik kiosztott híd sem működött. A saját híddal a kísérlet ezen
+része nem függött önkéntes hidaktól; ennek ára, hogy minden obfs4-eredmény
+egyetlen hídon alapul (\ref{sec:korlatok}.~szakasz).
+
+A Snowflake kar hídját a Tor Project üzemelteti, ez állandó; a kliens és a
+híd közötti önkéntes WebRTC-proxy viszont gyakran változik, akár egy
+forgalomrögzítés közben is, ezért a Snowflake-forgalmat utólag kell szűrni
+(\ref{sec:latogatas}.~szakasz).
 
 A mérőkörnyezetet a~\ref{fig:setup}.~ábra, főbb adatait a~\ref{tab:kornyezet}.~táblázat foglalja össze.
 
