@@ -532,10 +532,15 @@ Rewritten 2026-10-21. Done before that: tb-main and S2 collected, DF transport
 + R1/R2/R4 on both on Kaggle, R3 and figures on both, admin (feladatkiírás,
 adatlap; the 10-19 hitelesítés needed nothing from the student).
 
-**Style rewrite of the thesis text (2026-12-09 – 12-10): chapters 1–7 done,
-one commit per chapter, declared in the AI table; running text 50 223.
-Waiting for the student's read of the rewritten chapters (ch. 1 style not yet
-confirmed). Rules: `docs/writing/HANDOFF_style_rewrite.md`.**
+**Text finalised (2026-12-09 – 12-11):** style rewrite (ch. 1–7), logic and
+consistency pass, humanizer pass, then a section-by-section pass on the
+student's read-through questions (abstracts for a non-specialist reader,
+terms explained at first use, konzulens credit moved to the
+acknowledgements, open-world scope stated) and figures regenerated with
+decimal commas. 53 pages, running text 59 954. Konzulens: will read later,
+said the deadline is soft; upload the best version to the portal anyway.
+Left: student's final read, 30% AI estimate re-check, upload, tag
+`szakdolgozat-beadas`.
 
 1. Push `szakdolgozat` after each commit. Since 2026-11-26 git on the Fedora
    laptop uses gh's login (`gh auth setup-git`), so Claude can push too.
