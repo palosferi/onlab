@@ -130,35 +130,33 @@ gyakorlatban használhatatlanok voltak. Ezután gazdagabb, kézzel tervezett
 jellemzőkkel és SVM-osztályozóval dolgoztak~\cite{panchenko2011}, a jellemzők
 megtervezése viszont sok manuális munkával járt. A 2010-es évek közepén Wang
 és társai áttörő kutatásai~\cite{wang2014} hozták előtérbe a k legközelebbi
-szomszéd (k-NN) módszert, amely már akár 90\%-os pontosságot is elért.
-Innentől nagyjából egy-kétévente következett újabb áttörés. 2016-ban jelent
+szomszéd (k-NN) módszert, amely már akár 90\%-os pontosságot is elért. 2016-ban jelent
 meg a kumulált csomagméretekkel dolgozó CUMUL~\cite{panchenko2016} és a random
 forest alapú jellemzőket használó k-FP~\cite{hayes2016}; a random forestet az
-önálló laboratóriumi munkám során én is vizsgáltam. 2018-ban jött a DF, egy
-konvolúciós neurális háló, amely kézi jellemzők nélkül, kísérleti környezetben
-akár 98\%-os pontosságot is elért~\cite{sirinam2018}. 2020 környékén jelent
-meg a Tik-Tok, amely az irányt és az időzítést együtt
-használja~\cite{rahman2020}. Végül a Triplet
-Fingerprintinget~\cite{sirinam2019} említem meg, amely viszonylag kevés
+önálló laboratóriumi munkám során én is vizsgáltam. 2018-ban jött a DF, egy konvolúciós neurális háló, amely kézi jellemzők
+nélkül, kísérleti környezetben akár 98\%-os pontosságot is
+elért~\cite{sirinam2018}. 2019-ben a Triplet
+Fingerprinting~\cite{sirinam2019} következett, amely viszonylag kevés
 mintából is tanul, ezért különösen releváns annak a kísérletemnek a
 szempontjából (R1), amelyben azt mérem, hány új transzporton gyűjtött
-forgalom kell a támadónak.
+forgalom kell a támadónak. 2020-ban jelent meg a Tik-Tok, amely az irányt és
+az időzítést együtt használja~\cite{rahman2020}.
 
-Az elmúlt húsz év irodalma mellett kiemelem Bahramali és társai 2023-as
-NetCLR-cikkét~\cite{bahramali2023}. A módszer adat-augmentációval készíti fel
+Az újabb munkák közül a dolgozat kérdéséhez Bahramali és társai 2023-as
+NetCLR-cikke~\cite{bahramali2023} áll a legközelebb. A módszer adat-augmentációval készíti fel
 a modellt olyan forgalmi helyzetekre, amelyekkel a tanítás során nem
 találkozott, és egy új környezetben, zárt világban, oldalanként mindössze 5
-címkézett példa alapján akár 80\%-os pontosságot ér el. Ez közel áll az én
-átviteli kérdésemhez: mennyire működik a támadás olyan környezetben, amelyet a
-támadó nem látott. Szintén 2023-ban mutatták be a USENIX Security konferencián
+címkézett példa alapján akár 80\%-os pontosságot ér el. Ugyanazt kérdezi, mint az én átviteli kísérleteim és az R1: mennyire működik
+a támadás olyan környezetben, amelyet a támadó nem látott, és mennyi új adat
+kell hozzá. Szintén 2023-ban mutatták be a USENIX Security konferencián
 Shen és társai Robust Fingerprinting cikkét~\cite{shen2023}, amely a
 védekezésekkel szemben is működő forgalom-reprezentációt javasol, és ezt
 kísérletekkel is ellenőrzi. Egy jövőbeli, védekezésre fókuszáló munka erre
 építhetne.
 
-A DF, vagyis a Deep Fingerprinting (mély ujjlenyomatozás) egy egydimenziós
-konvolúciós háló, amely a forgalom irány-sorozatán, teljesen kézi jellemzők
-nélkül tanul, és bizonyos védelmek ellen is erős~\cite{sirinam2018}. A cikk eredményeiből kiindulva ezért ezt a modellt választottam; a
+Ezek közül a DF-et választottam: egydimenziós konvolúciós hálóként a
+forgalom irány-sorozatán, kézi jellemzők nélkül tanul, és a cikk szerint a
+WTF-PAD védelem ellen is erős (\ref{sec:vedekezesek}.~szakasz). A
 dolgozatban az irány-sorozat helyett cellás bemenetet kap
 (\ref{sec:cellak}.~szakasz).
 
