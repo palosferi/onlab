@@ -162,16 +162,25 @@ dolgozatban az irány-sorozat helyett cellás bemenetet kap
 
 \section{Védekezések}\label{sec:vedekezesek}
 
-A WF ellen többféle, olykor egészen ötletes védekezést javasoltak. A BuFLO
-állandó sebességű forgalmat használ~\cite{dyer2012}, fő hátránya azonban, hogy
-nagyon drága, vagyis erőforrásigényes, ezért nem éri meg használni. A WTF-PAD
-adaptív kitöltést alkalmaz~\cite{juarez2016}, a DF azonban körülbelül 90\%-os
-pontossággal áttöri~\cite{sirinam2018}, így érdemben nem véd. A Walkie-Talkie
-félduplex kommunikációval próbálja formázni a löketeket~\cite{wang2017}, a
-gyakorlatban azonban nem terjedt el. A FRONT a WTF-PAD-hez hasonlóan kitöltést
-használ, de véletlenszerűen és a forgalom elején~\cite{gong2020}. Az obfs4
-ezekkel szemben nem a weboldal-ujjlenyomatozás, hanem a cenzúra ellen készült:
-a Tor-forgalmat a cenzor elől rejti el.
+A WF elleni védekezések a forgalom alakját változtatják meg: kitöltő
+(dummy) csomagokat szúrnak be, vagy késleltetik a valódiakat, ami
+sávszélességbe vagy késleltetésbe kerül. A BuFLO~\cite{dyer2012} állandó
+méretű csomagokat állandó ütemben küld, így a forgalom alakja alig árul el
+valamit, a többletforgalom és a késleltetés azonban akkora, hogy a
+gyakorlatban nem használható. A WTF-PAD~\cite{juarez2016} késleltetés
+nélkül, csak a forgalom szüneteibe szúr be kitöltő csomagokat; a korábbi
+támadások ellen jól védett, a DF azonban körülbelül 90\%-os pontossággal
+áttöri~\cite{sirinam2018}. A Walkie-Talkie~\cite{wang2017} félduplex
+kommunikációra kényszeríti a böngészőt, és a löketeket úgy alakítja, hogy két
+különböző oldal forgalma egyformának látsszon; a DF pontosságát körülbelül
+50\%-ra csökkenti~\cite{sirinam2018}, de a böngésző módosítását igényli, és a
+gyakorlatban nem terjedt el. A FRONT~\cite{gong2020} a forgalom elejére,
+ahol a legtöbb azonosító információ van, minden látogatásnál véletlen
+mennyiségű kitöltést szúr be. Ez éppen az a kiszámíthatatlan kitöltés,
+amelyet a~\ref{sec:tanulsagok}.~szakaszban a védekezőnek javaslok. Az obfs4
+ezekkel szemben nem a weboldal-ujjlenyomatozás, hanem a cenzúra ellen
+készült; kitöltése csak mellékhatásként változtatja meg a forgalom alakját,
+és hogy ez mennyit ér a WF ellen, a dolgozat egyik kérdése.
 % Claude javítása: "a Walkie-Talkie nem jött be" helyett "a gyakorlatban nem
 % terjedt el" (a DF-cikkben a DF ellen kb. 50%-ig véd).
 
