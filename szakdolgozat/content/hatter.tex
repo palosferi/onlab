@@ -21,15 +21,8 @@ hova megy a forgalom. Az exit éppen fordítva: ismeri a szervert, hiszen neki
 továbbítja a kérést, de nem tudja, kitől származik.
 
 A kliens a guardot hónapokra választja ki, és minden áramkörét ezen
-keresztül építi. Ha minden áramkörhöz új guardot választana, előbb-utóbb
-szinte biztosan egy rosszindulatú guardot is kifogna; ha pedig ugyanabban az
-áramkörben a kilépő csomópont is a támadóé, a kettő a forgalom időzítése
-alapján összekapcsolhatja a klienst és a szervert. Hosszan használt guarddal a kliens csak akkor van
-veszélyben, ha már az első választás rossz volt, aminek kicsi az esélye. Ha
-viszont rossz volt, a kliens a guard teljes használata alatt ki van téve
-neki; a Tor ezt a kockázatot vállalja azért, hogy a felhasználók többségét
-soha ne figyelje meg rosszindulatú guard. A dolgozat szempontjából ebből az
-a fontos, hogy a kliens és a guard közötti szakasz hosszan ugyanaz, és ezt a
+keresztül építi. Ha minden áramkörhöz új guardot választana, előbb-utóbb szinte biztosan egy
+rosszindulatú guardot is kifogna. A dolgozat szempontjából ebből az a fontos, hogy a kliens és a guard közötti szakasz hosszan ugyanaz, és ezt a
 szakaszt a guardon kívül más is láthatja, például a felhasználó
 internetszolgáltatója; a weboldal-ujjlenyomatozás támadója itt figyel
 (\ref{sec:wf}.~szakasz).
