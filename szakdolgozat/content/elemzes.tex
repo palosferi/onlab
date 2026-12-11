@@ -45,7 +45,7 @@ eltolódás az obfs4-nél és a Snowflake-nél.
 A számokból látszik (\ref{tab:jellemzok}.~táblázat, \ref{fig:shift}.~ábra),
 hogy a bejövő cellák száma alig változik, a kimenőké pedig majdnem
 kétszeresére nő ($\times$1,75). Baseline-on a kimenő csomagok 77\%-a csupán
-ACK, obfs4-en ez az arány a kimenő forgalomnak mindössze a felére (49\%) esik.
+ACK, obfs4-en viszont csak 49\%-a.
 Az obfs4 obfuszkációja azon alapul, hogy a kis kimenő csomagokat kitölti és
 keretezi, ezzel elrejti a csomagméreteket; emiatt ezek a csomagok cellányi
 méretűek lesznek, és nem esnek ki a cellás bemenetből. A több kimenő cella
@@ -71,9 +71,9 @@ kerül a zajosabba, amelynek szórását a tanítás során nem látta.
   \includegraphics[width=0.75\textwidth]{../figures/thesis/s2_traffic_transfer.pdf}
   \caption{Átviteli pontosság: random forest 8 durva jellemzőn, nyersen és transzportonként átskálázva, a DF-fel összevetve (S2)}\label{fig:transfer-rf}
 \end{figure}
-A kísérlet során azt láttam, hogy egy 8 durva jellemzőn (például a be- és
+Egy 8 durva jellemzőn (például a be- és
 kimenő cellák száma, a löketek száma és hossza) alapuló random
-forest~\cite{breiman2001} az átvitelben ugyanolyan mintát ad, mint a DF
+forest~\cite{breiman2001} az átvitelben ugyanolyan mintát adott, mint a DF
 (\ref{fig:transfer-rf}.~ábra): a durva jellemzők is ugyanott esnek. Ezután átskáláztam a jellemzőket: minden transzporton, minden jellemzőből
 kivontam az adott transzport összes forgalmán mért mediánt, és elosztottam a
 szórással. Ez eltünteti azt az eltérést, amely egy transzporton minden oldalt
