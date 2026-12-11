@@ -42,37 +42,35 @@ modelljét.
 \section{Korlátok}\label{sec:korlatok}
 
 Bár a félév eleji koncepcióhoz és különösen az önálló laboratóriumhoz képest
-sokat javítottam a kísérleten, még mindig lenne hova fejlődnie; ezeket a
-fejlesztéseket az idő és a számítási kapacitás szűkössége miatt nem tudtam
+sokat javítottam a kísérleten, további fejlesztésekre is lehetőség lenne; ezeket az idő és a számítási kapacitás szűkössége miatt nem tudtam
 véghez vinni. A munkának így több korlátja is van. Három seeddel és egyetlen,
 rögzített időrendi vágással dolgoztam, így a szórás becslése durva. Egyetlen
 obfs4-hidat használtam, ami azért lényeges, mert az obfs4 obfuszkációja a
 hídtól függ: a kitöltés méretét és módját a híd határozza meg. Az S2 és a
 tb-main gyűjtése között a környezet is változott, így a kettő közvetlen
-összehasonlítása nem teljesen korrekt. Az R3 küszöbét a teszthalmazon
+összehasonlítása csak korlátozottan érvényes. Az R3 küszöbét a teszthalmazon
 választottam, nem egy külön validációs halmazon, ezért az eredmény optimista.
-Az obfs4 és a Snowflake nyílt világához csak kb. 96 nem megfigyelt
+Az obfs4 és a Snowflake nyílt világához csak mintegy 96 nem megfigyelt
 tesztforgalom tartozott, így ezek precizitása csak széles tartománnyal adható
 meg. A nem megfigyelt oldalak mind népszerű, Toron át működő oldalak voltak;
 egy valódi felhasználó ritkább oldalakat is látogat, amelyek forgalma
 eltérhet, így a mért hamis pozitív arány erre a halmazra érvényes.
 
-A gyűjtés rövid volt: 4--5 nap alatt elkészült az egész, bár ezt egy hosszabb
-előkészítő, ötletelő és próbálkozó időszak előzte meg. Headless böngészővel
-dolgoztam, igaz, Chromium helyett Tor Browserrel, de valódi felhasználói
-interakció nélkül. Minden weboldalnak csak a főoldalát vizsgáltam. Eleinte az
+A gyűjtés rövid volt: egy-egy halmaz 4--5 nap alatt elkészült, bár ezt egy
+hosszabb előkészítő és kísérletező időszak előzte meg. A Tor Browsert headless módban,
+automatizáltan, valódi felhasználói interakció nélkül vezéreltem. Minden weboldalnak csak a főoldalát vizsgáltam. Eleinte az
 aloldalakra is ki akartam térni, de ezek weboldalanként annyira eltérőek, hogy
 a vizsgálatuk nem fért volna bele egy szakdolgozat keretei közé. Végül a
-cellákat bájtokból számolom vissza, a valódi Tor-cellákat nem látom; ez
-azonban a támadó szemszöge, így valószerű megoldás.
+cellák számát a bájtokból becsülöm, a valódi Tor-cellák nem láthatók; ez
+azonban a támadó nézőpontjának felel meg, így valószerű megoldás.
 
 Ami az eredmények általánosíthatóságát illeti: az S2 oldalait egy meglévő
 listából, a Tranco-listából, előre rögzített szűrési szabályokkal
-választottam, ezért úgy gondolom, hogy az ott kapott eredmények más népszerű
+választottam, ezért az ott kapott eredmények várhatóan más népszerű
 oldalakra is érvényesek. A tb-main oldalait viszont kézzel válogattam, így az
 ottani számok inkább az adott oldalakra jellemzők. A híd és az időszak
-esetében óvatosabb vagyok, hiszen az obfs4 kitöltése hídonként más, és csak
-egyetlen híddal, néhány nap alatt mértem. Annyit tudok, hogy egy-két hét
+tekintetében az általánosítás bizonytalanabb, hiszen az obfs4 kitöltése hídonként más, és csak
+egyetlen híddal, néhány nap alatt mértem. Annyi bizonyos, hogy egy hét
 elteltével, egy másik guardon keresztül a modell a kontroll-látogatásokon
 ugyanúgy viselkedett (\ref{sec:ellenorzes}.~szakasz).
 % Claude javítása: a diktálásban az állt, hogy az eredmények más hidakra és
