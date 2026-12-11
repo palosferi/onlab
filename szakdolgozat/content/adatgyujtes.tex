@@ -418,10 +418,9 @@ a~\ref{sec:ellenorzes}.~szakaszban bemutatott kontroll-látogatások is.
 
 \section{Üzemeltetési problémák}\label{sec:problemak}
 
-Október 14-én kétszer is komolyabb hibába futott a gyűjtés. Az egyiket egy
-általam, AI segítségével írt kód hibája okozta: betelt a \texttt{/tmp}, mert a
-Selenium minden indításnál profilmásolatot hagyott ott, és azt később sem
-törölte. Emiatt 206 látogatást újra kellett rögzítenem.
+Október 14-én kétszer is komolyabb hibába futott a gyűjtés. Az egyiket a gyűjtőkódom
+hibája okozta: a Selenium minden indításnál profilmásolatot hagyott a
+\texttt{/tmp}-ben, a kód ezeket nem törölte, így a \texttt{/tmp} betelt. Emiatt 206 látogatást újra kellett rögzítenem.
 
 A másik hiba akkor történt, amikor a hidam leállt, mert lejárt az egyéves
 Azure for Students előfizetésem. Amíg megújítottam, szüneteltetnem kellett a
@@ -429,7 +428,7 @@ gyűjtést, különben a sikertelen obfs4-látogatások elhasználták volna az
 újrapróbálkozásaikat, és a karok összefésülése is felborult volna.
 % Claude javítása: a diktálásban az okként az szerepelt, hogy a Tor által
 % adott többi híd is halott volt; a valódi ok a próbálkozások és az
-% összefésülés. Döntsd el azt is, benne hagyod-e az "AI segítségével" részt.
+% összefésülés.
 
 \section{Etikai szempontok}\label{sec:etika}
 
