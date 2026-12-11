@@ -18,7 +18,33 @@ titkosítja, és minden csomópont csak a neki szóló réteget bontja ki, ezér
 mindegyik csak a két szomszédját ismeri, és egyik sem tudja egyszerre, ki a
 kliens és ki a szerver. A guard tudja, ki a kliens, azt viszont nem, hogy
 hova megy a forgalom. Az exit éppen fordítva: ismeri a szervert, hiszen neki
-továbbítja a kérést, de nem tudja, kitől származik.
+továbbítja a kérést, de nem tudja, kitől származik. A felépítést a~\ref{fig:tor}.~ábra mutatja.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum width=17mm, minimum height=9mm, fill=white},
+      lab/.style={font=\scriptsize, fill=white, inner sep=1pt},
+      know/.style={font=\scriptsize, align=center, text=black!70}]
+    \node[box] (c) at (0,0) {kliens};
+    \node[box] (g) at (3.3,0) {guard};
+    \node[box] (m) at (6.2,0) {middle};
+    \node[box] (e) at (9.1,0) {exit};
+    \node[box] (w) at (12.2,0) {weboldal};
+    \draw[->, thick] (c) -- node[lab, below=1pt] {3 réteg} (g);
+    \draw[->, thick] (g) -- node[lab, below=1pt] {2 réteg} (m);
+    \draw[->, thick] (m) -- node[lab, below=1pt] {1 réteg} (e);
+    \draw[->, thick] (e) -- node[lab, below=1pt, align=center] {Tor-réteg\\nélkül} (w);
+    \node[know, below=7mm of g] {ismeri a klienst,\\a weboldalt nem};
+    \node[know, below=7mm of m] {egyiket sem\\ismeri};
+    \node[know, below=7mm of e] {ismeri a weboldalt,\\a klienst nem};
+    \draw[decorate, decoration={brace, amplitude=5pt}, thick, armobfs]
+      (0.85,0.6) -- (2.45,0.6) node[midway, above=6pt, font=\scriptsize, align=center, text=black]
+      {a WF-támadó\\itt figyel};
+  \end{tikzpicture}
+  \caption{Egy Tor-áramkör: a kliens három rétegben titkosít, és minden csomópont csak a saját rétegét bontja ki. A WF-támadó a kliens és az első ugrás között figyel (transzport használatakor az első ugrás a híd vagy a proxy)}\label{fig:tor}
+\end{figure}
+
 
 A kliens a guardot hónapokra választja ki, és minden áramkörét ezen
 keresztül építi. Ha minden áramkörhöz új guardot választana, előbb-utóbb szinte biztosan egy
