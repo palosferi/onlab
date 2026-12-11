@@ -90,7 +90,8 @@ random forest baseline--obfs4 átvitele körülbelül 15\%-ról
 eltérése azonban szisztematikus, ezért az átskálázás nagy részét eltünteti. A
 Snowflake véletlenszerű zaját az átskálázás nem tudja kiszűrni.
 
-Ezért volt elég az R1-ben oldalanként egyetlen obfs4-forgalom is ahhoz, hogy
+Mivel az obfs4 eltérése szisztematikus, az R1-ben oldalanként egyetlen
+obfs4-forgalom is elég volt ahhoz, hogy
 a pontosság 39,2\%-ról 79,7\%-ra emelkedjen: a szisztematikus kitöltés
 csak addig hatásos, amíg a modell nem ismeri, de ha akár egyetlen ilyen
 forgalmat is látott, könnyen rátanul, és az obfs4 elfedése hatástalanná válik.
