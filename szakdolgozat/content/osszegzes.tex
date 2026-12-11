@@ -81,33 +81,30 @@ ugyanúgy viselkedett (\ref{sec:ellenorzes}.~szakasz).
 
 \section{Tapasztalatok}
 
-Talán a legtöbb időt a híd leállása vitte el: sokáig nem jöttem rá, hogy az
-Azure-előfizetésem lejárta miatt állt le, ez tehát a saját figyelmetlenségem
-volt. A betelt \texttt{/tmp} okát is sokáig kerestem; miután azonban
-megtaláltam, nem okozott több hibát. A guard rögzítése is megállította egy
-időre a munkát, és egy oldalszűrés adatait el is veszítettem miatta. A
-legnagyobb problémát mégis azok a hibák okozták, amelyek nem állították le és
-nem is hátráltatták a kísérletet, hanem logikai bukfencként a kutatás
-minőségét rontották. Ilyen volt, hogy a nyílt világot eleinte küszöb nélkül
-értékeltem (\ref{sec:nyilt}.~szakasz), vagy hogy egy nem megfigyeltnek szánt
-oldal (a github.io) valójában egy megfigyelt oldalra irányított át, így
-majdnem hamis ,,nem megfigyelt'' mintaként került a nyílt világba. Ezért a nem
-megfigyelt oldalakat végül aszerint szűrtem, hova érkezik meg a böngésző, nem
-a domainjük szerint.
+A legtöbb időt a híd leállása emésztette fel: sokáig nem ismertem fel, hogy
+az Azure-előfizetésem lejárta miatt állt le, ez tehát a saját
+figyelmetlenségem volt. A betelt \texttt{/tmp} okát is sokáig kerestem;
+miután azonban megtaláltam, nem okozott több hibát. A guard rögzítése is
+megállította egy időre a munkát, és egy oldalszűrés adatait el is veszítettem
+miatta. A legnagyobb problémát mégis azok a hibák okozták, amelyek nem
+állították le és nem is hátráltatták a kísérletet, hanem módszertani hibaként
+a kutatás minőségét rontották. Ilyen volt, hogy a nyílt világot eleinte
+küszöb nélkül értékeltem (\ref{sec:nyilt}.~szakasz), vagy hogy egy nem
+megfigyeltnek szánt oldal (a github.io) valójában egy megfigyelt oldalra
+irányított át, így majdnem hamis ,,nem megfigyelt'' mintaként került a nyílt
+világba. Ezért a nem megfigyelt oldalakat végül aszerint szűrtem, hova érkezik
+meg a böngésző, nem a domainjük szerint.
 
-Ha most kezdeném, a célzott halmazt eleve csak célzott szempontok szerint,
-hírportálokból és adatvédelmi oldalakból állítanám össze, és
+A gyűjtést újratervezve a célzott halmazt kizárólag célzott szempontok
+szerint, hírportálokból és adatvédelmi oldalakból állítanám össze, és
 mindkét halmazhoz már a tervezéskor annyi nem megfigyelt oldalt vennék fel
 mindhárom transzporton, amennyi a precizitás méréséhez kell; így az
-s2-extrára sem lenne szükség. Az így
-megtakarított időben a félév tanulságai alapján egy védekező stratégiát
-próbálnék kialakítani.
+s2-extrára sem lenne szükség. Az így megtakarított időben a félév tanulságai
+alapján egy védekező stratégiát próbálnék kialakítani.
 
-Szakmailag főleg azt tanultam meg, mennyire nehéz olyan kutatást vagy
-kísérletet véghez vinni, amely a valós környezetet modellezi, és a lehető
-legvalószerűbben állítja elő az eredményeket. Azt is megtapasztaltam, milyen
-nehéz előre számolni azokkal az apróságokkal, amelyekről az ember nem is
-gondolná, hogy baj lesz belőlük.
+Szakmailag elsősorban azt tanultam meg, hogy a valós környezetet modellező,
+az eredményeket a lehető legvalószerűbben előállító kísérlet megtervezése és
+végrehajtása komoly kihívás.
 
 \section{Továbblépési lehetőségek}
 
