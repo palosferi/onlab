@@ -59,7 +59,13 @@ Az eredeti DF 5000 elemű bemenetet használ~\cite{sirinam2018}. Cellákban mér
 a medián forgalom körülbelül 8000 cella hosszú, így az 5000-es bemenet a
 forgalmak többségét jóval a vége előtt levágná. Ezért 10\,000 cella hosszú
 bemenetet használok, amelybe a forgalmak kb. 60\%-a teljesen belefér. A
-rövidebb forgalmakat nullákkal töltöm fel, a hosszabbakat levágom. A hossz mindhárom transzportra ugyanaz, hogy az eredmények összehasonlíthatók
+rövidebb forgalmakat nullákkal töltöm fel, a hosszabbakat levágom. A levágás
+a forgalom végét éri, az oldal betöltésének eleje mindig megmarad. Hosszabb
+bemenettel lassan nőne a lefedettség: 15\,000 cellába a forgalmak kb.
+75\%-a, 20\,000-be kb. 85\%-a férne bele, vagyis a leghosszabbak így is
+levágódnának, a háló tanítási ideje viszont a hosszal arányosan nő. Más
+bemeneti hosszal nem futtattam a kísérleteket, így azt nem mértem, hogy a
+hosszabb bemenet mennyit javítana a pontosságon. A hossz mindhárom transzportra ugyanaz, hogy az eredmények összehasonlíthatók
 legyenek.
 
 
