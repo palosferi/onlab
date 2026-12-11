@@ -74,7 +74,7 @@ kerül a zajosabba, amelynek szórását a tanítás során nem látta.
 Egy 8 durva jellemzőn (például a be- és
 kimenő cellák száma, a löketek száma és hossza) alapuló random
 forest~\cite{breiman2001} az átvitelben ugyanolyan mintát adott, mint a DF
-(\ref{fig:transfer-rf}.~ábra): a durva jellemzők is ugyanott esnek. Ezután átskáláztam a jellemzőket: minden transzporton, minden jellemzőből
+(\ref{fig:transfer-rf}.~ábra): a pontossága ugyanazokban az irányokban esik. Ezután átskáláztam a jellemzőket: minden transzporton, minden jellemzőből
 kivontam az adott transzport összes forgalmán mért mediánt, és elosztottam a
 szórással. Ez eltünteti azt az eltérést, amely egy transzporton minden oldalt
 egyformán érint (például hogy az obfs4-en minden oldal kimenő forgalma
@@ -94,7 +94,7 @@ Mivel az obfs4 eltérése szisztematikus, az R1-ben oldalanként egyetlen
 obfs4-forgalom is elég volt ahhoz, hogy
 a pontosság 39,2\%-ról 79,7\%-ra emelkedjen: a szisztematikus kitöltés
 csak addig hatásos, amíg a modell nem ismeri, de ha akár egyetlen ilyen
-forgalmat is látott, könnyen rátanul, és az obfs4 elfedése hatástalanná válik.
+forgalmat is látott, könnyen megtanulja, és az obfs4 elfedése hatástalanná válik.
 
 \section{További megfigyelések}\label{sec:tovabbi}
 
@@ -102,22 +102,21 @@ Néhány további forgalmi megfigyelés nem magyarázza közvetlenül az átvite
 esést, de érdemes megemlíteni, mert nem számítottam rájuk. Az obfs4-látogatások időben körülbelül 30\%-kal rövidebbek
 voltak, mint a baseline-látogatások. Ez valószínűleg abból adódik, hogy a
 saját hidam gyors első ugrás volt; a DF-et azonban nem érinti, mert a cellás bemenet csak a cellák irányát
-tartalmazza, időzítést nem. Meglepett
-az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esése is.
+tartalmazza, időzítést nem. Nem számítottam
+az ACK-csomagok arányának a~\ref{sec:obfs4}.~szakaszban bemutatott esésére sem.
 Az, hogy a Snowflake kimenő datagramjainak 84\%-a kicsi, 100--256 bájtos, a
-Snowflake működéséből adódóan megmagyarázható. Arra viszont tényleg nem
-számítottam, hogy az S2-n a Snowflake-látogatások hosszának oldalon belüli relatív szórása (szórás osztva az átlaggal) 0,17 lesz a baseline 0,10-ével szemben.
+Snowflake működéséből adódóan megmagyarázható. Váratlan volt viszont, hogy az S2-n a Snowflake-látogatások hosszának oldalon belüli relatív szórása (szórás osztva az átlaggal) 0,17 lesz a baseline 0,10-ével szemben.
 
 \section{Tanulságok támadónak és védekezőnek}\label{sec:tanulsagok}
 
-A kísérlet tanulsága egy támadó számára az lehet, hogy jobban megéri
+A kísérlet tanulsága egy támadó számára az lehet, hogy célszerűbb
 transzportonként néhány forgalommal felkészülnie, mint egyetlen transzporton
 sok forgalommal: az együttes tanítás egyik transzporton sem rontott, egy transzport
-kihagyása viszont sokba került (\ref{sec:pooled}.~szakasz). A védekező szerepét a jövőben szeretném alaposabban
+kihagyása viszont jelentős pontosságvesztéssel járt (\ref{sec:pooled}.~szakasz). A védekező szerepét a jövőben szeretném alaposabban
 megvizsgálni, esetleg egy további kísérlet keretében. Az eredmények azonban
 arra utalnak, hogy a védekezőnek az segítene a legjobban, ha a kitöltés
 kiszámíthatatlan volna, és nem szisztematikus, mint az obfs4-nél, mert a
-szisztematikus kitöltést egy felkészült támadó nagyon könnyen kivédi. Valódi
+szisztematikus kitöltést egy felkészült támadó könnyen kiküszöböli. Valódi
 védekezést, például a FRONT-ot, nem mértem, így ez következtetés, nem mérési
 eredmény.
 
@@ -143,5 +142,5 @@ felerősödik, így valódi Tor-cellákkal valószínűleg kisebb lenne a külö
 \end{figure}
 A tb-mainen is ugyanez a kép látszik. Az obfs4 itt is érzékenyen reagált az
 átskálázásra: a random forest baseline--obfs4 átvitele 18\%-ról 66\%-ra nőtt.
-Megfigyelhető az is, hogy az obfs4 kimenő forgalma itt $\times$1,83-szoros, a
-bejövő löketek hossza viszont $\times$0,67-szeres a baseline-hoz képest.
+Megfigyelhető az is, hogy az obfs4 kimenő forgalma itt 1,83-szoros, a
+bejövő löketek hossza viszont 0,67-szeres a baseline-hoz képest.
