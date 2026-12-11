@@ -165,16 +165,16 @@ nem véletlen zaj lenne, hanem torzítás, mert az időbeli változás hatása
 összemosódna a transzport hatásával. Ha például az A napon vettem volna fel az
 összes obfs4-látogatást, a B napon pedig az összes baseline-t, és úgy alakult
 volna, hogy az obfs4-en általában jóval rosszabb a pontosság, akkor nem tudnám
-eldönteni, hogy ez az adott napnak vagy magának a transzportnak köszönhető. Az
-összefésüléssel a weboldalak, a környezet és a Tor Browser időbeli
-változásának hatását akartam a lehető legjobban kizárni.
+eldönteni, hogy ez az adott napnak vagy magának a transzportnak köszönhető.
 
-Ezért a három kart összefésülve gyűjtöttem (\ref{fig:osszefesules}.~ábra). A
-legkisebb egység a slot: egy megfigyelt oldal három látogatása, amelyeket a
-három kar közvetlenül egymás után, véletlen sorrendben végez. Egy batch minden
-megfigyelt oldalból egy slotot tartalmaz, kiegészítve a nem megfigyelt és a
-háttérfüles látogatások egy részével, véletlen sorrendben. Az S2 gyűjtése 40 ilyen batchből állt, így ott minden megfigyelt oldalt
-karonként 40-szer látogattam meg.
+Ezért a három kart összefésülve gyűjtöttem (\ref{fig:osszefesules}.~ábra), így
+a weboldalak, a környezet és a Tor Browser időbeli változása mindhárom kart
+egyformán érinti. A legkisebb egység a slot: egy megfigyelt oldal három
+látogatása, amelyeket a három kar közvetlenül egymás után, véletlen sorrendben
+végez. Egy batch minden megfigyelt oldalból egy slotot tartalmaz, kiegészítve
+a nem megfigyelt és a háttérfüles látogatások egy részével, véletlen
+sorrendben. Az S2 gyűjtése 40 ilyen batchből állt, így ott minden megfigyelt
+oldalt karonként 40-szer látogattam meg.
 
 \begin{figure}[ht]
   \centering
@@ -273,12 +273,11 @@ a teszthalmazba. Véletlenszerű felosztásnál előfordulhatna, hogy egy oldal
 valamelyik tanító- és tesztlátogatása majdnem egyszerre készült, és a modell
 így túl optimista eredményt adna. Az időrendi vágással a támadómodellhez is
 igazodom: a támadó is előbb tanít, vagyis felkészíti a modelljét, és csak
-utána támadja meg az áldozatot, vagyis tesztel.
+utána támadja meg az áldozatot, vagyis tesztel. Az összefésült gyűjtés miatt a
+vágás mindhárom karon ugyanabban az időpontban történik, így a karok
+teszthalmazai ugyanabból az időszakból származnak.
 
-Ha a karok teszthalmazai különböző időpontokból, más napokról származnának,
-akkor a karok közötti különbségbe a Tor-hálózat és a weboldalak időközbeni
-változása is belekeveredne. Az összefésült ütemezés miatt azonban a vágás
-mindhárom karon ugyanabban az időpontban történik.
+
 
 \section{Egy látogatás menete}\label{sec:latogatas}
 % Összerakva a saját válaszaidból (docs/writing/ch3_interview.md): csak sorrend,
