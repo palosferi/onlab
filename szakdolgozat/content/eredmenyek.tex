@@ -283,10 +283,13 @@ teszthalmazon mért, átlagosan kb. 52\%-os TPR-nek. A guard cseréje és az
 eltelt idő tehát érdemben nem változtatta meg a modell viselkedését.
 
 \section{A két oldalhalmaz összevetése}\label{sec:ket-halmaz}
-Az S2-n a transzporton belüli pontosság jobb, mint a tb-mainen, bár nem
-drasztikusan: 97,7\% a 94,6\%-hoz képest. Az átvitel viszont rosszabb: a
-baseline--obfs4 átvitel például 39\% az 55\%-hoz képest, a Snowflake--baseline
-átvitel pedig 71\% a 88,5\%-hoz képest. Egy lehetséges magyarázat, hogy az S2
+Az S2-n a transzporton belüli pontosság a baseline-on és az obfs4-en
+valamivel jobb, mint a tb-mainen (97,7 és 96,7\% a 94,6 és 92,8\%-hoz
+képest), a Snowflake-en a kettő egyforma (92,0 és 92,5\%). Az átvitel viszont
+hat irányból ötben jóval rosszabb: a baseline $\to$ obfs4 átvitel például
+39\% az 55\%-hoz képest, a Snowflake $\to$ baseline átvitel pedig 71\% a
+88,5\%-hoz képest. Csak az obfs4 $\to$ baseline irány egyforma a két
+halmazon (47 és 46\%). Egy lehetséges magyarázat, hogy az S2
 népszerű oldalai jobban hasonlítanak egymásra, mint a tb-main specifikus,
 egyedi oldalai. Ilyenkor a modell finom részletek alapján különbözteti meg
 őket, ami azonos transzporton jól működik, a transzport okozta torzítás
