@@ -185,7 +185,10 @@ oldalt csak egyszer látogattam meg, az időrendi vágás miatt a tanító- és 
 tesztoldalak különböznek, így a tesztben nem szerepelhet olyan oldal, amelyet
 a modell a tanítás során már látott.
 
-A legjobb küszöböt a teszthalmazon választom, ami optimista becslést ad.
+A küszöbök közül azt választom, amelynél 1\%-os bázisrátánál a precizitás a
+legnagyobb, és a TPR legalább 50\%. Ezt a teszthalmazon döntöm el, ami
+optimista becslést ad, mert egy valódi támadónak a küszöböt előre, a
+tesztadat ismerete nélkül kellene rögzítenie.
 Karonként csak kb. 96 nem megfigyelt tesztforgalom van, így már egy hamis
 pozitív is kb. 1\%-os FPR-t jelent, és ennél kisebb FPR nem mérhető; a
 baseline-on ezért a tesztet az s2-extra 1182 oldalával bővítettem, az obfs4 és
