@@ -75,15 +75,17 @@ Az átvitelnél a tanítást és a tesztet különböző transzporton végzem
 tanított modell baseline-on 47,4\%-ot, Snowflake-en 51,0\%-ot ér el, a
 Snowflake-en tanított modell pedig baseline-on 71,4\%-ot, obfs4-en 41,8\%-ot.
 Az átvitel a Snowflake-ről a baseline-ra a legsikeresebb, jóval a többi irány
-előtt, a baseline-ról az obfs4-re pedig a legkevésbé sikeres. Ha a támadó
-csak egy transzporton tud tanítani, a Snowflake a legjobb választás (a
-másik két transzporton átlagosan 56,6\%), az obfs4 a második (49,2\%), a
-baseline pedig a leggyengébb (40,8\%).
+előtt; ez a tb-mainen is így van (88,5\%). Ha a támadó csak egy transzporton
+tud tanítani, a Snowflake a legjobb választás: a másik két transzporton
+átlagosan 56,6\%-ot ér el, a tb-mainen 74,9\%-ot. A baseline és az obfs4
+sorrendje viszont a két halmazon eltér (S2-n 40,8 és 49,2\%, tb-mainen 60,0
+és 57,0\%), így köztük nem lehet különbséget tenni.
 
-Ha az obfs4 a teszttranszport, bármelyik másik transzporton tanított modell
-csak 39--42\%-ot ér el, a többi irányban viszont a pontosság 42 és 71\% között
-van. Az obfs4 tehát kilóg a többi közül, ennek okát a~\ref{sec:obfs4}.~szakasz
-elemzi.
+Az S2-n a két leggyengébb irány az, amelyben az obfs4 a teszttranszport
+(39,2 és 41,8\%), bár a baseline $\to$ Snowflake irány (42,4\%) ezektől a
+szórásokon belül nem különbözik. A tb-mainen a leggyengébb irány az obfs4
+$\to$ baseline (45,5\%). Az obfs4 tehát mindkét halmazon a leggyengébb
+irányokban szerepel; ennek okát a~\ref{sec:obfs4}.~szakasz elemzi.
 
 \section{Leave-one-out és együttes tanítás}\label{sec:pooled}
 Leave-one-out esetben, vagyis ha két transzporton tanítok, és a kihagyott
